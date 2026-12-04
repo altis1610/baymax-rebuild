@@ -17,7 +17,7 @@
 :root{color-scheme:light;--bg:#3B2C5E;--ink:#1B1B2F;--white:#F7F7F2;--green:#3DDC84;--red:#FF4D4D;--orange:#FF9F43;--grey:#C9CCD5;--paper:#FFF3E0;--dim:#5b566e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;text-wrap:pretty}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif}
 .px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(.2);background:var(--bg);overflow:hidden}
 #stars{position:absolute;inset:0;pointer-events:none}
@@ -260,6 +260,7 @@ body.m .blank .gap{min-width:140px;border-bottom-width:4px}
 body.m .slips .opt{font-size:17px}
 body.m .slips.duo{grid-template-columns:1fr}
 body.m .blank.many .gap{min-width:110px}
+@media (max-width:340px){body.m .blank{font-size:16px;padding:10px}}
 body.m .stampbtn.sel{padding-left:34px}
 body.m .stampbtn.sel::before{left:5px;top:50%;margin-top:-11px;width:22px;height:22px;font-size:14px;line-height:17px;border-width:2px}
 body.m .badge{font-size:19px;border-width:4px;padding:5px 12px}
@@ -337,7 +338,7 @@ const CASES=[
    <li>誤判較常發生在以黑人、亞裔為主的社區的門市。</li>
    <li>同一個人在全美數十家店被系統標記。</li></ul>
    <div class="stores">${st}</div>`},
- q:'這套做法，問題出在哪裡？',ask:'在心裡選，可能不只一項。',
+ q:'這套做法，問題出在哪裡？',ask:'可能不只一項。',
  result:'五年內禁止用臉部辨識做監控',
  resultSub:'刪除蒐集的影像，以及用這些影像做出的演算法。另要求：登錄或採取行動時通知顧客、回應申訴、第三方安全評估、執行長每年簽署遵守聲明。',
  zh:'FTC 指控：Rite Aid 使用前沒有測試準確度，沒有擋掉低畫質照片，訓練也幾乎沒提到系統會認錯人；誤判在以黑人、亞裔為主的社區的門市更常發生，有顧客被當眾錯誤指控偷竊。',
@@ -368,7 +369,7 @@ const CASES=[
  src:'出處：海牙地方法院判決 ECLI:NL:RBDHA:2020:1878（英譯版）｜2020-02-05',
  movie:'杯麵用阿廣的電腦自己下載資料來學。阿廣看得到它學了什麼、為什麼這樣判斷嗎？',
  sent:['這套法令 ',0,'，所以無法認定侵害私生活是必要且相稱的。'],
- gaps:[{ask:'在心裡選：哪一張理由紙條填進空格？',ans:'不夠透明、無法驗證',opts:[
+ gaps:[{ask:'哪一張理由紙條填進空格？',ans:'不夠透明、無法驗證',opts:[
   {t:'打擊詐欺的目的不正當',ok:0,note:'法院承認目的正當，是迫切的社會需要'},
   {t:'不夠透明、無法驗證',ok:1,note:'判決 6.86 的理由'},
   {t:'沒有安排人工檢查誤報',ok:0,note:'其實有人工檢查誤報；法院說這樣還不夠，因為最後怎麼篩選不公開，被篩到的人也不知道（6.94）'}]}]},
@@ -381,7 +382,7 @@ const CASES=[
   </div>
   <p class="fact">南韓公司 Scatter Lab 用旗下戀愛分析 App 收集到的情侶聊天紀錄，訓練自家的陪伴型聊天機器人 Lee Luda。</p>
   <p class="fact">2021 年，南韓個人資訊保護委員會（PIPC）對這家公司開出處分。</p>`,
- q:'主管機關認定了哪一項違規？',ask:'在心裡選一項。',
+ q:'主管機關認定了哪一項違規？',ask:'選一項。',
  result:'罰款 1.033 億韓元（約 9.3 萬美元）',
  resultSub:'這是 PIPC 第一次處分 AI 公司，一共認定 8 項違反個資法的行為。',
  listT:'8 項違規',list:['蒐集時沒讓使用者清楚知道並同意','未經家長同意蒐集兒童個資（App）','性生活等敏感資訊沒另外取得同意','會員退出後沒有銷毀個資','一年以上未使用者的個資沒銷毀或分存','未經家長同意蒐集兒童個資（Lee Luda）',{t:'超出蒐集目的，拿對話訓練 Lee Luda',hl:1},'把對話句子放上 GitHub'],
@@ -404,7 +405,7 @@ const CASES=[
   </div>
   <p class="fact">健保署把全民的就醫資料集中儲存，提供給外部做研究，理由是促進健保相關研究、提升醫療衛生發展。有人要求健保署停止把自己的資料提供出去，被拒絕了。</p>
   <p class="fact">2022 年，憲法法庭作出 111 年憲判字第 13 號判決。</p>`,
- q:'在心裡把判決的意思填完整',ask:'',
+ q:'把判決的意思填完整',ask:'',
  result:'研究利用不違憲，但要能請求停止利用',
  resultSub:'健保資料提供給公務機關或學術研究機構做目的外利用，卻沒有當事人得請求停止利用的規定，違憲，限三年內修法；逾期未修，當事人得請求停止目的外利用。判決也要求補上個資保護的獨立監督機制，以及健保署儲存、對外提供資料的法律明文。',
  zh:'「欠缺當事人得請求停止利用之相關規定，顯然於個人資訊隱私權之保護有所不足」',
@@ -428,7 +429,7 @@ const CASES=[
   </div>
   <p class="fact">乘客照機器人的說法訂了來回機票，事後申請差價被拒；客服回信承認機器人用了「誤導的字句」。乘客向審裁處申訴。</p>
   <div class="defense"><span class="dl">被告 Air Canada 的辯詞</span><br><b>代理人、員工或代表說的話，公司不必負責，聊天機器人也一樣；正確資訊在官網另一頁就查得到。</b></div>`,
- q:'這個辯解站得住嗎？',ask:'先在心裡判：採納還是駁回？再想一句理由。',
+ q:'這個辯解站得住嗎？',ask:'採納還是駁回？',
  result:'Air Canada 敗訴',
  resultSub:'須付乘客 812.02 加幣（損害賠償 650.88＋判決前利息 36.14＋審裁處費用 125）。',
  zh:'審裁處：這等於主張聊天機器人是獨立的法律實體，「是很不尋常的主張」。聊天機器人仍只是網站的一部分，資訊來自靜態網頁還是聊天機器人沒有差別；公司也沒解釋，顧客為什麼要拿網站的一頁去核對另一頁。',
@@ -506,7 +507,7 @@ function btns(){const q=isQ(),rv=S.ph==='reveal',last=S.i===STEPS.length-1;
   const lab=S.i===0?'開庭':(q&&rv&&cur().c.n<CASES.length)?'下一案':'下一頁';
   return `<div class="btns"><button data-a="prev" ${S.i===0&&!rv?'disabled':''}>◀ 上一步</button>${q&&!rv?`<button data-a="cd">${S.cd?`暫停 ${S.cdn}`:S.cdp?`繼續 ${S.cdn}`:S.cdn===-1?'重新倒數':'倒數'}</button><button class="rv" data-a="rv">揭曉 ▶</button>`:(last?`<button class="replay" data-a="again">↺ 再玩一次</button><button class="go" data-a="map">回地圖 ▶</button>`:`<button class="go" data-a="next">${lab} ▶</button>`)}</div>`}
 function bench(c,rv){if(!(rv?c.benchRv:c.benchAsk))return'';const tight=false;
-  const t=rv?'揭曉完畢':S.cdn===-1?'時間到':S.cd?`心裡作答<b>${S.cdn}</b>`:S.cdp?`已暫停<b>${S.cdn}</b>`:'心裡作答';
+  const t=rv?'揭曉完畢':S.cdn===-1?'時間到':S.cd?`作答中<b>${S.cdn}</b>`:S.cdp?`已暫停<b>${S.cdn}</b>`:'作答中';
   return `<div class="bench${tight?' tight':''}"><span class="sp">${spr('baymax',110)}</span><div class="tx">${t}</div><span class="sp">${spr('gavel',110)}</span></div>`}
 
 function introScene(){
@@ -546,25 +547,25 @@ function render(){
     L.innerHTML=`<div class="scene">${introScene()}</div>`;
     R.innerHTML=`<div class="intro"><div class="qtag">杯麵重建計畫｜第 3 站</div><h1>杯麵倫理法庭</h1>
     <p class="lead" style="margin-top:12px">5 件真實案件：法院判決、審裁處裁決、主管機關裁罰。用剛讀過的文章當法典。</p>
-    <div class="steps3"><div><i>1</i><span>看卷宗<small>案情和證物</small></span></div><div><i>2</i><span>在心裡判<small>不用舉手，不用開口</small></span></div><div><i>3</i><span>翻開真實結果<small>結果、理由、對應文章</small></span></div></div>
+    <div class="steps3"><div><i>1</i><span>看卷宗<small>案情和證物</small></span></div><div><i>2</i><span>做出判斷<small>選出你的答案</small></span></div><div><i>3</i><span>翻開真實結果<small>結果、理由、對應文章</small></span></div></div>
     </div>`+btns();
   }else if(st.c){const c=st.c;
     L.innerHTML=rv?leftReveal(c):leftAsk(c);
     const QH=`<div class="qtag">你是${c.role}</div><div class="q">${c.q}</div>`;
-    $('#MQ').hidden=rv;$('#MQ').innerHTML=QH+`<div class="ask" style="font-size:14px;margin-top:8px">↓ 先看下面的卷宗，再到最下面作答</div>`;
+    $('#MQ').hidden=rv;$('#MQ').innerHTML=QH;
     R.innerHTML=`<div class="qh">`+QH+`</div>${rv||!c.ask?'':`<div class="ask">${c.ask}</div>`}${board(c,rv)}${bench(c,rv)}`+btns();
   }else if(st.id==='q'){
     L.innerHTML=`<div class="final fade"><p class="ctx">從技術層面來說，杯麵成為現實的一天或許並不遙遠；<br>但是從倫理層面來說，</p>
     <p class="bigq endq">我們的社會已經做好準備，<br>迎接每個人的個人保健小幫手了嗎？</p>
     <p class="ctx"><small>芷玲〈「我很滿意你的照護。」〉結尾</small></p></div>`;
-    R.innerHTML=`<div class="qtag">這題不揭曉</div><div class="q">在心裡回答就好。</div>
+    R.innerHTML=`<div class="qtag">結語</div><div class="q">這題沒有標準答案。</div>
     <div style="margin:auto;display:grid;place-items:center">${spr('hiro',260)}</div>`+btns();
   }else{
     L.innerHTML=`<div class="scene">${endScene()}</div>`;
     R.innerHTML=`<div class="qtag">第 3 站完成</div><div class="q">取得零件：感測器</div><div class="ask">裝上感測器之前，五個要先問的問題：</div>
     <div class="qlist">${[['交給系統就好，你放心嗎？','Rite Aid'],['判斷方式，你清楚嗎？','SyRI'],['資料使用，你同意了嗎？','Lee Luda'],['喊停的權利，你手上有嗎？','健保資料庫'],['出現錯誤，誰應該負責？','Air Canada']].map(([a,b])=>`<div><i></i>${a}<span>${b}</span></div>`).join('')}</div>`+btns();
   }
-  ['#L','#R','#MQ'].forEach(q=>glue($(q),'.pipe .st small,.fact,.facts li,.defense,.known,.pol,.bub,h2,.big,.sub,.zh,.art p,.src,.movie,.q,.ask,.opt>span:not(.bx):not(.mine),.opt small,.opt .note,.verdict,.lead,.qlist div,.final .ctx,.final blockquote,.vl li,.steps3 small'));
+  ['#L','#R','#MQ'].forEach(q=>glue($(q),'.blank,.pipe .st small,.fact,.facts li,.defense,.known,.pol,.bub,h2,.big,.sub,.zh,.art p,.src,.movie,.q,.ask,.opt>span:not(.bx):not(.mine),.opt small,.opt .note,.verdict,.lead,.qlist div,.final .ctx,.final blockquote,.vl li,.steps3 small'));
   try{history.replaceState(null,'','#'+st.id+(rv?'-r':''))}catch(e){}
 }
 function stopCd(){clearInterval(S.cd);S.cd=null}

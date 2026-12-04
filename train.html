@@ -17,7 +17,7 @@
 :root{color-scheme:light;--bg:#3B2C5E;--ink:#1B1B2F;--white:#F7F7F2;--green:#3DDC84;--red:#FF4D4D;--orange:#FF9F43;--grey:#C9CCD5;--amber:#FFC23D}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;text-wrap:pretty}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif}
 .px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;background:var(--bg);overflow:hidden}
 #stars{position:absolute;inset:0;pointer-events:none}
@@ -324,8 +324,7 @@ function render(){
       <div class="steps"><div><span class="tag sa">情境 A</span><span>找出即將發動的列車（可複選）<small>每種感覺是一條路線，終點都是大腦站</small></span></div>
       <div><span class="tag sb">情境 B</span><span>此時身體踩下了油門，還是煞車？<small>油門＝交感神經：警戒；煞車＝副交感神經：休息、放鬆</small></span></div></div>
       <div class="figslot"></div>
-      <div class="legend">${LN.map(l=>`<div><i style="background:${l.c}"></i><b>${l.n}線</b><span>${l.st}站${l.k==='P'?'：身體的位置、動作、出了多少力氣':l.k==='E'?'：平衡和姿勢控制':''}</span></div>`).join('')}</div>
-      <div class="how"><b>作答：</b>在心裡選，或點選你的答案，再按「揭曉」。</div></div>`}
+      <div class="legend">${LN.map(l=>`<div><i style="background:${l.c}"></i><b>${l.n}線</b><span>${l.st}站${l.k==='P'?'：身體的位置、動作、出了多少力氣':l.k==='E'?'：平衡和姿勢控制':''}</span></div>`).join('')}</div></div>`}
   else if(st.k==='end'){showFig('map');drawMap(LN.map(l=>l.k),['5 題','都跑完了']);runTrains(LN.map(l=>l.k));
     h=`<div class="intro fade"><div class="tagrow"><span class="tag">第 1 站完成｜取得零件：外殼</span></div><h1>5 題答案整理</h1><div class="figslot"></div>
       ${Q.map((q,i)=>`<div class="sumrow"><span class="px" style="font-size:.7em">${i+1}</span><span>${q.t}</span><span class="dots">${q.aL.map(k=>`<i style="background:${LK[k].c}"></i>`).join('')}</span><span class="pd" style="background:${q.b.bg};color:${q.b.c}">${q.b.t}</span></div>`).join('')}
@@ -336,7 +335,8 @@ function render(){
     if(st.k==='A'){showFig('map');
       h+=`<div class="sit">${marked(q.A,q.aM.map(([p,ks])=>[p,ks.map(k=>LK[k].c)]),rv)}</div>`;
       if(!rv)h+=`<div class="ask">${ASK_A.replace("，","，<br>")}</div>${MH}`;
-      h+=`<div class="figslot"></div><div class="chips">${LN.map(l=>chip(l,rv,q.aL)).join('')}</div>`;
+      const chips=`<div class="chips">${LN.map(l=>chip(l,rv,q.aL)).join('')}</div>`;
+      h+=rv?`<div class="figslot"></div>${chips}`:`${chips}<div class="figslot"></div>`;
       if(rv){h+=`<div class="ans pop"><div class="big">發車：${q.aL.map(lnTag).join('')}</div></div>`;
         if(q.aQ)h+=`<div class="quote fade">${q.aQ.q}<small>子晴的文章原句</small></div>`;
         drawMap(q.aL,[`${q.aL.length} 條`,'發車進站']);runTrains(q.aL)}
@@ -344,13 +344,13 @@ function render(){
     else{showFig('dash');
       h+=`<div class="prev">情境 A 發車：${q.aL.map(k=>`<i style="background:${LK[k].c}"></i>${LK[k].n}`).join('')}</div>`;
       h+=`<div class="sit">${marked(q.B,[[q.bM,[q.b.hl]]],rv)}</div>`;
-      if(!rv)h+=`<div class="ask">${ASK_B.replace("，","，<br>")}</div>${MH}<div class="figslot"></div><div class="picks"><button class="b${pick()==='brk'?' on':''}" data-pick="brk">煞車<small>副交感：休息放鬆</small></button><button class="g${pick()==='gas'?' on':''}" data-pick="gas">油門<small>交感：警戒</small></button></div>`;
+      if(!rv)h+=`<div class="ask">${ASK_B.replace("，","，<br>")}</div>${MH}<div class="picks"><button class="b${pick()==='brk'?' on':''}" data-pick="brk">煞車<small>副交感：休息放鬆</small></button><button class="g${pick()==='gas'?' on':''}" data-pick="gas">油門<small>交感：警戒</small></button></div><div class="figslot"></div>`;
       else{const src=q.b;
         h+=`<div class="figslot"></div><div class="ans pop" style="background:${q.b.bg}"><div class="big" style="color:${q.b.c}">${q.b.t}<small>${q.b.s}</small>${pick()?`<span class="mine">我選${pick()==='gas'?'油門':'煞車'}</span>`:''}</div></div>
           <div class="quote fade">${src.q}<small>子晴的文章原句</small></div>`}
       gauge(rv?q:null)}}
   p.innerHTML=`<div class="pbody">${h}</div>${btns()}`;
-  glue(p,'.sit,.quote,.quote small,.ans .big,.how,.steps small,.legend div>span');
+  glue(p,'.sumrow span:nth-child(2),.ask,.sit,.quote,.quote small,.ans .big,.how,.steps small,.legend div>span');
   if(M){const slot=p.querySelector('.figslot');if(slot)slot.appendChild($('#fig'))}
   $('#prog').textContent=isQ()?`${st.i+1}/${Q.length} ${st.k}`:st.k==='intro'?'START':'END';
   try{location.replace('#s-'+S.s+(rv?'-r':''))}catch(e){}
