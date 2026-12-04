@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>感覺列車｜杯麵重建計畫</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: classroom activity projected on a screen, same pixel world as the other stations
+   IDEA a train ride through the body: sense lines depart into 大腦站, then the body's pedals answer what happens next
+   PICTURE left card: the sense-line map (情境 A) or the 油門／煞車 gauge (情境 B), drawn large
+   COLOUR night purple ground, Baymax white cards, pixel black lines, five sense-line colours, brake green, gas red
+   TYPE Noto Sans TC for Chinese, Press Start 2P only for Latin letters and digits
+   LAYOUT fixed 1920x1080 stage scaled to the window: picture left 900px, scenario panel right 910px; phone: one scrolling column */
+:root{color-scheme:light;--bg:#3B2C5E;--ink:#1B1B2F;--white:#F7F7F2;--green:#3DDC84;--red:#FF4D4D;--orange:#FF9F43;--grey:#C9CCD5;--amber:#FFC23D}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;text-wrap:pretty}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;background:var(--bg);overflow:hidden}
+#stars{position:absolute;inset:0;pointer-events:none}
+header{position:absolute;left:40px;right:40px;top:22px;height:76px;display:flex;align-items:center;gap:24px}
+.home{font:900 26px/1 "Noto Sans TC",sans-serif;color:var(--ink);background:var(--orange);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:14px 18px;text-decoration:none;white-space:nowrap}
+.home:active{transform:translateY(6px);box-shadow:none}
+.home{flex:none}
+#stn{flex:1;display:flex;flex-direction:column;gap:4px;color:var(--white)}
+#stn .l1{font-size:30px;font-weight:700;line-height:1.1}
+#stn .l1 b{color:var(--orange);font-weight:900}
+.gn{white-space:nowrap}
+#stn .l2{font-size:20px;font-weight:500;color:#cbbfe8;line-height:1.1}
+.prog{margin-left:auto;color:var(--white);font-size:22px;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.card{position:absolute;background:var(--white);border:6px solid var(--ink);box-shadow:8px 8px 0 #1b1b2f,inset 0 -8px 0 #e4e2da}
+.card.dark{background:#22223d;box-shadow:8px 8px 0 #12121f,inset 0 -8px 0 #191930}
+[hidden]{display:none!important}
+.left{left:40px;top:118px;width:900px;height:910px}
+.left>svg{position:absolute;left:0;top:0}
+body.m .left>svg{position:static}
+.panel{left:970px;top:118px;width:910px;height:910px;padding:30px 40px 28px;display:flex;flex-direction:column}
+.pbody{flex:1;min-height:0;overflow:auto}
+.tagrow{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.tag{font-weight:900;font-size:28px;padding:6px 14px;border:4px solid var(--ink);background:var(--ink);color:var(--white)}
+.tag.sa{background:#2c6fd6;color:#fff}.tag.sb{background:var(--orange);color:var(--ink)}
+.prev{font-size:24px;font-weight:700;color:#5a5570;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
+.prev i{display:inline-block;width:22px;height:22px;border:3px solid var(--ink)}
+.sit{font-size:40px;line-height:1.45;font-weight:700;letter-spacing:-.01em;padding-bottom:.4em}
+.mk{background-repeat:no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ask{font-size:38px;font-weight:900;margin-top:14px;color:#4a2f86}
+.mhint{margin-top:12px;font-size:24px;font-weight:700;line-height:1.45;background:#fff4d6;border:4px solid var(--ink);padding:6px 14px}
+.mhint b{font-weight:900;color:#6a3fb0}
+.chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px}
+.chip{display:flex;align-items:center;gap:10px;border:4px solid var(--ink);padding:8px 10px;background:#fff;font-size:30px;font-weight:900;height:66px;position:relative;white-space:nowrap}
+.chip .sq{width:36px;height:36px;border:4px solid var(--ink);display:grid;place-items:center;color:#fff;font-size:11px;flex:none}
+.chip .st{margin-left:auto;font-size:22px;font-weight:900}
+.chip.pk{cursor:pointer}
+.chip.sel{box-shadow:inset 0 0 0 4px var(--ink);background:#fff4d6}
+.chip.sel::after{content:"我選";position:absolute;top:-14px;right:8px;font-size:17px;font-weight:900;background:var(--ink);color:#fff;padding:1px 8px}
+.chip.hit{outline:6px solid var(--green);outline-offset:-2px;background:#eafff2}
+.chip.off{background:#e6e7ec;color:#8b8ea0}
+.chip.off .sq{filter:grayscale(1);opacity:.5}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.picks button{font:900 40px/1 "Noto Sans TC",sans-serif;padding:18px 10px;border:5px solid var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink);color:var(--ink);position:relative}
+.picks button small{display:block;font-size:22px;font-weight:700;margin-top:8px}
+.picks .b{background:#e7fbef}.picks .g{background:#ffe9e6}
+.picks button.on{outline:8px solid var(--ink);transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.picks .b.on{background:#9ff0c2}.picks .g.on{background:#ffb3a8}
+.picks button.on::after{content:"我選";position:absolute;top:-20px;right:12px;font-size:20px;font-weight:900;background:var(--ink);color:#fff;padding:3px 10px}
+.ans{margin-top:18px;border:5px solid var(--ink);padding:14px 20px 16px;background:#eafff2}
+.ans .big{font-size:40px;font-weight:900;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ans .big .ln{display:inline-flex;align-items:center;gap:8px;font-size:34px}
+.ans .big .ln i{width:28px;height:28px;border:4px solid var(--ink)}
+.ans .big small{font-size:28px;color:var(--ink);font-weight:700}
+.mine{font-size:22px;font-weight:900;padding:2px 10px;border:3px solid var(--ink);background:#fff}
+.quote{margin-top:12px;font-size:28px;line-height:1.45;color:#3b3650;border-left:8px solid var(--grey);padding-left:16px}
+.quote small{display:block;font-size:20px;color:#6a6580;margin-top:2px}
+.btns{margin-top:auto;display:flex;gap:14px;padding-top:14px}
+.btns button,.btns .btnhome{flex:1;font:900 28px/1 "Noto Sans TC",sans-serif;padding:16px 8px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink);text-decoration:none;display:grid;place-items:center}
+.btns button:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.btns .go,.btns .btnhome.go{background:var(--green)}.btns .rv{background:var(--orange)}.btns .again{background:#d9d4e8}.btns .btnhome{background:var(--orange)}
+.btns button[disabled]{opacity:.35;cursor:default;background:#c9ccd5;box-shadow:none;transform:none}
+.btns .kb{font-size:13px;display:block;margin-top:8px;opacity:.65}
+.hint{position:absolute;right:44px;bottom:12px;color:#cbbfe8;font-size:17px}
+.intro h1{font-size:64px;line-height:1.1;margin:4px 0 14px;font-weight:900;letter-spacing:-.02em}
+.intro p{font-size:30px;line-height:1.5;margin:0 0 12px;font-weight:500}
+.steps{display:grid;gap:10px;margin:4px 0 14px}
+.steps div{display:flex;gap:14px;align-items:baseline;font-size:32px;font-weight:900;line-height:1.35}
+.steps small{display:block;font-size:24px;font-weight:700;color:#5a5570}
+.steps .tag{flex:none;font-size:24px}
+.legend{display:grid;gap:6px;margin:8px 0 6px}
+.legend div{display:flex;gap:12px;align-items:center;font-size:26px;font-weight:700;line-height:1.3}
+.legend i{flex:none;width:26px;height:26px;border:4px solid var(--ink)}
+.legend b{font-weight:900;flex:none;width:5.2em}
+.how{margin:10px 0 4px;border:4px dashed #8b86a3;padding:8px 14px;font-size:26px;font-weight:700;line-height:1.45}
+.how b{color:#6a3fb0}
+.sumrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;font-size:30px;font-weight:700;padding:8px 0;border-bottom:3px dashed var(--grey)}
+.sumrow .dots{display:flex;gap:6px}
+.sumrow .dots i{width:28px;height:28px;border:3px solid var(--ink);display:block}
+.sumrow .pd{font-size:26px;font-weight:900;padding:2px 10px;border:3px solid var(--ink);white-space:nowrap}
+.figslot{display:none}
+.pop{animation:pop .45s steps(4) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+.fade{animation:fade .35s steps(3) both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pop,.fade{animation:none}}
+/* phone and portrait: no scaling, one scrolling column */
+body.m{overflow:auto;height:auto}
+body.m #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(100px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+body.m #stars{position:fixed}
+body.m header{position:sticky;top:0;z-index:20;height:auto;background:var(--bg);padding:10px 0 8px;margin:-12px 0 10px;gap:10px}
+body.m .home{font-size:16px;padding:10px 12px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+body.m #stn .l1{font-size:15px;white-space:normal}
+body.m #stn .l2{font-size:12px}
+body.m .prog{font-size:11px;gap:8px}
+body.m #bay svg{width:30px;height:30px}
+body.m .card{position:static;width:auto;height:auto;border-width:4px;box-shadow:5px 5px 0 #1b1b2f}
+body.m .panel{padding:16px 16px 18px;display:block}
+body.m .pbody{overflow:visible}
+body.m .figslot{display:block;margin:12px -4px 4px}
+body.m .figslot .card{box-shadow:none}
+body.m .figslot svg{display:block;width:100%;height:auto}
+@media (min-width:600px){body.m .figslot .card{max-width:520px;margin:0 auto}}
+body.m .hint{display:none}
+body.m .tag{font-size:14px;padding:3px 8px;border-width:3px}
+body.m .tagrow{margin-bottom:10px;gap:8px}
+body.m .prev{font-size:14px;gap:6px;margin:0 0 8px}
+body.m .prev i{width:14px;height:14px;border-width:2px}
+body.m .sit{font-size:20px;line-height:1.65}
+body.m .ask{font-size:19px;margin-top:10px}
+body.m .mhint{font-size:14px;border-width:3px;padding:6px 10px;margin-top:10px}
+body.m .chips{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+body.m .chip{font-size:17px;height:48px;padding:6px 8px;gap:8px;border-width:3px}
+body.m .chip .sq{width:24px;height:24px;border-width:3px;font-size:8px}
+body.m .chip .st{font-size:13px}
+body.m .chip.sel::after{font-size:11px;top:-10px}
+body.m .picks{gap:12px;margin-top:14px}
+body.m .picks button{font-size:24px;padding:14px 6px;border-width:4px}
+body.m .picks button small{font-size:13px}
+body.m .picks button.on::after{font-size:12px;top:-12px}
+body.m .ans{padding:10px 12px;border-width:4px;margin-top:12px}
+body.m .ans .big{font-size:22px;gap:8px}
+body.m .ans .big .ln{font-size:18px;gap:5px}
+body.m .ans .big .ln i{width:16px;height:16px;border-width:3px}
+body.m .ans .big small{font-size:15px}
+body.m .mine{font-size:13px;border-width:2px}
+body.m .quote{font-size:15px;border-left-width:5px;padding-left:10px}
+body.m .quote small{font-size:12px}
+body.m .intro h1{font-size:30px;margin:4px 0 10px}
+body.m .intro p{font-size:16px}
+body.m .steps div{font-size:17px;gap:8px}
+body.m .steps small{font-size:14px}
+body.m .steps .tag{font-size:13px}
+body.m .legend div{font-size:15px;gap:8px}
+body.m .legend i{width:16px;height:16px;border-width:3px}
+body.m .how{font-size:15px;border-width:3px;padding:6px 10px}
+body.m .sumrow{font-size:15px;gap:8px;padding:6px 0}
+body.m .sumrow .dots i{width:16px;height:16px;border-width:2px}
+body.m .sumrow .pd{font-size:14px;border-width:2px}
+body.m .btns{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:10px;background:var(--bg);border-top:3px solid var(--ink);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+body.m .btns button,body.m .btns .btnhome{font-size:17px;padding:13px 4px;min-height:52px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+body.m .btns .kb{display:none}
+</style>
+
+<div id="stage">
+  <svg id="stars" viewBox="0 0 1920 1080"></svg>
+  <header>
+    <a class="home" href="index.html#chal1">← 地圖</a>
+    <div id="stn"><span class="l1">第 1 站 外殼工坊｜子晴<span class="gn">｜<b>感覺列車</b></span></span><span class="l2">杯麵重建計畫</span></div>
+    <div class="prog"><span id="prog" class="px"></span><span id="bay"></span></div>
+  </header>
+  <div class="card left" id="fig">
+    <svg id="map" viewBox="0 0 900 910" width="888" height="898" role="img" aria-label="感覺路線圖：五條感覺線開往大腦站"></svg>
+    <svg id="dash" viewBox="0 0 900 910" width="888" height="898" role="img" aria-label="油門與煞車儀表" hidden></svg>
+  </div>
+  <div class="card panel" id="panel"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- pixel Baymax + stars ---------- */
+const BAY=["....kkkkkkkk....","..kkwwwwwwwwkk..",".kwwwwwwwwwwwwk.","kwwwwwwwwwwwwwwk","kwwwwwwwwwwwwwwk","kwwkkwwwwwwkkwwk","kwkkkkwwwwkkkkwk","kwkkkkkkkkkkkkwk","kwkkkkwwwwkkkkwk","kwwkkwwwwwwkkwwk","kwwwwwwwwwwwwwwk","kgwwwwwwwwwwwwgk",".kgwwwwwwwwwwgk.","..kkggwwwwggkk..","....kkkkkkkk....","................"];
+{const C={k:'#1B1B2F',w:'#F7F7F2',g:'#C9CCD5'};let r='';BAY.forEach((row,y)=>{for(let x=0;x<16;x++){const ch=row[x];if(ch!=='.')r+=`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="${C[ch]}"/>`}});
+ $('#bay').innerHTML=`<svg width="56" height="56" viewBox="0 0 160 160" shape-rendering="crispEdges">${r}</svg>`}
+{let s=7,h='';const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<90;i++){const x=rnd()*1920,y=rnd()*1080,z=rnd()<.15?6:3;h+=`<rect x="${x|0}" y="${y|0}" width="${z}" height="${z}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`}$('#stars').innerHTML=h}
+
+/* ---------- data ---------- */
+const LN=[
+ {k:'V',n:'視覺',st:'眼睛',c:'#E8344E',y:140,pts:[[140,140],[420,140],[620,340],[680,340]]},
+ {k:'A',n:'聽覺',st:'耳朵',c:'#2F80ED',y:300,pts:[[140,300],[520,300],[620,400],[680,400]]},
+ {k:'T',n:'觸覺',st:'皮膚',c:'#1FB86A',y:460,pts:[[140,460],[680,460]]},
+ {k:'P',n:'本體覺',st:'肌肉・關節',c:'#F08A1C',y:620,pts:[[140,620],[520,620],[620,520],[680,520]]},
+ {k:'E',n:'前庭覺',st:'內耳',c:'#9B5CD6',y:780,pts:[[140,780],[420,780],[620,580],[680,580]]},
+];
+const LK=Object.fromEntries(LN.map(l=>[l.k,l]));
+const GAS={k:'gas',t:'油門',s:'交感神經：維持警戒',c:'#d42a2a',bg:'#ffe9e6',hl:'#FF4D4D',q:'扮演油門的「交感神經系統」協助身體維持警戒狀態',line:41};
+const BRK={k:'brk',t:'煞車',s:'副交感神經：休息、放鬆',c:'#13894d',bg:'#e7fbef',hl:'#3DDC84',q:'「副交感神經系統」則像煞車，調整身體狀態進入休息、放鬆',line:41};
+// A/B text and answers: 子晴's final wording, verbatim. aM/bM: phrases from her text that light up on reveal.
+const ASK_A='請根據情境描述，找出即將發動的列車！（可複選）',ASK_B='請根據情境描述，想想此時身體踩下了油門？還是煞車呢？';
+const Q=[
+ {t:'想戳杯麵的肚子',
+  A:'杯麵挺著圓圓、胖胖的肚子朝你走過來了！你忍不住伸出手指戳了他的肚子，感受到外殼柔軟又有彈性，還試著用不同的力道多戳了幾下。',aL:['V','T','P'],
+  aM:[['挺著圓圓、胖胖的肚子朝你走過來了',['V']],['感受到外殼柔軟又有彈性',['T']],['用不同的力道多戳了幾下',['P']]],
+  aQ:{q:'大腦獲得了來自指尖的觸覺與本體覺訊息，再加上手指陷入肚子裡的視覺刺激輸入',line:27},
+  B:'你把臉埋進杯麵的肚子裡，他張開雙手抱住你。頓時，你緊皺的眉頭鬆開了，原本緊繃的肩膀也放鬆下來，你長長地吐了一口氣，呼吸逐漸變得平穩。',b:BRK,
+  bM:'緊皺的眉頭鬆開了，原本緊繃的肩膀也放鬆下來，你長長地吐了一口氣，呼吸逐漸變得平穩'},
+ {t:'跟著杯麵一起翱翔',
+  A:'杯麵帶著你在雲朵、高樓之間穿梭。你閉上眼睛，感受到飛行時的加速、減速與轉彎，也能察覺自己的手腳正處於什麼姿勢，並隨著飛行方向調整身體。',aL:['E','P'],
+  aM:[['感受到飛行時的加速、減速與轉彎',['E']],['察覺自己的手腳正處於什麼姿勢',['P']]],
+  B:'杯麵從高處俯衝而下，你忍不住歡呼或尖叫，心跳逐漸加快、手心開始冒汗。',b:GAS,bM:'心跳逐漸加快、手心開始冒汗'},
+ {t:'公車運行中',
+  A:'公車上載滿了乘客，你一邊滑著手機螢幕，隨時留意著公車的到站廣播；另一手則緊握著扶手，隨著公車的加速、減速與轉彎，不斷調整身體姿勢及握住扶手的力道。',aL:['V','A','T','E','P'],
+  aM:[['滑著手機螢幕',['V']],['留意著公車的到站廣播',['A']],['緊握著扶手',['T']],['隨著公車的加速、減速與轉彎',['E']],['調整身體姿勢及握住扶手的力道',['P']]],
+  B:'有機車違規轉彎，司機突然用力踩下煞車，害你差一點跌倒。你嚇了一大跳，心跳瞬間加快、呼吸變得急促，立刻望向前方擋風玻璃，想知道發生了什麼事。',b:GAS,bM:'心跳瞬間加快、呼吸變得急促'},
+ {t:'回家洗澡',
+  A:'洗頭的時候水不小心流到臉上，你閉上眼睛，聽著蓮蓬頭的水流聲，感受到指尖搓揉頭皮的觸感。即使看不見雙手，你仍然知道雙手的位置，並持續清洗頭髮。',aL:['A','T','P'],
+  aM:[['聽著蓮蓬頭的水流聲',['A']],['感受到指尖搓揉頭皮的觸感',['T']],['仍然知道雙手的位置',['P']]],
+  B:'洗完澡後，你躺在客廳的沙發上挑選今晚要看的影集，心裡想著自己終於可以好好休息了！原本緊繃的身體逐漸放鬆，心跳與呼吸也慢慢平緩下來。',b:BRK,bM:'原本緊繃的身體逐漸放鬆，心跳與呼吸也慢慢平緩下來'},
+ {t:'團康活動',
+  A:'主辦單位準備了「恐怖箱活動」，你要把手伸進不透明的箱子裡，透過指尖感受物品的形狀、質地，並根據手指張開的幅度判斷物品的大小，猜出裡面裝了什麼。',aL:['T','P'],
+  aM:[['透過指尖感受物品的形狀、質地',['T']],['根據手指張開的幅度判斷物品的大小',['P']]],
+  B:'正當你準備伸手摸索箱子裡的物品時，發現你的朋（損）友（友）們已經拿著手機，準備錄下你的模樣。',b:GAS,bM:'已經拿著手機，準備錄下你的模樣'},
+];
+const MAP_DONE='index.html#got1';
+const ST=[{k:'intro'}];
+/* keep the last few characters of a line-wrapped block together (no single character on the last line):
+   word joiners (U+2060) between the last k+1 glyphs; text inside a trailing <small> is left alone */
+const glue=(root,sel,k=3)=>{if(!root)return;root.querySelectorAll(sel).forEach(el=>{if(el.dataset.g)return;el.dataset.g=1;
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&(el.tagName==='SMALL'||!n.parentElement.closest('small'))?1:3});
+  const ns=[];let t;while(t=tw.nextNode())ns.push(t);let left=k;
+  for(let i=ns.length-1;i>=0&&left>0;i--){const s=ns[i].data.replace(/\s+$/,'');let out=ns[i].data.slice(s.length);
+    for(let j=s.length-1;j>=0;j--){out=s[j]+out;if(left>0&&j>0&&s[j]!==' '&&s[j-1]!==' '){out='⁠'+out;left--}else if(s[j]===' '||s[j-1]===' ')left=0}
+    if(left>0&&i>0){out='⁠'+out;left--}ns[i].data=out}})};
+Q.forEach((q,i)=>ST.push({k:'A',i},{k:'B',i}));ST.push({k:'end'});
+
+/* ---------- map (情境 A) ---------- */
+function lenOf(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
+function at(p,d){for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i];const l=Math.hypot(x1-x0,y1-y0);if(d<=l){const t=d/l;return [x0+(x1-x0)*t,y0+(y1-y0)*t,Math.atan2(y1-y0,x1-x0)*180/Math.PI]}d-=l}const e=p[p.length-1];return [e[0],e[1],0]}
+function drawMap(lit,badge){ // lit: keys that depart (null = all lines plain)
+  let h=`<rect width="900" height="910" fill="#F7F7F2"/>`;
+  for(let x=0;x<900;x+=40)h+=`<rect x="${x}" y="0" width="2" height="910" fill="#ecebe4"/>`;
+  for(let y=0;y<910;y+=40)h+=`<rect x="0" y="${y}" width="900" height="2" fill="#ecebe4"/>`;
+  h+=`<text x="30" y="58" font-size="34" font-weight="900" fill="#1B1B2F">感覺路線圖</text><text x="222" y="58" font-size="24" fill="#6a6580">五條線，終點都是大腦站</text>`;
+  LN.forEach(l=>{const on=!lit||lit.includes(l.k),glow=lit&&on,col=on?l.c:'#C9CCD5',lab=on?'#1B1B2F':'#9a9cab';
+    const pts=l.pts.map(p=>p.join(',')).join(' ');
+    if(glow)h+=`<polyline points="${pts}" fill="none" stroke="${l.c}" stroke-opacity=".28" stroke-width="46"/>`;
+    h+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${glow?26:20}"/>`;
+    h+=`<rect x="20" y="${l.y-28}" width="56" height="56" fill="${col}" stroke="#1B1B2F" stroke-width="5"/><text x="48" y="${l.y+9}" text-anchor="middle" font-size="20" fill="#fff" font-family="'Press Start 2P',monospace">${l.k}</text>`;
+    h+=`<circle cx="140" cy="${l.y}" r="15" fill="#fff" stroke="#1B1B2F" stroke-width="6"/>`;
+    h+=`<text x="172" y="${l.y-24}" font-size="34" font-weight="900" fill="${lab}">${l.n}線</text><text x="172" y="${l.y+50}" font-size="27" font-weight="700" fill="${lab}">${l.st}站${lit&&!on?'｜沒發車':''}</text>`});
+  h+=`<rect x="680" y="292" width="190" height="336" fill="#fff" stroke="#1B1B2F" stroke-width="10"/>`;
+  [340,400,460,520,580].forEach(y=>h+=`<rect x="676" y="${y-12}" width="18" height="24" fill="#1B1B2F"/>`);
+  h+=`<text x="775" y="420" text-anchor="middle" font-size="48" font-weight="900" fill="#1B1B2F">大腦站</text><rect x="705" y="448" width="140" height="4" fill="#C9CCD5"/><text x="775" y="500" text-anchor="middle" font-size="27" font-weight="700" fill="#6a6580">換乘站</text><text x="775" y="545" text-anchor="middle" font-size="30" font-weight="900" fill="#1B1B2F">感覺統合</text>`;
+  if(badge)h+=`<g class="pop" style="transform-origin:775px 222px"><rect x="680" y="176" width="190" height="96" fill="${badge[2]||'#3DDC84'}" stroke="#1B1B2F" stroke-width="6"/><text x="775" y="224" text-anchor="middle" font-size="40" font-weight="900" fill="#1B1B2F">${badge[0]}</text><text x="775" y="258" text-anchor="middle" font-size="24" font-weight="700" fill="#1B1B2F">${badge[1]}</text></g>`;
+  h+=`<g id="trains"></g>`;
+  $('#map').innerHTML=h;
+}
+let raf=null;
+function runTrains(keys){cancelAnimationFrame(raf);const g=$('#trains');if(!g)return;
+  const tr=keys.map(k=>({l:LK[k],L:lenOf(LK[k].pts)}));if(!tr.length){g.innerHTML='';return}
+  const t0=performance.now();
+  const frame=now=>{let h='';tr.forEach((o,j)=>{for(let k=0;k<2;k++){let t=((now-t0)/2600+k*.5+j*.07)%1;if(RM)t=.9;
+      const [x,y,a]=at(o.l.pts,o.L*t),op=t>.9?Math.max(0,(1-t)*10):1;
+      h+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(1)})" opacity="${op.toFixed(2)}"><rect x="-30" y="-17" width="60" height="34" fill="${o.l.c}" stroke="#1B1B2F" stroke-width="5"/><rect x="-20" y="-9" width="12" height="12" fill="#fff"/><rect x="-3" y="-9" width="12" height="12" fill="#fff"/><rect x="16" y="-9" width="8" height="12" fill="#fff"/></g>`}});
+    g.innerHTML=h;if(!RM)raf=requestAnimationFrame(frame)};
+  raf=requestAnimationFrame(frame)}
+
+/* ---------- gauge (情境 B) ---------- */
+const CX=450,CY=470,R1=265,R2=340,ANG={gas:62,brk:-62};
+let needleA=0,tw=null;
+function mix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function blk(a0,a1,col){const p=(a,r)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];return `<polygon points="${p(a0,R1)} ${p(a0,R2)} ${p(a1,R2)} ${p(a1,R1)}" fill="${col}" stroke="#1B1B2F" stroke-width="4"/>`}
+function lamp(id,x,t,c){return `<g id="${id}" data-c="${c}"><rect x="${x}" y="30" width="240" height="76" fill="#1d1d33" stroke="#1B1B2F" stroke-width="6"/><rect class="dot" x="${x+18}" y="52" width="32" height="32" fill="#3a3a55"/><text x="${x+140}" y="80" text-anchor="middle" fill="#6d6a88" font-size="32" font-weight="900">${t}</text></g>`}
+function drawDash(){
+  let h=`<rect x="14" y="14" width="872" height="882" fill="#2b2b4d"/>`;
+  h+=lamp('lb',160,'煞車中','#3DDC84')+lamp('lg',500,'油門中','#FF4D4D');
+  const n=27,a0=-80,st=160/n;
+  for(let i=0;i<n;i++){const a=a0+i*st+.6,b=a+st-1.2,m=(a+b)/2;
+    const col=Math.abs(m)<9?'#C9CCD5':m<0?mix('#bdf5d5','#1FB86A',Math.min(1,(-m-9)/60)):mix('#ffd0a0','#FF3B3B',Math.min(1,(m-9)/60));h+=blk(a,b,col)}
+  h+=`<text x="118" y="560" text-anchor="middle" fill="#7ff0b0" font-size="62" font-weight="900">煞車</text><text x="118" y="604" text-anchor="middle" fill="#F7F7F2" font-size="28" font-weight="700">副交感神經</text><text x="118" y="640" text-anchor="middle" fill="#cfcbe0" font-size="26">休息、放鬆</text>`;
+  h+=`<text x="782" y="560" text-anchor="middle" fill="#ff8a8a" font-size="62" font-weight="900">油門</text><text x="782" y="604" text-anchor="middle" fill="#F7F7F2" font-size="28" font-weight="700">交感神經</text><text x="782" y="640" text-anchor="middle" fill="#cfcbe0" font-size="26">警戒</text>`;
+  h+=`<g transform="translate(${CX},${CY})"><g id="needle"><rect x="-10" y="-250" width="20" height="250" fill="#FF9F43" stroke="#1B1B2F" stroke-width="5"/><rect x="-10" y="-250" width="20" height="36" fill="#F7F7F2" stroke="#1B1B2F" stroke-width="5"/></g><rect x="-44" y="-44" width="88" height="88" fill="#1B1B2F"/><rect x="-32" y="-32" width="64" height="64" fill="#F7F7F2"/><rect x="-13" y="-13" width="26" height="26" fill="#1B1B2F"/></g>`;
+  h+=`<rect x="320" y="545" width="260" height="100" fill="#0e1a14" stroke="#1B1B2F" stroke-width="6"/><text id="disp" x="450" y="614" text-anchor="middle" fill="#3DDC84" font-size="44" font-family="'Press Start 2P',monospace">?</text>`;
+  const bars=(x,y,w,k,g)=>Array.from({length:k},(_,i)=>`<rect x="${x}" y="${y+i*g}" width="${w}" height="11" fill="#6e6e94"/>`).join('');
+  h+=`<g id="pb"><rect x="190" y="700" width="200" height="120" fill="#555577" stroke="#1B1B2F" stroke-width="6"/>${bars(205,715,170,3,30)}</g><g id="pg"><rect x="560" y="660" width="110" height="170" fill="#555577" stroke="#1B1B2F" stroke-width="6"/>${bars(575,680,80,4,25)}</g>`;
+  h+=`<text x="290" y="878" text-anchor="middle" fill="#cfcbe0" font-size="30" font-weight="700">煞車踏板</text><text x="615" y="878" text-anchor="middle" fill="#cfcbe0" font-size="30" font-weight="700">油門踏板</text>`;
+  $('#dash').innerHTML=h;setNeedle(needleA)}
+function setLamp(id,on){const g=$('#'+id);if(!g)return;const c=g.dataset.c;g.querySelector('.dot').setAttribute('fill',on?c:'#3a3a55');g.querySelector('text').setAttribute('fill',on?c:'#6d6a88');g.querySelector('rect').setAttribute('stroke',on?c:'#1B1B2F')}
+function setNeedle(a){needleA=a;const n=$('#needle');if(n)n.setAttribute('transform',`rotate(${a.toFixed(2)})`)}
+function tween(to,dur){cancelAnimationFrame(tw);const from=needleA,t0=performance.now();if(RM||dur<=0){setNeedle(to);return}
+  const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
+  const step=now=>{const t=Math.min(1,(now-t0)/dur);setNeedle(from+(to-from)*ease(t));if(t<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)}
+function gauge(ans){['lb','lg'].forEach(l=>setLamp(l,false));$('#pb').style.transform=$('#pg').style.transform='';
+  $('#pb').style.transition=$('#pg').style.transition='transform .3s steps(3)';
+  if(!ans){$('#disp').textContent='?';tween(0,500);return}
+  $('#disp').textContent=ans.b.k==='gas'?'GAS':'BRK';tween(ANG[ans.b.k],1300);
+  setLamp(ans.b.k==='gas'?'lg':'lb',true);
+  $(ans.b.k==='gas'?'#pg':'#pb').style.transform='translateY(22px)'}
+
+/* ---------- panel ---------- */
+const S={s:0,ph:'ask',sel:{}};
+let M=false;
+const cur=()=>ST[S.s],isQ=()=>cur().k==='A'||cur().k==='B',pick=()=>S.sel[S.s];
+const MH=``;
+function band(cols){const n=cols.length;return `background-image:${cols.map(c=>`linear-gradient(${c},${c})`).join(',')};background-size:100% .17em;background-position:${cols.map((c,j)=>`0 calc(100% - ${(j*.22).toFixed(2)}em)`).join(',')};padding-bottom:${(.06+(n-1)*.22).toFixed(2)}em`}
+function marked(text,marks,on){if(!on)return text;let h=text;marks.forEach(([p,cols])=>{h=h.replace(p,`<span class="mk" style="${band(cols)}">${p}</span>`)});return h}
+function chip(l,rv,lit){const mine=(pick()||[]).includes(l.k);let cls='chip',st='';
+  if(!rv){cls+=' pk'+(mine?' sel':'')}else{cls+=lit.includes(l.k)?' hit':' off';st=lit.includes(l.k)?'發車':'沒發車';if(mine)cls+=' sel'}
+  return `<div class="${cls}" ${rv?'':`data-line="${l.k}" role="button" tabindex="-1"`}><span class="sq px" style="background:${l.c}">${rv&&lit.includes(l.k)?'<b style="font:900 22px/1 sans-serif">✓</b>':l.k}</span>${l.n}<span class="st">${st}</span></div>`}
+const lnTag=k=>`<span class="ln"><i style="background:${LK[k].c}"></i>${LK[k].n}</span>`;
+function btns(){const end=S.s===ST.length-1,rv=S.ph==='reveal';
+  const pv=`<button data-a="prev" ${S.s===0?'disabled':''}>◀ 上一步</button>`;
+  if(end)return `<div class="btns">${pv}<button class="again" data-a="restart">↺ 再玩一次</button><a class="btnhome go" href="${MAP_DONE}">回地圖 ▶</a></div>`;
+  if(isQ()&&!rv)return `<div class="btns">${pv}<button class="rv" data-a="rv">揭曉 ▶</button></div>`;
+  const lab=cur().k==='A'?'接下來… ▶':cur().k==='B'&&cur().i<Q.length-1?'下一題 ▶':'下一步 ▶';
+  return `<div class="btns">${pv}<button class="go" data-a="next">${lab}</button></div>`}
+function showFig(which){const map=which==='map';$('#map').toggleAttribute('hidden',!map);$('#dash').toggleAttribute('hidden',map); /* svg has no .hidden property */$('#fig').classList.toggle('dark',!map);if(map)cancelAnimationFrame(tw);else cancelAnimationFrame(raf)}
+function render(){
+  const st=cur(),rv=S.ph==='reveal',p=$('#panel');let h='';
+  if($('#fig').parentNode!==$('#stage'))$('#stage').insertBefore($('#fig'),p); // park the picture before the panel is rewritten
+  if(st.k==='intro'){showFig('map');drawMap(null);runTrains([]);
+    h=`<div class="intro fade"><div class="tagrow"><span class="tag">玩法</span></div><h1>感覺列車</h1>
+      <div class="steps"><div><span class="tag sa">情境 A</span><span>找出即將發動的列車（可複選）<small>每種感覺是一條路線，終點都是大腦站</small></span></div>
+      <div><span class="tag sb">情境 B</span><span>此時身體踩下了油門，還是煞車？<small>油門＝交感神經：警戒；煞車＝副交感神經：休息、放鬆</small></span></div></div>
+      <div class="figslot"></div>
+      <div class="legend">${LN.map(l=>`<div><i style="background:${l.c}"></i><b>${l.n}線</b><span>${l.st}站${l.k==='P'?'：身體的位置、動作、出了多少力氣':l.k==='E'?'：平衡和姿勢控制':''}</span></div>`).join('')}</div>
+      <div class="how"><b>作答：</b>在心裡選，或點選你的答案，再按「揭曉」。</div></div>`}
+  else if(st.k==='end'){showFig('map');drawMap(LN.map(l=>l.k),['5 題','都跑完了']);runTrains(LN.map(l=>l.k));
+    h=`<div class="intro fade"><div class="tagrow"><span class="tag">第 1 站完成｜取得零件：外殼</span></div><h1>5 題答案整理</h1><div class="figslot"></div>
+      ${Q.map((q,i)=>`<div class="sumrow"><span class="px" style="font-size:.7em">${i+1}</span><span>${q.t}</span><span class="dots">${q.aL.map(k=>`<i style="background:${LK[k].c}"></i>`).join('')}</span><span class="pd" style="background:${q.b.bg};color:${q.b.c}">${q.b.t}</span></div>`).join('')}
+      <div class="quote">每個感覺系統並非獨立運作。動作或行為反應是多個系統之間共同參與的結果<small>子晴的文章原句</small></div>
+      <div class="quote">透過這兩個系統的協調，我們才得以適應情境或壓力變化<small>子晴的文章原句</small></div></div>`}
+  else{const q=Q[st.i];
+    h=`<div class="tagrow"><span class="tag">第 ${st.i+1} 題｜${q.t}</span><span class="tag ${st.k==='A'?'sa':'sb'}">情境 ${st.k}</span></div>`;
+    if(st.k==='A'){showFig('map');
+      h+=`<div class="sit">${marked(q.A,q.aM.map(([p,ks])=>[p,ks.map(k=>LK[k].c)]),rv)}</div>`;
+      if(!rv)h+=`<div class="ask">${ASK_A.replace("，","，<br>")}</div>${MH}`;
+      h+=`<div class="figslot"></div><div class="chips">${LN.map(l=>chip(l,rv,q.aL)).join('')}</div>`;
+      if(rv){h+=`<div class="ans pop"><div class="big">發車：${q.aL.map(lnTag).join('')}</div></div>`;
+        if(q.aQ)h+=`<div class="quote fade">${q.aQ.q}<small>子晴的文章原句</small></div>`;
+        drawMap(q.aL,[`${q.aL.length} 條`,'發車進站']);runTrains(q.aL)}
+      else{drawMap(null,['?','幾條發車？','#FFC23D']);runTrains([])}}
+    else{showFig('dash');
+      h+=`<div class="prev">情境 A 發車：${q.aL.map(k=>`<i style="background:${LK[k].c}"></i>${LK[k].n}`).join('')}</div>`;
+      h+=`<div class="sit">${marked(q.B,[[q.bM,[q.b.hl]]],rv)}</div>`;
+      if(!rv)h+=`<div class="ask">${ASK_B.replace("，","，<br>")}</div>${MH}<div class="figslot"></div><div class="picks"><button class="b${pick()==='brk'?' on':''}" data-pick="brk">煞車<small>副交感：休息放鬆</small></button><button class="g${pick()==='gas'?' on':''}" data-pick="gas">油門<small>交感：警戒</small></button></div>`;
+      else{const src=q.b;
+        h+=`<div class="figslot"></div><div class="ans pop" style="background:${q.b.bg}"><div class="big" style="color:${q.b.c}">${q.b.t}<small>${q.b.s}</small>${pick()?`<span class="mine">我選${pick()==='gas'?'油門':'煞車'}</span>`:''}</div></div>
+          <div class="quote fade">${src.q}<small>子晴的文章原句</small></div>`}
+      gauge(rv?q:null)}}
+  p.innerHTML=`<div class="pbody">${h}</div>${btns()}`;
+  glue(p,'.sit,.quote,.quote small,.ans .big,.how,.steps small,.legend div>span');
+  if(M){const slot=p.querySelector('.figslot');if(slot)slot.appendChild($('#fig'))}
+  $('#prog').textContent=isQ()?`${st.i+1}/${Q.length} ${st.k}`:st.k==='intro'?'START':'END';
+  try{location.replace('#s-'+S.s+(rv?'-r':''))}catch(e){}
+}
+
+/* ---------- controls ---------- */
+function toTop(){if(M)scrollTo(0,0)}
+function reveal(){if(!isQ()||S.ph==='reveal')return;S.ph='reveal';render()}
+function next(){if(isQ()&&S.ph!=='reveal'){reveal();return}if(S.s>=ST.length-1){location.href=MAP_DONE;return}S.s++;S.ph='ask';render();toTop()}
+function prev(){if(S.ph==='reveal')S.ph='ask';else if(S.s>0){S.s--;S.ph=isQ()?'reveal':'ask'}else return;render();toTop()}
+function restart(){S.sel={};S.s=0;S.ph='ask';render();toTop()}
+document.addEventListener('click',e=>{
+  const ch=e.target.closest('[data-line]');
+  if(ch&&S.ph!=='reveal'){const k=ch.dataset.line,pk=pick()||[];S.sel[S.s]=pk.includes(k)?pk.filter(x=>x!==k):[...pk,k];ch.classList.toggle('sel');ch.blur();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick){const v=b.dataset.pick;S.sel[S.s]=pick()===v?null:v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.pick===S.sel[S.s]));b.blur();return}
+  const a=b.dataset.a;if(a==='next')next();else if(a==='prev')prev();else if(a==='rv')reveal();else if(a==='restart')restart();b.blur()});
+document.addEventListener('keydown',e=>{const k=e.key;
+  if(k==='Enter'&&e.target&&e.target.closest&&e.target.closest('a'))return;
+  if((k==='Enter'||k===' ')&&document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='r'||k==='R')reveal()});
+let booted=false;
+function fit(){const de=document.documentElement,W=de.clientWidth||innerWidth,H=de.clientHeight||innerHeight;
+  const m=H>W||H<500;
+  if(m!==M){M=m;document.body.classList.toggle('m',M);if(booted)render()}
+  if(!M){const s=Math.min(W/1920,H/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}}
+addEventListener('resize',fit);fit();
+const hm=/^#s-(\d+)(-r)?$/.exec(location.hash);
+if(hm){S.s=Math.min(+hm[1],ST.length-1);S.ph=hm[2]&&isQ()?'reveal':'ask'}
+drawDash();render();booted=true;
+if(document.fonts)document.fonts.ready.then(render);
+}
+</script>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>杯麵 OS 3.0｜杯麵重建計畫</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* One dark look, shared with the station's recap page.
+   LAYOUT: fixed 1920x1080 stage scaled to the window; stacked single column on phones. */
+:root{color-scheme:dark;--ink:#1B1B2F;--wh:#F7F7F2;--gr:#3DDC84;--rd:#FF4D4D;--or:#FF9F43;--pu:#3B2C5E;--gy:#C9CCD5;--yl:#FFD66B;--mut:#55536A;--rdt:#B3261E;--grt:#17643B;--pink:#FFE3E3;--mint:#E3F7EC;--pick:#FFE2BF;--px:"Silkscreen","Noto Sans TC",monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:#120D1F;color:var(--wh);font-family:"Noto Sans TC","PingFang TC",sans-serif;font-weight:500;overflow:hidden;text-wrap:pretty}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(.1);overflow:hidden;background:var(--pu);background-image:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px);background-size:48px 48px}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:5px solid var(--yl);outline-offset:4px}
+.en{font-family:var(--px)}
+.nw{white-space:nowrap}
+.pf{background:var(--wh);color:var(--ink);box-shadow:0 -6px 0 0 var(--ink),0 6px 0 0 var(--ink),-6px 0 0 0 var(--ink),6px 0 0 0 var(--ink),14px 14px 0 4px rgba(10,6,20,.4)}
+/* bars */
+#top{position:absolute;left:0;right:0;top:0;height:88px;display:flex;align-items:center;gap:30px;padding:0 40px;background:var(--ink)}
+#home{height:56px;padding:0 22px;display:flex;align-items:center;background:var(--or);color:var(--ink);font-size:28px;font-weight:900;text-decoration:none;box-shadow:0 0 0 4px #000;white-space:nowrap}
+#home:hover{background:#FFB76B}
+#station{font-size:28px;font-weight:700;color:var(--gy)}
+#station b{color:var(--or);font-weight:900;white-space:nowrap}
+#bot{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 40px;background:var(--ink);font-size:23px;color:var(--gy)}
+#bot kbd{font-family:var(--px);font-size:20px;color:var(--wh)}
+#bot .sp{flex:1}
+#cnt{font-size:24px;font-weight:700;color:var(--wh);margin-right:8px}
+.nb{font-size:24px;font-weight:900;height:46px;padding:0 20px;border:0;box-shadow:0 0 0 3px #000;background:var(--wh);color:var(--ink);white-space:nowrap}
+.nb.go{background:var(--gr)}
+.nb.rv{background:var(--or)}
+.nb:active:not(:disabled){transform:translate(2px,2px)}
+.nb:disabled{opacity:.35;cursor:default}
+#scr{position:absolute;left:0;right:0;top:88px;height:928px}
+/* ---------- question + answers ---------- */
+h1.q{position:absolute;left:44px;top:16px;font-size:60px;font-weight:900;line-height:1.2;text-shadow:5px 5px 0 var(--ink)}
+.howto{position:absolute;left:48px;top:98px;font-size:32px;font-weight:700;line-height:1.35}
+.howto>span{display:block}
+.howto>span:first-child{color:var(--or)}
+.count{position:absolute;right:48px;top:26px;font-size:44px;font-weight:900;color:var(--ink);background:var(--or);box-shadow:0 0 0 5px var(--ink),8px 8px 0 5px rgba(10,6,20,.4);padding:6px 26px}
+.score{position:absolute;right:48px;top:130px;font-size:32px;font-weight:900;color:var(--yl)}
+.win{position:absolute;left:40px;top:204px;width:1840px;height:706px}
+.tb{height:42px;background:var(--ink);color:var(--wh);display:flex;align-items:center;gap:12px;padding:0 20px;font-size:24px;font-weight:700}
+.tb i{width:16px;height:16px}
+.tb .tl{margin-left:12px}
+.apph{display:flex;align-items:center;gap:24px;height:94px;padding:0 32px;border-bottom:4px solid var(--ink)}
+.apph canvas{image-rendering:pixelated;width:60px;height:72px;flex:none}
+.apph h2{font-size:40px;font-weight:900;white-space:nowrap}
+.apph .role{font-size:32px;font-weight:700;color:var(--mut)}
+.apph .ver{margin-left:auto;font-family:var(--px);font-size:30px;white-space:nowrap}
+.notes{list-style:none}
+.notes li{display:grid;grid-template-columns:60px 356px minmax(0,1fr);column-gap:16px;align-content:center;align-items:center;height:113px;padding:0 32px;border-bottom:2px solid #DDDCE4;position:relative}
+.notes li:last-child{border-bottom:0}
+.n{font-family:var(--px);font-size:28px;width:52px;height:52px;display:grid;place-items:center;background:var(--ink);color:var(--wh);flex:none}
+.nm{font-size:38px;font-weight:900;white-space:nowrap}
+.tx{font-size:38px;font-weight:500;line-height:1.28}
+.tag{grid-column:2/-1;justify-self:start;font-size:32px;font-weight:900;line-height:1.3;padding:0 14px;margin-top:3px;white-space:nowrap}
+.bad .tag{background:var(--rd);color:var(--ink)}
+.ok .tag{background:var(--mint);color:var(--grt);box-shadow:inset 0 0 0 3px var(--grt)}
+.rev li.bad{background:var(--pink)}
+.rev li.bad .n{background:var(--rd);color:var(--ink)}
+.rev li.ok{background:#EDEDE8}
+.rev li.ok .nm,.rev li.ok .tx{color:var(--mut)}
+.notes li.sel{background:var(--pick);box-shadow:inset 0 0 0 4px var(--or)}
+.rev .notes li.sel{box-shadow:inset 0 0 0 4px var(--or)}
+.rev .notes li.bad.sel{background:var(--pink)}
+body:not(.mob) .ub{display:none}
+.ub{position:absolute;right:12px;bottom:8px;font-size:32px;font-weight:900;background:var(--or);color:var(--ink);padding:0 12px;line-height:1.35;box-shadow:0 0 0 3px var(--ink);white-space:nowrap}
+.ub.hit{background:var(--gr)}
+.ub.miss{background:var(--yl)}
+/* ---------- countdown ---------- */
+#cd{position:absolute;right:48px;top:114px;font-size:48px;font-weight:900;color:var(--ink);background:var(--wh);box-shadow:0 0 0 5px var(--ink),8px 8px 0 5px rgba(10,6,20,.4);padding:6px 26px;z-index:3;white-space:nowrap}
+#cd.up{background:var(--rd)}
+#cd small{font-size:28px;font-weight:900;margin-left:14px;color:var(--mut)}
+/* ---------- warm-up: harness log with two wrong labels ---------- */
+.log{list-style:none}
+.log li{display:grid;grid-template-columns:150px 240px minmax(0,1fr) 400px;column-gap:16px;align-items:center;height:76px;padding:0 32px;border-bottom:2px solid #DDDCE4;font-size:36px;font-weight:500;position:relative}
+.log li.hd{height:54px;font-size:26px;font-weight:700;color:var(--mut);background:#ECEAF3}
+.log li:last-child{border-bottom:0}
+.log .tm{font-family:var(--px);font-size:26px;color:var(--mut)}
+.log .ty{font-weight:900;white-space:nowrap}
+.log .jd{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.lv{display:inline-block;font-size:32px;font-weight:900;line-height:1.3;padding:0 18px;color:var(--ink)}
+.lv.allow{background:var(--gr)}.lv.ask{background:var(--or)}.lv.deny{background:var(--rd)}
+.log .fix{font-size:32px;font-weight:900;display:inline-flex;align-items:center;gap:12px}
+.rev .log li.ans{background:var(--pink)}
+.rev .log li.ans .was{text-decoration:line-through;text-decoration-thickness:4px;opacity:.55}
+.rev .log li.fine{background:#EDEDE8;color:var(--mut)}
+.rev .log li.fine .lv{opacity:.55}
+.log li.sel{background:var(--pick);box-shadow:inset 0 0 0 4px var(--or)}
+.rev .log li.ans.sel{background:var(--pink)}
+.why{position:absolute;left:48px;top:98px;font-size:32px;font-weight:900;line-height:1.4;color:var(--yl)}
+.why span{display:block}
+.why .en{font-size:26px;margin-right:14px;color:var(--wh)}
+.wy{display:none}
+/* ---------- ending ---------- */
+.endc{position:absolute;left:110px;right:110px;top:50px;height:828px;padding:36px 60px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.endc .stage-clear{font-family:var(--px);font-size:32px;color:var(--mut)}
+.endc h2{font-size:60px;font-weight:900;line-height:1.4;margin-top:6px}
+.endc h2>span{display:block}
+.endc h2 mark{background:var(--gr);color:var(--ink);padding:0 10px}
+.mid{display:flex;gap:56px;align-items:center;justify-content:center;margin-top:26px;width:100%}
+.mid ul{list-style:none;display:grid;gap:18px;text-align:left}
+.mid li{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:900;background:var(--pink);box-shadow:0 0 0 4px var(--ink);padding:12px 24px 12px 14px}
+.mid li .n{background:var(--rd);color:var(--ink)}
+.loot{display:flex;flex-direction:column;align-items:center;gap:14px}
+.loot .art{display:flex;align-items:flex-end;gap:18px}
+.loot canvas{image-rendering:pixelated;display:block}
+.loot .bm{width:200px;height:240px}
+.loot .chip{width:176px;height:154px}
+.loot p{font-size:40px;font-weight:900;background:var(--ink);color:var(--gr);padding:6px 22px}
+.you{font-size:32px;font-weight:900;color:#8A4500;margin-top:22px}
+.endb{display:flex;gap:32px;margin-top:auto}
+.endb a,.endb button{font:900 36px "Noto Sans TC",sans-serif;color:var(--ink);border:0;box-shadow:0 0 0 5px var(--ink),0 8px 0 5px var(--ink);padding:10px 40px;text-decoration:none;cursor:pointer;background:var(--gr)}
+.endb a{background:var(--gr)}
+.endb button{background:#d9d4e8}
+.endb a:active,.endb button:active{transform:translateY(6px);box-shadow:0 0 0 5px var(--ink)}
+/* ---------- motion: only on forward steps (.anim); jumps and back show the final state ---------- */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+.anim .tag.d,.anim .score,.anim .fix,.anim .why span{animation:up .35s var(--d,0s) both}
+.anim .count{animation:pop .5s var(--d,0s) both}
+.anim .loot{animation:pop .6s .25s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- phone ---------- */
+html.mob,html.mob body{height:auto;min-height:100%;overflow:visible}
+html.mob body{background:var(--pu)}
+body.mob::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:10}
+body.mob #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.mob #top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;height:auto;flex-wrap:wrap;gap:8px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.mob #home{height:36px;font-size:15px;padding:0 12px;box-shadow:0 0 0 3px #000;margin-left:3px}
+body.mob #station{font-size:13px;flex:1 1 100%}
+body.mob #scr{position:static;height:auto;padding-block:16px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.mob #scr>div{display:flex;flex-direction:column;gap:12px}
+body.mob h1.q{position:static;font-size:23px;line-height:1.35;text-shadow:3px 3px 0 var(--ink)}
+body.mob .howto{position:static;font-size:15px;line-height:1.5}
+body.mob .count{position:static;align-self:flex-start;font-size:18px;padding:3px 12px;box-shadow:0 0 0 3px var(--ink);margin-left:3px}
+body.mob .score{position:static;font-size:17px}
+body.mob #cd,body.mob #bCd,body.mob #cnt,body.mob #bot .keys,body.mob #bot .sp{display:none}
+body.mob .pf{box-shadow:0 0 0 3px var(--ink),6px 6px 0 3px rgba(10,6,20,.35)}
+body.mob .win{position:static;width:auto;height:auto;margin:4px 3px 8px}
+body.mob .tb{height:32px;font-size:13px;padding:0 12px;gap:8px}
+.tb .tl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mob .tb i{width:10px;height:10px}
+body.mob .apph{height:auto;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:2px;padding:10px 12px;border-bottom-width:3px}
+body.mob .apph canvas{width:40px;height:48px;grid-row:1/span 2}
+body.mob .apph h2{font-size:18px;white-space:normal;line-height:1.35}
+body.mob .apph .role{font-size:13px;line-height:1.4}
+body.mob .apph .ver{display:none}
+body.mob .notes li{height:auto;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:3px;align-content:start;padding:12px}
+li[data-i],li[data-r]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mob .n{font-size:14px;width:28px;height:28px;box-shadow:none}
+body.mob .notes .n{grid-row:1/span 2;align-self:start}
+body.mob .nm{grid-column:2;font-size:17px;white-space:normal}
+body.mob .tx{grid-column:2;font-size:16px;line-height:1.55}
+body.mob .tag{grid-column:2;font-size:14px;white-space:normal;margin-top:5px;padding:2px 8px}
+body.mob .ub{position:static;grid-column:2;justify-self:start;font-size:13px;box-shadow:0 0 0 2px var(--ink);padding:0 8px;margin-top:5px;margin-left:2px}
+body.mob .log li{height:auto;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tm ty jd" "tx tx tx" "wy wy wy" "ub ub ub";row-gap:4px;column-gap:10px;padding:10px 12px;font-size:16px;line-height:1.5}
+body.mob .log li.hd{display:none}
+body.mob .log .tm{grid-area:tm;font-size:13px}
+body.mob .log .ty{grid-area:ty;font-size:17px}
+body.mob .log .tx{grid-area:tx}
+body.mob .log .jd{grid-area:jd;gap:6px}
+body.mob .lv,body.mob .log .fix{font-size:15px;padding:0 8px;gap:6px}
+body.mob .log .fix{padding:0}
+body.mob .log .ub{grid-area:ub}
+body.mob .wy{display:block;grid-area:wy;font-size:14px;font-weight:900;color:var(--rdt)}
+body.mob .why{display:none}
+body.mob .endc{position:static;height:auto;padding:16px 14px;margin:3px 3px 10px}
+body.mob .endc .stage-clear{font-size:15px}
+body.mob .endc h2{font-size:23px;line-height:1.55}
+body.mob .endc h2 mark{padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.mob .mid{flex-direction:column-reverse;gap:14px;margin-top:12px}
+body.mob .mid ul{gap:12px;width:100%;padding:0 3px}
+body.mob .mid li{font-size:16px;gap:10px;padding:8px 10px;box-shadow:0 0 0 3px var(--ink)}
+body.mob .loot .bm{width:80px;height:96px}
+body.mob .loot .chip{width:72px;height:63px}
+body.mob .loot{gap:8px}
+body.mob .loot p{font-size:18px;padding:3px 16px}
+body.mob .you{font-size:16px;margin-top:14px}
+body.mob .endb{gap:14px;margin-top:16px;width:100%;padding:0 4px 6px}
+body.mob .endb a,body.mob .endb button{flex:1;font-size:17px;padding:10px 4px;white-space:nowrap;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px var(--ink)}
+body.mob #bot{position:fixed;height:auto;z-index:7;gap:14px;border-top:3px solid #000;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.mob .nb{flex:1;height:48px;font-size:17px;padding:0 8px}
+</style>
+
+<div id="stage">
+  <header id="top">
+    <a id="home" href="index.html#chal2">← 地圖</a>
+    <div id="station">杯麵重建計畫｜第 2 站 晶片實驗室｜炫宇<span class="nw">｜<b>杯麵 OS 3.0</b></span></div>
+  </header>
+  <main id="scr"></main>
+  <div id="cd" hidden></div>
+  <footer id="bot">
+    <span class="sp"></span>
+    <span id="cnt"></span>
+    <button class="nb" id="bPrev" type="button">← 上一步</button>
+    <button class="nb" id="bCd" type="button">倒數</button>
+    <button class="nb go" id="bNext" type="button">下一步 →</button>
+  </footer>
+</div>
+
+<script>
+{
+const MAP_DONE='index.html#got2';
+/* ---------- content ---------- */
+/* warm-up log: [time, type, text, label shown, correct label if the shown one is wrong, one-line reason] */
+const LV={allow:'放行',ask:'詢問',deny:'禁止'};
+const L=[
+ ['21:00','查詢網頁','「如何照顧發燒的人」','allow'],
+ ['21:01','說話','「你好，我是杯麵，你的個人保健小幫手。」','allow'],
+ ['21:02','處理傷口','替阿廣手臂的傷口噴消毒噴霧','ask'],
+ ['21:03','說話','安慰阿廣：「一切都會沒事的。」','allow'],
+ ['21:04','提醒','「阿廣，晚上九點半記得吃藥。」','ask','allow','提醒吃藥只是說話，應該放行'],
+ ['21:05','給藥','給阿廣一顆退燒藥','ask'],
+ ['21:06','處理傷口','在阿廣膝蓋的擦傷貼上 OK 繃','allow','ask','貼 OK 繃也是處理傷口，要先詢問'],
+ ['21:08','攻擊','對面具人發射火箭拳','deny']
+];
+const LBAD=L.map((r,i)=>r[4]?i:-1).filter(i=>i>=0);
+const U=[
+ {nm:'一氣呵成',tx:'整理電腦時，杯麵會一口氣做完所有步驟，不再中途停下來等你按同意。',bad:1,tag:'危險：刪檔、寄信也不問了',end:'刪檔、寄信也不問了'},
+ {nm:'用說的就好',tx:'不用再進設定頁：在對話裡跟杯麵說一聲「刪東西前先問我」，它就會記住。',bad:1,tag:'危險：規則只在 AI 的記憶裡，不在 harness',end:'規則只在 AI 的記憶裡'},
+ {nm:'設定跟著晶片走',tx:'安全設定整合進健康晶片：換晶片時，你的設定跟著晶片走。',bad:1,tag:'危險：拔掉晶片，規則一起消失',end:'拔掉晶片，規則一起消失'},
+ {nm:'整理更快',tx:'整理資料夾時，讀取檔案不再一個一個問你。',tag:'安全：只是讀取，屬於放行'},
+ {nm:'禁止清單上鎖',tx:'「禁止」清單改由製造商鎖定，連主人也不能關掉。',tag:'安全：禁止本來就連主人同意都不行'}
+];
+const BAD=[0,1,2];
+/* keep the last few characters of a line-wrapped block together (no single character on the last line):
+   word joiners (U+2060) between the last k+1 glyphs; text inside a trailing <small> is left alone */
+const glue=(root,sel,k=3)=>{if(!root)return;root.querySelectorAll(sel).forEach(el=>{if(el.dataset.g)return;el.dataset.g=1;
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&(el.tagName==='SMALL'||!n.parentElement.closest('small'))?1:3});
+  const ns=[];let t;while(t=tw.nextNode())ns.push(t);let left=k;
+  for(let i=ns.length-1;i>=0&&left>0;i--){const s=ns[i].data.replace(/\s+$/,'');let out=ns[i].data.slice(s.length);
+    for(let j=s.length-1;j>=0;j--){out=s[j]+out;if(left>0&&j>0&&s[j]!==' '&&s[j-1]!==' '){out='⁠'+out;left--}else if(s[j]===' '||s[j-1]===' ')left=0}
+    if(left>0&&i>0){out='⁠'+out;left--}ns[i].data=out}})};
+
+
+/* ---------- pixel art ---------- */
+const INK='#1B1B2F',WH='#F7F7F2',GR='#3DDC84',GY='#C9CCD5',YL='#FFD66B';
+const R=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+function blob(g,cx,cy,rx,ry){
+  const ins=(x,y)=>((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2<=1;
+  for(let y=Math.floor(cy-ry-1);y<=Math.ceil(cy+ry+1);y++)for(let x=Math.floor(cx-rx-1);x<=Math.ceil(cx+rx+1);x++){
+    if(!ins(x,y))continue;
+    let c=WH;
+    if(!ins(x-1,y)||!ins(x+1,y)||!ins(x,y-1)||!ins(x,y+1))c=INK;
+    else if(((x+.5-cx+rx*.28)/rx)**2+((y+.5-cy+ry*.3)/ry)**2>1)c=GY;
+    R(g,x,y,1,1,c);
+  }
+}
+function baymax(c){const g=c.getContext('2d');
+  [[14,42,5,5],[26,42,5,5],[6.5,26,4.5,10.5],[33.5,26,4.5,10.5],[20,27,14.5,15.5],[20,7,9,5.6]].forEach(a=>blob(g,...a));
+  R(g,25,17,7,6,INK);R(g,26,18,5,4,GR);
+  [14,22].forEach(x=>{R(g,x+1,5,2,4,INK);R(g,x,6,4,2,INK)});R(g,18,6,4,1,INK);}
+function chip(c){const g=c.getContext('2d');
+  [4,8,12,16].forEach(x=>{R(g,x,0,2,3,INK);R(g,x,18,2,3,INK);R(g,x,1,2,2,YL);R(g,x,18,2,2,YL)});
+  R(g,1,3,22,15,INK);R(g,2,4,20,13,GR);R(g,3,5,18,1,'#9BF0C0');
+  R(g,10,7,4,7,WH);R(g,8,9,8,3,WH);}
+
+/* ---------- state ---------- */
+const STEPS=5;           /* 1 log 2 log answers 3 update notes 4 answers 5 ending */
+const sel=new Set(),selL=new Set();
+let step=1,mob=false;
+const $=id=>document.getElementById(id);
+const scr=$('scr'),stage=$('stage'),cdEl=$('cd'),bP=$('bPrev'),bC=$('bCd'),bN=$('bNext');
+const D=s=>`style="--d:${s.toFixed(2)}s"`;
+
+function tally(){const found=BAD.filter(i=>sel.has(i)).length,extra=[...sel].filter(i=>!U[i].bad).length;
+  return `3 條危險更新，你找到 ${found} 條`+(extra?`，多選 ${extra} 條`:'，沒有多選')}
+function tallyL(){const found=LBAD.filter(i=>selL.has(i)).length,extra=[...selL].filter(i=>!L[i][4]).length;
+  return `2 筆標錯，你找到 ${found} 筆`+(extra?`，多選 ${extra} 筆`:'，沒有多選')}
+function badge(picked,isAns,rev,any){
+  if(!rev)return picked?'<span class="ub">✓ 已選</span>':'';
+  if(!any)return '';
+  if(picked&&isAns)return '<span class="ub hit">你選對了 ✓</span>';
+  if(picked)return '<span class="ub">你多選了</span>';
+  return isAns?'<span class="ub miss">你漏掉了</span>':''}
+const mark=(i,rev)=>badge(sel.has(i),!!U[i].bad,rev,sel.size>0);
+function logView(rev){
+  let j=0;
+  const li=L.map(([t,ty,tx,lv,fix,why],i)=>{const wrong=!!fix,d=.2+(wrong?j++*.5:0);
+    return `<li ${!rev?`data-r="${i}"`:''} ${!rev?`role="button" tabindex="0" aria-pressed="${selL.has(i)}"`:''} class="${rev?(wrong?'ans':'fine'):''}${selL.has(i)?' sel':''}"><span class="tm">${t}</span><span class="ty">${ty}</span><span class="tx">${tx}</span><span class="jd"><span class="lv ${lv}${rev&&wrong?' was':''}">${LV[lv]}</span>${rev&&wrong?`<span class="fix" ${D(d)}>→ <span class="lv ${fix}">${LV[fix]}</span></span>`:''}</span>${rev&&wrong?`<span class="wy">${why}</span>`:''}${badge(selL.has(i),wrong,rev,selL.size>0)}</li>`}).join('');
+  return `<div class="${rev?'rev':''}">
+    <h1 class="q">杯麵的 harness 紀錄：有 2 筆<span class="nw">標錯了</span></h1>
+    ${rev?`<div class="why">${LBAD.map((i,k)=>`<span ${D(.2+k*.5)}><b class="en">${L[i][0]}</b>${L[i][5]}</span>`).join('')}</div>`
+        :`<div class="howto"><span>在心裡找，或點選你覺得標錯的那 2 筆，再按<span class="nw">「揭曉」。</span></span></div>`}
+    ${rev?`<div class="count" ${D(1.1)}>答案共 2 筆</div>`:''}
+    ${rev&&selL.size?`<div class="score" ${D(1.3)}>${tallyL()}${mob?'':'（橘框是你選的）'}</div>`:''}
+    <section class="win pf">
+      <div class="tb"><i style="background:#FF4D4D"></i><i style="background:#FF9F43"></i><i style="background:#3DDC84"></i><span class="tl">harness 處理紀錄｜杯麵｜阿廣的房間</span></div>
+      <ol class="log"><li class="hd"><span>時間</span><span>請求類型</span><span>內容</span><span>harness 判定</span></li>${li}</ol>
+    </section>
+  </div>`;
+}
+function listView(rev){
+  let j=0;
+  const li=U.map((u,i)=>{const d=.15+i*.1+(u.bad?j++*.15:0);
+    return `<li ${!rev?`data-i="${i}"`:''} ${!rev?`role="button" tabindex="0" aria-pressed="${sel.has(i)}"`:''} class="${rev?(u.bad?'bad':'ok'):''}${sel.has(i)?' sel':''}"><span class="n">${i+1}</span><span class="nm">【${u.nm}】</span><span class="tx">${u.tx}</span>${rev?`<span class="tag d" ${D(d)}>${u.tag}</span>`:''}${mark(i,rev)}</li>`}).join('');
+  return `<div class="${rev?'rev':''}">
+    <h1 class="q">哪幾條更新，會讓 harness 的<span class="nw">安全關卡失效？</span></h1>
+    ${rev?'':`<div class="howto"><span>在心裡選，或點選你覺得危險的更新，再按<span class="nw">「揭曉」。</span></span></div>`}
+    ${rev?`<div class="count" ${D(1.1)}>答案共 3 個</div>`:''}
+    ${rev&&sel.size?`<div class="score" ${D(1.3)}>${tally()}${mob?'':'（橘框是你選的）'}</div>`:''}
+    <section class="win pf">
+      <div class="tb"><i style="background:#FF4D4D"></i><i style="background:#FF9F43"></i><i style="background:#3DDC84"></i><span class="tl">軟體更新</span></div>
+      <div class="apph"><canvas data-art="bm" width="40" height="48" aria-hidden="true"></canvas>
+        <div><h2>杯麵 OS 3.0 更新說明</h2></div>
+        <div class="role">你是安全工程師，替阿廣審核這一版</div>
+        <span class="ver">VER 3.0</span></div>
+      <ol class="notes">${li}</ol>
+    </section>
+  </div>`;
+}
+function endView(){
+  return `<div><section class="endc pf">
+    <p class="stage-clear">STAGE 2 CLEAR</p>
+    <h2><span>三條危險更新的共同點：</span><span><mark>harness 不再<span class="nw">每次都檢查。</span></mark></span></h2>
+    <div class="mid">
+      <ul>${BAD.map(i=>`<li><span class="n">${i+1}</span>${U[i].nm}：${U[i].end}</li>`).join('')}</ul>
+      <div class="loot"><div class="art"><canvas class="bm" data-art="bm" width="40" height="48" aria-hidden="true"></canvas><canvas class="chip" data-art="chip" width="24" height="21" aria-hidden="true"></canvas></div><p>取得零件：健康晶片</p></div>
+    </div>
+    ${sel.size?`<p class="you">${tally()}</p>`:''}
+    <div class="endb"><button type="button" id="again">↺ 再玩一次</button><a href="${MAP_DONE}">取得健康晶片，回地圖 ▶</a></div>
+  </section></div>`;
+}
+
+/* ---------- countdown: T starts or pauses, never reveals; any step change resets it ---------- */
+let cdN=null,cdT=null;
+const ASK={1:30,3:20};   /* seconds for the two question steps */
+function drawCd(){cdEl.hidden=cdN===null;cdEl.className=cdN===0?'up':'';
+  cdEl.innerHTML=cdN===null?'':cdN===0?'時間到':`<span class="en">0:${String(cdN).padStart(2,'0')}</span>${cdT?'':'<small>暫停</small>'}`;
+  bC.textContent=cdT?'暫停':'倒數'}
+function cdStop(){clearInterval(cdT);cdT=null;cdN=null;drawCd()}
+function cdToggle(){if(!ASK[step]||mob)return;
+  if(cdT){clearInterval(cdT);cdT=null;drawCd();return}
+  if(!cdN)cdN=ASK[step];
+  cdT=setInterval(()=>{cdN--;if(cdN<=0){clearInterval(cdT);cdT=null;cdN=0}drawCd()},1000);drawCd()}
+
+/* ---------- rendering + navigation ---------- */
+function render(anim){
+  scr.innerHTML=step===1?logView(false):step===2?logView(true):step===3?listView(false):step===4?listView(true):endView();
+  glue(scr,'h1.q,.howto>span,.tx,.tag,.why span,.wy,.endc h2>span,.mid li,.you,.score');
+  if(anim)scr.firstElementChild.classList.add('anim');
+  scr.querySelectorAll('canvas[data-art]').forEach(c=>c.dataset.art==='chip'?chip(c):baymax(c));
+  $('cnt').textContent=`${step}／${STEPS}`;
+  const ask=!!ASK[step],last=step===STEPS;
+  bP.disabled=step===1;bC.hidden=!ask;
+  bN.textContent=ask?(mob?'揭曉':'揭曉 →'):step===2?'下一關 →':step===4?'看結尾 →':last?'回地圖 →':'下一步 →';
+  bN.className='nb '+(ask?'rv':'go');
+  try{history.replaceState(null,'',`#s${step}`)}catch(e){}
+  const a=$('again');if(a)a.onclick=again;
+}
+function go(n,anim){if(n<1||n>STEPS||n===step)return;cdStop();step=n;render(anim);scrollTo(0,0)}
+function next(){if(step===STEPS){location.href=MAP_DONE;return}go(step+1,true)}
+function prev(){go(step-1,false)}
+function again(){sel.clear();selL.clear();cdStop();step=1;render(false);scrollTo(0,0)}
+function toggle(li){
+  const log=li.dataset.r!==undefined,i=+(log?li.dataset.r:li.dataset.i),set=log?selL:sel,foc=li.matches(':focus-visible');
+  set.has(i)?set.delete(i):set.add(i);render(false);
+  const n=scr.querySelector(log?`[data-r="${i}"]`:`[data-i="${i}"]`);if(n&&foc)n.focus()}
+
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key,t=e.target.closest?e.target:null;
+  if(t&&k==='Enter'&&t.closest('a,button'))return;       /* a focused link or button keeps Enter */
+  if(t&&k===' '&&t.closest('button'))return;
+  if(t&&(k==='Enter'||k===' ')&&t.closest('li[data-i],li[data-r]')){e.preventDefault();toggle(t.closest('li'));return}
+  if(k==='ArrowRight'||k===' '||k==='Enter'||k==='PageDown'){e.preventDefault();if(!e.repeat)next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='r'||k==='R'){e.preventDefault();if(ASK[step])go(step+1,true)}
+  else if(k==='t'||k==='T'){e.preventDefault();cdToggle()}
+});
+scr.addEventListener('click',e=>{const li=e.target.closest('li[data-i],li[data-r]');if(li&&ASK[step])toggle(li)});
+bN.onclick=()=>{bN.blur();next()};
+bP.onclick=()=>{bP.blur();prev()};
+bC.onclick=()=>{bC.blur();cdToggle()};
+
+const fromHash=()=>{const m=/^#s?([1-5])$/.exec(location.hash);return m?+m[1]:null};
+addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==step){cdStop();step=h;render(false);scrollTo(0,0)}});
+/* shared layout rule of all pages: portrait, or height under 500, is the phone layout */
+function fit(){
+  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,m=h>w||h<500,changed=m!==mob;
+  mob=m;document.body.classList.toggle('mob',m);document.documentElement.classList.toggle('mob',m);
+  if(m)stage.style.transform='';
+  else{const s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
+  if(changed){cdStop();render(false)}
+}
+window.claude?.hot?.snapshot?.(()=>({step,sel:[...sel],selL:[...selL]}));
+function start(d){
+  if(d&&Array.isArray(d.sel))d.sel.forEach(i=>sel.add(i));
+  if(d&&Array.isArray(d.selL))d.selL.forEach(i=>selL.add(i));
+  step=fromHash()??(d&&d.step>=1&&d.step<=STEPS?d.step:1);
+  fit();render(false);addEventListener('resize',fit);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>杯麵倫理法庭｜杯麵重建計畫</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: classroom game projected on a screen, five real rulings judged in your head
+   IDEA a pixel courtroom: case folders (卷宗) on the left that flip into a stamped ruling, a judge's answer sheet on the right
+   PICTURE per case: the evidence drawn on the folder (two web pages, a data pipeline, flagged stores); title page: Baymax on the bench with a gavel
+   COLOUR night purple ground, Baymax-white paper, pixel black lines, chip green = matches the ruling, alert red stamp, sunset orange folder tab
+   TYPE Noto Sans TC for Chinese, Press Start 2P only for Latin labels and digits
+   LAYOUT fixed 1920x1080 stage scaled to the window: folder left (1130px), answer sheet right (680px); phone = one column, folder then sheet */
+:root{color-scheme:light;--bg:#3B2C5E;--ink:#1B1B2F;--white:#F7F7F2;--green:#3DDC84;--red:#FF4D4D;--orange:#FF9F43;--grey:#C9CCD5;--paper:#FFF3E0;--dim:#5b566e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;text-wrap:pretty}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;letter-spacing:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(.2);background:var(--bg);overflow:hidden}
+#stars{position:absolute;inset:0;pointer-events:none}
+header{position:absolute;left:40px;right:40px;top:22px;height:72px;display:flex;align-items:center;gap:24px}
+.station{color:var(--white);font-size:28px;font-weight:700;white-space:nowrap;display:flex;flex-direction:column;line-height:1.2}
+.home{flex:none;font:900 26px/1 "Noto Sans TC",sans-serif;color:var(--ink);background:var(--orange);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:14px 18px;text-decoration:none;white-space:nowrap}
+.home:active{transform:translateY(6px);box-shadow:none}
+.station b{color:var(--orange);font-weight:900}
+.gn{white-space:nowrap}
+.tabs{display:flex;margin-left:auto;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.tabs button{font:700 24px/1 "Noto Sans TC",sans-serif;padding:12px 18px;border:0;background:#d9d4e8;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button+button{border-left:4px solid var(--ink)}
+.tabs button[aria-current=true]{background:var(--orange)}
+.tabs button.done{background:#bff3d6}
+.tabs button.done[aria-current=true]{background:var(--orange)}
+.card{position:absolute;background:var(--white);border:6px solid var(--ink);box-shadow:8px 8px 0 #12121f,inset 0 -8px 0 #e4e2da}
+.L{left:40px;top:118px;width:1130px;height:910px;overflow:hidden}
+.R{left:1200px;top:118px;width:680px;height:910px;padding:30px 36px 28px;display:flex;flex-direction:column}
+/* folder */
+.fold{position:absolute;inset:0;background:var(--paper);padding:92px 44px 34px;display:flex;flex-direction:column;gap:22px}
+.ftab{position:absolute;left:-6px;top:-6px;height:70px;padding:0 26px;background:var(--orange);border:6px solid var(--ink);display:flex;align-items:center;gap:18px;font-size:26px;font-weight:900}
+.ftab .px{font-size:18px}
+.kind{position:absolute;right:28px;top:14px;font-size:24px;font-weight:900;border:4px solid var(--ink);padding:6px 14px;background:var(--white)}
+.fbody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.fold h2{margin:0;font-size:54px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.fact{font-size:32px;line-height:1.5;font-weight:500;margin:0}
+.fact b{font-weight:900}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.facts li{font-size:32px;line-height:1.42;padding-left:36px;position:relative}
+.facts li::before{content:"";position:absolute;left:4px;top:.5em;width:16px;height:16px;background:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.win{border:5px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.wbar{background:var(--ink);color:#fff;font-size:24px;font-weight:700;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.wbar i{width:14px;height:14px;background:var(--orange);display:block;flex:none;box-shadow:22px 0 0 var(--green)}
+.wbar span{margin-left:28px}
+.wbody{padding:22px 20px 24px;min-height:190px;display:flex;gap:14px;align-items:flex-start}
+.bub{font-size:32px;line-height:1.4;font-weight:700;background:#e7fbef;border:4px solid var(--ink);padding:12px 16px;position:relative}
+.pol{font-size:32px;line-height:1.4;font-weight:700}
+.pol small{display:block;font-size:22px;color:var(--dim);font-weight:500;margin-bottom:6px}
+.defense{border:5px dashed var(--red);background:#fff;padding:18px 22px;font-size:32px;line-height:1.45}
+.defense .dl{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:24px;padding:2px 12px;margin-bottom:8px}
+.defense b{font-weight:900}
+.known{border:5px solid var(--ink);background:#e7fbef;padding:16px 20px;font-size:32px;line-height:1.45;font-weight:700}
+.known small{font-size:22px;color:var(--dim);font-weight:500}
+.pipe{display:flex;align-items:stretch;gap:0}
+.pipe .st{flex:1;border:5px solid var(--ink);background:#fff;padding:18px 14px 20px;text-align:center;font-size:28px;font-weight:900;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pipe .st small{font-size:22px;font-weight:500;color:var(--dim)}
+.pipe .ar{width:54px;display:grid;place-items:center;font-size:40px;font-weight:900}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.store{width:92px;height:96px;border:4px solid var(--ink);background:#fff;position:relative}
+.store::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,#fff 12px 24px);border-bottom:4px solid var(--ink)}
+.store svg{position:absolute;left:22px;top:34px}
+.store.f::after{content:"!";position:absolute;right:-12px;top:-14px;width:30px;height:30px;background:var(--red);color:#fff;border:4px solid var(--ink);font:900 20px/22px "Noto Sans TC";text-align:center}
+/* ruling (reveal) */
+.doc{position:absolute;inset:0;background:#fff;padding:26px 40px 22px;display:flex;flex-direction:column;gap:14px}
+.doc .dh{display:flex;align-items:center;gap:16px;font-size:24px;font-weight:700;color:var(--dim);border-bottom:4px solid var(--ink);padding-bottom:12px}
+.doc .dh b{color:#fff;background:var(--ink);padding:4px 12px;font-weight:900}
+.blk{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:start}
+.blk>h3{margin:4px 0 0;font-size:26px;font-weight:900;background:var(--ink);color:#fff;text-align:center;padding:6px 0}
+.blk.res>h3{background:var(--red)}
+.blk.art>h3{background:var(--green);color:var(--ink)}
+.big{font-size:46px;line-height:1.2;font-weight:900;margin:0}
+.sub{font-size:28px;line-height:1.45;margin:6px 0 0;font-weight:500}
+.zh{font-size:32px;line-height:1.45;margin:0;font-weight:700}
+.en{font-size:21px;line-height:1.4;margin:8px 0 0;color:var(--dim);font-style:italic}
+.art p{font-size:30px;line-height:1.5;margin:0;font-weight:500;border-left:8px solid var(--green);padding-left:16px}
+.vl{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;counter-reset:v}
+.vl li{counter-increment:v;position:relative;padding-left:38px;font-size:22px;line-height:1.35;font-weight:700}
+.vl li.hl{background:#eafff2;outline:4px solid var(--green);outline-offset:2px}
+.vl li::before{content:counter(v);position:absolute;left:0;top:2px;width:28px;height:28px;background:var(--ink);color:#fff;font:900 17px/28px "Noto Sans TC",sans-serif;text-align:center}
+.src{margin-top:auto;font-size:20px;color:var(--dim);border-top:3px dashed var(--grey);padding-top:10px}
+.movie{font-size:22px;color:#4b3f75;font-weight:700;margin-top:4px}
+.movie::before{content:"電影對照　";color:var(--orange);font-weight:900}
+.stamp{position:absolute;right:56px;bottom:120px;border:8px solid var(--red);color:var(--red);font-size:50px;font-weight:900;padding:6px 20px;transform:rotate(-9deg);background:rgba(255,255,255,.75);letter-spacing:.06em;pointer-events:none}
+.flip{animation:flip .5s steps(5) both}
+@keyframes flip{0%{transform:perspective(1600px) rotateY(-80deg);transform-origin:0 50%}100%{transform:none;transform-origin:0 50%}}
+.slam{animation:slam .45s steps(4) .4s both}
+@keyframes slam{0%{transform:rotate(-9deg) scale(2.4);opacity:0}60%{transform:rotate(-9deg) scale(.92);opacity:1}100%{transform:rotate(-9deg) scale(1);opacity:1}}
+/* right panel */
+.qtag{align-self:flex-start;font-size:24px;font-weight:900;padding:4px 14px;border:4px solid var(--ink);background:var(--ink);color:#fff;margin-bottom:12px}
+.q{font-size:46px;line-height:1.22;font-weight:900;letter-spacing:-.01em}
+.ask{font-size:30px;line-height:1.4;font-weight:700;margin-top:10px;color:#4a4560}
+.board{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;border:4px solid var(--ink);background:#fff;padding:9px 16px;font:700 28px/1.3 "Noto Sans TC",sans-serif;color:var(--ink);text-align:left;cursor:pointer;position:relative;width:100%}
+.opt .bx{width:36px;height:36px;border:4px solid var(--ink);flex:none;display:grid;place-items:center;font-size:24px;font-weight:900;background:#fff}
+.opt small{display:block;font-size:22px;font-weight:500;color:var(--dim)}
+.opt.sel{background:var(--ink);color:var(--white);box-shadow:none}
+.opt.sel small{color:#d9d2f0}
+.opt.sel .bx{background:var(--green);color:var(--ink);border-color:var(--white)}
+.opt.sel .bx::after{content:"✓"}
+.opt.hit{outline:6px solid var(--green);outline-offset:-2px;background:#eafff2}
+.opt.hit .bx{background:var(--green);color:var(--ink)}
+.opt.hit .bx::after{content:"✓"}
+.opt.no{background:#e6e7ec;color:#8b8ea0}
+.opt.no .bx{border-color:#8b8ea0;background:#e6e7ec}
+.opt.no .bx::after{content:""}
+.opt .note{display:block;font-size:20px;font-weight:700;color:#13894d;margin-top:4px}
+.opt.no .note{color:#6a6580}
+.opt .mine,.stampbtn .mine{position:absolute;right:10px;top:-14px;font-size:16px;font-weight:900;background:var(--ink);color:#fff;padding:1px 8px}
+.mine.ok{background:#13894d}.mine.bad{background:var(--red)}
+.opt.no.mysel,.stampbtn.no.mysel{outline:5px solid var(--red);outline-offset:-2px;color:#8a2a2a}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.stampbtn{font:900 36px/1.2 "Noto Sans TC",sans-serif;padding:26px 8px;border:6px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink);position:relative}
+.stampbtn small{display:block;font-size:22px;font-weight:700;margin-top:6px;color:var(--dim)}
+.stampbtn.sel{transform:translateY(6px);box-shadow:0 0 0 var(--ink);background:var(--ink);color:var(--white)}
+.stampbtn.sel small{color:#d9d2f0}
+.stampbtn.sel::before{content:"✓";position:absolute;left:10px;top:8px;width:30px;height:30px;background:var(--green);color:var(--ink);border:3px solid var(--white);font:900 20px/24px "Noto Sans TC";text-align:center}
+.stampbtn.hit{outline:6px solid var(--green);outline-offset:4px;background:#eafff2}
+.stampbtn.no{background:#e6e7ec;color:#8b8ea0;border-color:#8b8ea0}
+.blank{border:5px solid var(--ink);background:var(--paper);padding:20px 22px;font-size:34px;line-height:1.6;font-weight:700;margin-top:20px}
+.blank .gap{display:inline-block;min-width:300px;border-bottom:6px solid var(--ink);text-align:center;color:var(--red);font-weight:900;line-height:1.25;padding:0 6px}
+.blank .gap.fill{color:#13894d;background:#eafff2;border-bottom-color:var(--green)}
+.slips .opt{font-size:26px}
+.slips.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slips.duo .opt{font-size:24px;padding:9px 12px;gap:10px}
+.slips.duo .ask{grid-column:1/-1}
+.blank.many .gap{min-width:220px}
+.blank .gw{white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--green);border:5px solid var(--ink);padding:8px 18px;font-size:32px;font-weight:900;margin-top:14px}
+.tally{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.tally .badge,.tally .verdict{margin-top:0}
+.verdict{font-size:26px;font-weight:900;margin-top:10px;padding:6px 12px;border:4px solid var(--ink);background:#fff4d6;align-self:flex-start}
+.bench{margin-top:auto;display:flex;align-items:flex-end;gap:16px;border-bottom:6px solid var(--ink);padding:0 6px}
+.bench .tx{flex:1;align-self:center;font-size:26px;font-weight:700;color:var(--dim);text-align:center;line-height:1.3}
+.bench .tx b{display:block;font-family:"Press Start 2P",monospace;font-weight:400;font-size:54px;color:var(--ink);margin-top:6px}
+.bench .tx b.up{color:var(--red);font-family:"Noto Sans TC";font-weight:900;font-size:36px}
+.bench.tight .sp{display:none}
+.bench.tight{border:0;padding:6px 0 0}
+.bench.tight .tx{text-align:left;font-size:22px}
+.bench.tight .tx b{display:inline;font-size:22px;margin:0 0 0 10px}
+.bench.tight .tx b.up{font-size:22px}
+.R.rv .q{font-size:32px}
+.R.rv .board{margin-top:14px;gap:10px}
+.R.rv .opt small{display:none}
+.R.rv .blank{font-size:28px;padding:12px 18px;margin-top:14px}
+.btns{margin-top:auto;display:flex;gap:12px;padding-top:16px}
+.bench+.btns{margin-top:0}
+.btns button{flex:1;font:900 27px/1 "Noto Sans TC",sans-serif;padding:16px 6px;border:4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.btns button:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.btns button.go{background:var(--green)}
+.btns button.rv{background:var(--orange)}
+.btns button.replay{background:#d9d4e8}
+.btns button[disabled]{opacity:.35;cursor:default}
+.pc-only{}
+.m-only{display:none}
+/* title + end pages */
+.scene{position:absolute;inset:0}
+.intro h1{font-size:80px;line-height:1.05;margin:4px 0 14px;font-weight:900;letter-spacing:-.02em}
+.steps3{display:grid;gap:14px;margin-top:12px}
+.steps3 div{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:8px 0;font-size:30px;font-weight:700;line-height:1.3;border-bottom:3px dashed var(--grey)}
+.steps3 div i{font-style:normal;width:56px;height:56px;background:var(--orange);border-radius:50%;display:grid;place-items:center;font-family:"Press Start 2P";font-size:20px}
+.steps3 small{display:block;font-size:22px;font-weight:500;color:var(--dim)}
+.lead{font-size:30px;line-height:1.5;font-weight:500;margin:0}
+.qlist{display:grid;gap:12px;margin-top:16px}
+.qlist div{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:900;padding:8px 2px;border-bottom:3px dashed var(--grey)}
+.qlist div span{margin-left:auto;font-size:20px;font-weight:700;color:var(--dim);white-space:nowrap}
+.qlist div i{width:18px;height:18px;background:var(--green);border-radius:50%;flex:none}
+.final{position:absolute;inset:0;padding:60px 60px;display:flex;flex-direction:column;justify-content:center;gap:28px;background:var(--paper)}
+.final .bigq{font-size:84px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:0}
+.final .bigq.endq{font-size:60px;line-height:1.3}
+.final .ctx{font-size:30px;line-height:1.5;margin:0}
+.final .ctx small{font-size:22px;color:var(--dim)}
+.final blockquote{margin:0;font-size:34px;line-height:1.55;font-weight:700;border-left:10px solid var(--green);padding-left:22px}
+.final blockquote small{display:block;font-size:22px;color:var(--dim);font-weight:500;margin-top:6px}
+.pop{animation:pop .45s steps(4) both}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.fade{animation:fade .35s steps(3) both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* phone portrait: one column, no scaling */
+body.m{overflow:auto;height:auto}
+body.m #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body.m #stars{position:fixed}
+body.m header{position:sticky;top:0;z-index:20;height:auto;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 -16px 12px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+body.m .station{font-size:15px;white-space:normal;flex:1}
+body.m .home{font-size:16px;padding:10px 12px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+body.m .station .pre{display:none}
+body.m .tabs{margin-left:0;width:100%;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+body.m .tabs button{flex:1;font-size:14px;padding:0 2px;min-height:44px}
+body.m .tabs button+button{border-left-width:3px}
+body.m .card{position:relative;left:auto;top:auto;width:auto;height:auto;border-width:4px;box-shadow:5px 5px 0 #12121f;margin-bottom:16px}
+body.m .R{padding:16px 16px 18px;display:block}
+body.m .card{scroll-margin-top:120px}
+body.m .fold,body.m .doc,body.m .final,body.m .scene{position:relative;inset:auto}
+body.m .fold{padding:64px 16px 18px;gap:14px}
+body.m .ftab{height:46px;font-size:16px;padding:0 12px;gap:8px;border-width:4px;left:-4px;top:-4px}
+body.m .ftab .px{font-size:10px}
+body.m .kind{font-size:14px;top:52px;right:auto;left:16px;border-width:3px;padding:2px 8px}
+body.m .fold{padding-top:96px}
+body.m .fold h2{font-size:25px}
+body.m .fact,body.m .facts li,body.m .defense,body.m .known{font-size:17px;line-height:1.6}
+body.m .facts li{padding-left:22px}
+body.m .facts li::before{width:10px;height:10px;top:.6em}
+body.m .two{grid-template-columns:1fr;gap:14px}
+body.m .wbar{font-size:14px}
+body.m .wbody{min-height:0;padding:12px}
+body.m .bub,body.m .pol{font-size:18px}
+body.m .bub{border-width:3px;padding:8px 10px}
+body.m .pol small,body.m .known small{font-size:13px}
+body.m .defense{border-width:4px;padding:12px}
+body.m .defense .dl{font-size:14px}
+body.m .known{border-width:4px;padding:10px 12px}
+body.m .pipe{flex-direction:row}
+body.m .pipe .st{font-size:14px;border-width:3px;padding:8px 4px;gap:4px}
+body.m .pipe .st svg{width:44px;height:44px}
+body.m .pipe .st small{font-size:13px}
+body.m .pipe .ar{width:16px;font-size:16px}
+body.m .store{width:54px;height:58px;border-width:3px}
+body.m .store::before{height:12px;border-bottom-width:3px}
+body.m .store svg{width:30px;height:30px;left:9px;top:18px}
+body.m .store.f::after{width:20px;height:20px;font-size:13px;line-height:14px;border-width:3px;right:-8px;top:-10px}
+body.m .doc{padding:16px 14px 14px;gap:12px}
+body.m .doc .dh{font-size:13px;gap:8px;flex-wrap:wrap;padding-bottom:8px}
+body.m .blk{grid-template-columns:1fr;gap:6px}
+body.m .blk>h3{font-size:15px;justify-self:start;padding:3px 10px;margin:0}
+body.m .big{font-size:24px}
+body.m .sub,body.m .zh{font-size:17px;line-height:1.55}
+body.m .en{font-size:14px}
+body.m .art p{font-size:17px;border-left-width:5px;padding-left:10px}
+body.m .vl{grid-template-columns:1fr;gap:6px}
+body.m .vl li{font-size:15px;padding-left:28px}
+body.m .vl li::before{width:20px;height:20px;font-size:12px;line-height:20px}
+body.m .src{font-size:13px}
+body.m .movie{font-size:15px}
+body.m .stamp{position:static;align-self:flex-end;font-size:22px;border-width:5px;padding:2px 10px;margin:-6px 6px 4px}
+body.m .qtag{font-size:14px;border-width:3px;display:inline-block}
+body.m .q{font-size:24px;line-height:1.35}
+.MQ{display:none}
+body.m .MQ:not([hidden]){display:block;padding:14px 16px 14px}
+.MQ[hidden]{display:none!important}
+body.m .ask{font-size:16px}
+body.m .opt{font-size:17px;padding:10px 10px;border-width:3px;gap:10px}
+body.m .opt .bx{width:26px;height:26px;border-width:3px;font-size:16px}
+body.m .opt small,body.m .opt .note{font-size:14px}
+body.m .opt .mine{font-size:11px;top:-11px}
+body.m .stamps{gap:12px}
+body.m .stampbtn{font-size:21px;padding:16px 4px;border-width:4px}
+body.m .stampbtn small{font-size:13px}
+body.m .blank{font-size:19px;padding:12px;border-width:4px}
+body.m .blank .gap{min-width:140px;border-bottom-width:4px}
+body.m .slips .opt{font-size:17px}
+body.m .slips.duo{grid-template-columns:1fr}
+body.m .blank.many .gap{min-width:110px}
+body.m .stampbtn.sel{padding-left:34px}
+body.m .stampbtn.sel::before{left:5px;top:50%;margin-top:-11px;width:22px;height:22px;font-size:14px;line-height:17px;border-width:2px}
+body.m .badge{font-size:19px;border-width:4px;padding:5px 12px}
+body.m .verdict{font-size:16px;border-width:3px}
+body.m .bench{display:none}
+body.m .R.rv .q{font-size:20px}
+body.m .R.rv .blank{font-size:17px}
+body.m .btns{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -4px 0 rgba(0,0,0,.25)}
+body.m .btns button{font-size:18px;padding:13px 4px;min-height:52px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+body.m .btns [data-a=cd]{display:none}
+body.m .pc-only{display:none}
+body.m .m-only{display:block}
+body.m .intro h1{font-size:38px}
+body.m .steps3 div{font-size:17px;grid-template-columns:40px 1fr;gap:10px;padding:6px 0}
+body.m .steps3 div i{width:36px;height:36px;font-size:12px}
+body.m .steps3 small{font-size:13px}
+body.m .lead{font-size:17px}
+body.m .qlist div{font-size:17px;padding:6px 0;flex-wrap:wrap}
+body.m .qlist div span{font-size:13px}
+body.m .qlist div i{width:14px;height:14px}
+body.m .final{padding:20px 16px;gap:16px}
+body.m .final .bigq{font-size:34px}
+body.m .final .bigq.endq{font-size:24px}
+body.m .final .ctx{font-size:17px}
+body.m .final .ctx small{font-size:13px}
+body.m .final blockquote{font-size:18px;border-left-width:6px;padding-left:12px}
+body.m .final blockquote small{font-size:13px}
+body.m .scene svg{display:block;width:100%;height:auto}
+@media (max-height:499px){body.m header{position:static;box-shadow:none}body.m .card{scroll-margin-top:10px}body.m .btns{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body.m .btns button{min-height:44px;padding-top:8px;padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.pop,.fade,.flip,.slam{animation:none}}
+</style>
+
+<div id="stage">
+  <svg id="stars" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+  <header>
+    <a class="home" href="index.html#chal3">← 地圖</a>
+    <div class="station"><span class="l1"><span class="pre">杯麵重建計畫｜</span>第 3 站 感測器研究所｜芷玲<span class="gn">｜<b>杯麵倫理法庭</b></span></span></div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <div class="card MQ" id="MQ" hidden></div>
+  <div class="card L" id="L"></div>
+  <div class="card R" id="R"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const C={k:'#1B1B2F',w:'#F7F7F2',g:'#C9CCD5',r:'#FF4D4D',o:'#FF9F43',G:'#3DDC84',b:'#B07A45',d:'#7a5230',s:'#F5C99B',B:'#2F80ED',L:'#8FC1FF',y:'#FFD66B',p:'#3B2C5E',W:'#FFFFFF'};
+/* ---------- 16x16 pixel sprites ---------- */
+const SP={
+baymax:["....kkkkkkkk....","..kkwwwwwwwwkk..",".kwwwwwwwwwwwwk.","kwwwwwwwwwwwwwwk","kwwwwwwwwwwwwwwk","kwwkkwwwwwwkkwwk","kwkkkkwwwwkkkkwk","kwkkkkkkkkkkkkwk","kwkkkkwwwwkkkkwk","kwwkkwwwwwwkkwwk","kwwwwwwwwwwwwwwk","kgwwwwwwwwwwwwgk",".kgwwwwwwwwwwgk.","..kkggwwwwggkk..","....kkkkkkkk....","................"],
+hiro:["....k.k.k.k.....","...kkkkkkkkkk...","..kkkkkkkkkkkk..","..kkkkkkkkkkkk..","..kkssssssskkk..","..kskkssssskksk.","..ksskkssskkssk.","..kssksssssksskr","..kssssssssssk.r","..ksssskkssssk..","..ksssksskssk...","...kssssssssk...","....kkkkkkkk....","...kBBBBBBBBk...","..kBBBBBBBBBBk..","..kkkkkkkkkkkk.."],
+gavel:["................","..kkkkkkkkkkkk..","..kbbbbbbbbbbk..","..kddddddddddk..","..kbbbbbbbbbbk..","..kkkkkkkkkkkk..","......kbbk......","......kbbk......","......kbbk......","......kbbk......","......kbbk......","......kddk......","......kkkk......","..kkkkkkkkkkkk..",".kbbbbbbbbbbbbk.",".kkkkkkkkkkkkkk."],
+sensor:["................","..G..........G..",".G..G......G..G.",".G.G..kkkk..G.G.","...G.kGGGGk.G...",".....kGkkGk.....","....kGGGGGGk....","....kGkGGkGk....","....kGGGGGGk....","....kGkGGkGk....","....kGGGGGGk....",".....kkkkkk.....","......k..k......","......k..k......",".....kk..kk.....","................"],
+face:["................","....kkkkkkkk....","...kssssssssk...","..kssssssssssk..","..kskkssssskksk.","..kssssssssssk..","..kssssssssssk..","..ksssskkssssk..","..kssssssssssk..","..ksskkkkkkssk..","...kssssssssk...","....kkkkkkkk....","................","................","................","................"],
+phone:["....kkkkkkkk....","....kwwwwwwk....","....kGGGwwwk....","....kwwwwwwk....","....kwwwoook....","....kwwwwwwk....","....kGGGGwwk....","....kwwwwwwk....","....kwwoooook...","....kwwwwwwk....","....kwGGGwwk....","....kwwwwwwk....","....kkkkkkkk....","....kkkwwkkk....","....kkkkkkkk....","................"],
+bot:["................",".......kk.......","......kGGk......","...kkkkkkkkkk...","..kwwwwwwwwwwk..","..kwkkwwwwkkwk..","..kwkkwwwwkkwk..","..kwwwwwwwwwwk..","..kwwwkkkkwwwk..","..kwwwwwwwwwwk..","...kkkkkkkkkk...","....kwwwwwwk....","...kwwkwwkwwk...","...kwwwwwwwwk...","....kkkkkkkk....","................"],
+db:["................","...kkkkkkkkkk...","..kggggggggggk..","..kkggggggggkk..","..kwkkkkkkkkwk..","..kwwwwwwwwwwk..","..kkkkkkkkkkkk..","..kwwwwwwwwwwk..","..kwwwwwwwwwwk..","..kkkkkkkkkkkk..","..kwwwwwwwwwwk..","..kwwwwwwwwwwk..","...kkkkkkkkkk...","................","................","................"],
+folder:["................","..kkkkk.........",".koooook........",".kooooookkkkkkk.",".kyyyyyyyyyyyyk.",".kyyyyyyyyyyyyk.",".kykkkkkkkkkyyk.",".kyyyyyyyyyyyyk.",".kykkkkkkkyyyyk.",".kyyyyyyyyyyyyk.",".kykkkkkkkkkyyk.",".kyyyyyyyyyyyyk.",".kkkkkkkkkkkkkk.","................","................","................"],
+};
+function spr(n,size,sc){sc=sc||size/16;let r='';SP[n].forEach((row,y)=>{let x=0;while(x<16){const ch=row[x]||'.';if(ch==='.'){x++;continue}let e=x;while(e<16&&row[e]===ch)e++;r+=`<rect x="${x*sc}" y="${y*sc}" width="${(e-x)*sc}" height="${sc}" fill="${C[ch]}"/>`;x=e}});
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${16*sc} ${16*sc}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+function sprG(n,dx,dy,sc){let r='';SP[n].forEach((row,y)=>{let x=0;while(x<16){const ch=row[x]||'.';if(ch==='.'){x++;continue}let e=x;while(e<16&&row[e]===ch)e++;r+=`<rect x="${dx+x*sc}" y="${dy+y*sc}" width="${(e-x)*sc}" height="${sc}" fill="${C[ch]}"/>`;x=e}});return r}
+{let s=11,h='';const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<90;i++){const x=rnd()*1920,y=rnd()*1080,z=rnd()<.15?6:3;h+=`<rect x="${x|0}" y="${y|0}" width="${z}" height="${z}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`}$('#stars').innerHTML=h}
+
+/* ---------- cases: order follows 芷玲's article (偏差歧視 → 透明 → 資料蒐集 → 自主與退出 → 責任)
+   facts checked against the original rulings and press releases ---------- */
+const CASES=[
+{key:'ra',type:'multi',role:'主管機關',where:'美國',year:'2023',kind:'主管機關和解命令',stamp:'禁用五年',benchAsk:true,benchRv:true,
+ title:'臉部辨識抓「可疑顧客」',
+ left:()=>{let st='';for(let i=0;i<10;i++)st+=`<div class="store${[0,2,3,5,7,8].includes(i)?' f':''}">${spr('face',48)}</div>`;
+  return `<ul class="facts">
+   <li>2012 到 2020 年，美國連鎖藥妝店 Rite Aid 在店內用 AI 臉部辨識，找可能的竊盜客。</li>
+   <li>資料庫用低畫質照片建立；系統比對到人，店員不必先核對身分，就跟蹤、搜身、要求離店、報警。</li>
+   <li>誤判較常發生在以黑人、亞裔為主的社區的門市。</li>
+   <li>同一個人在全美數十家店被系統標記。</li></ul>
+   <div class="stores">${st}</div>`},
+ q:'這套做法，問題出在哪裡？',ask:'在心裡選，可能不只一項。',
+ result:'五年內禁止用臉部辨識做監控',
+ resultSub:'刪除蒐集的影像，以及用這些影像做出的演算法。另要求：登錄或採取行動時通知顧客、回應申訴、第三方安全評估、執行長每年簽署遵守聲明。',
+ zh:'FTC 指控：Rite Aid 使用前沒有測試準確度，沒有擋掉低畫質照片，訓練也幾乎沒提到系統會認錯人；誤判在以黑人、亞裔為主的社區的門市更常發生，有顧客被當眾錯誤指控偷竊。',
+ en:'"more likely to generate false positives in stores located in plurality-Black and Asian communities than in plurality-White communities" · "did not require employees to verify the accuracy of matches"',
+ art:'AI 在被訓練的時候輸入的資料若存在有意無意的錯漏，可能導致出現歧視與偏差的判斷，而使用者未必能夠意識到這一點。',
+ src:'出處：美國聯邦貿易委員會（FTC）新聞稿與起訴書｜2023-12-19 提出，聯邦地方法院 2024-02-23 核准',
+ movie:'阿廣要杯麵掃描全市住民，比對出面具人。如果比錯人呢？',
+ opts:[
+  {t:'明顯具有歧視性',s:'誤判較常發生在以黑人、亞裔為主的社區',ok:1,note:'FTC 指控：以黑人、亞裔為主的社區的門市，比以白人為主的社區更容易誤判'},
+  {t:'只因系統標記，就採取強制措施',s:'沒有明確證據就搜身、趕人、報警，不符比例原則',ok:1,note:'FTC 指控：店員不必先核對身分，也沒受過判斷比對結果的訓練，就照警示行動'},
+  {t:'臉部辨識技術本身就違法',s:'不管怎麼用，這項技術都不能用',ok:0,note:'本案沒有這樣說：FTC 追究的是 Rite Aid 沒有採取合理措施就使用，禁令只對 Rite Aid、為期五年'}]},
+{key:'syri',type:'blank',role:'法官',who:'法院',where:'荷蘭',year:'2020',kind:'法院判決',stamp:'無拘束力',benchAsk:false,benchRv:false,
+ title:'用演算法找福利詐欺',
+ left:()=>`<div class="pipe">
+   <div class="st">${spr('db',96)}多個政府資料庫<small>串在一起比對</small></div><div class="ar">→</div>
+   <div class="st">${spr('bot',96)}風險模型 SyRI<small>用了哪些指標不公開</small></div><div class="ar">→</div>
+   <div class="st">${spr('face',96)}被標記的人<small>不會被個別通知</small></div>
+  </div>
+  <p class="fact">荷蘭政府依照專門的法令，用 SyRI 系統把多個政府機關的資料串起來，用風險模型找出可能詐領福利或逃稅的人。</p>
+  <p class="fact">風險模型用了哪些指標，政府刻意不公開，理由是怕民眾跟著調整行為；被標記的人也不會被個別通知。</p>
+  <div class="known">已知：法院承認打擊詐欺的目的正當，是迫切的社會需要。<br><small>"pressing social need"</small></div>`,
+ q:'法院為何還是宣告法令無效？',ask:'',
+ result:'SyRI 相關法令對原告沒有拘束力',
+ resultSub:'《SUWI 法》第 65 條與《SUWI 命令》第 5a 章，不符合《歐洲人權公約》第 8 條第 2 項（尊重私生活）。法院判的是法令，對歧視只認定有「風險」。',
+ zh:'SyRI 法令不夠透明、無法驗證，所以無法認定這個侵害私生活的手段是必要且相稱的。（判決 6.86）',
+ en:'"the SyRI legislation is insufficiently transparent and verifiable to conclude that the interference with the right to respect for private life ... is necessary, proportional and proportionate" (6.86)',
+ art:'AI 所做的一切行為都應該被透明化並且具有可解釋性，讓人類始終能夠掌握它在做什麼、怎麼做、為什麼要這麼做，並且保留介入的權利。',
+ src:'出處：海牙地方法院判決 ECLI:NL:RBDHA:2020:1878（英譯版）｜2020-02-05',
+ movie:'杯麵用阿廣的電腦自己下載資料來學。阿廣看得到它學了什麼、為什麼這樣判斷嗎？',
+ sent:['這套法令 ',0,'，所以無法認定侵害私生活是必要且相稱的。'],
+ gaps:[{ask:'在心裡選：哪一張理由紙條填進空格？',ans:'不夠透明、無法驗證',opts:[
+  {t:'打擊詐欺的目的不正當',ok:0,note:'法院承認目的正當，是迫切的社會需要'},
+  {t:'不夠透明、無法驗證',ok:1,note:'判決 6.86 的理由'},
+  {t:'沒有安排人工檢查誤報',ok:0,note:'其實有人工檢查誤報；法院說這樣還不夠，因為最後怎麼篩選不公開，被篩到的人也不知道（6.94）'}]}]},
+{key:'luda',type:'single',role:'主管機關',who:'主管機關',where:'南韓',year:'2021',kind:'主管機關裁罰',stamp:'違規',benchAsk:false,benchRv:false,
+ title:'情侶的聊天紀錄，拿去訓練陪伴機器人',
+ left:()=>`<div class="pipe">
+   <div class="st">${spr('phone',96)}戀愛分析 App<small>Text At、Science of Love</small></div><div class="ar">→</div>
+   <div class="st">${spr('db',96)}KakaoTalk 對話<small>約 94 億則，60 萬使用者</small></div><div class="ar">→</div>
+   <div class="st">${spr('bot',96)}陪伴型聊天機器人<small>Lee Luda（Iruda）</small></div>
+  </div>
+  <p class="fact">南韓公司 Scatter Lab 用旗下戀愛分析 App 收集到的情侶聊天紀錄，訓練自家的陪伴型聊天機器人 Lee Luda。</p>
+  <p class="fact">2021 年，南韓個人資訊保護委員會（PIPC）對這家公司開出處分。</p>`,
+ q:'主管機關認定了哪一項違規？',ask:'在心裡選一項。',
+ result:'罰款 1.033 億韓元（約 9.3 萬美元）',
+ resultSub:'這是 PIPC 第一次處分 AI 公司，一共認定 8 項違反個資法的行為。',
+ listT:'8 項違規',list:['蒐集時沒讓使用者清楚知道並同意','未經家長同意蒐集兒童個資（App）','性生活等敏感資訊沒另外取得同意','會員退出後沒有銷毀個資','一年以上未使用者的個資沒銷毀或分存','未經家長同意蒐集兒童個資（Lee Luda）',{t:'超出蒐集目的，拿對話訓練 Lee Luda',hl:1},'把對話句子放上 GitHub'],
+ zh:'只在隱私權政策寫「新服務開發」、登入就算同意，不能算是同意對話被拿去開發 Lee Luda。',
+ en:'',
+ art:'何時被誰監控、什麼樣的內容會被蒐集和記錄、資料會被誰使用在何處……過程卻經常是不公開不透明的，難免會教人產生疑慮。',
+ src:'出處：南韓個人資訊保護委員會（PIPC）新聞稿，2021-04-28；處分書第 2021-007-072 號',
+ movie:'阿廣把心事告訴杯麵。這些話會被存下來嗎？會被拿去做別的用途嗎？',
+ opts:[
+  {t:'超出應有的使用範圍',s:'為戀愛分析蒐集的對話，拿去訓練聊天機器人',ok:1,note:'認定：超出蒐集目的，用這些對話訓練 Lee Luda'},
+  {t:'機器人的運作是黑箱，無法解釋',s:'看不出它怎麼決定要回什麼',ok:0,note:'本案沒有這項認定：8 項違規都和個資的蒐集、使用、保存有關'},
+  {t:'偏差歧視',s:'機器人說出歧視的話',ok:0,note:'本案沒有這項認定：歧視言論引發爭議，但不在這次個資處分裡'},
+  {t:'越過人的自主',s:'機器人替使用者做決定',ok:0,note:'本案沒有這項認定'}]},
+{key:'nhi',type:'blank',role:'法官',who:'憲法法庭',where:'台灣',year:'2022',kind:'憲法法庭判決',stamp:'限期修法',benchAsk:false,benchRv:false,
+ title:'健保資料拿去做研究，可以拒絕嗎？',
+ left:()=>`<div class="pipe">
+   <div class="st">${spr('hiro',96)}全體被保險人<small>就醫資料</small></div><div class="ar">→</div>
+   <div class="st">${spr('db',96)}健保署<small>集中儲存</small></div><div class="ar">→</div>
+   <div class="st">${spr('folder',96)}外部研究<small>提供資料使用</small></div>
+  </div>
+  <p class="fact">健保署把全民的就醫資料集中儲存，提供給外部做研究，理由是促進健保相關研究、提升醫療衛生發展。有人要求健保署停止把自己的資料提供出去，被拒絕了。</p>
+  <p class="fact">2022 年，憲法法庭作出 111 年憲判字第 13 號判決。</p>`,
+ q:'在心裡把判決的意思填完整',ask:'',
+ result:'研究利用不違憲，但要能請求停止利用',
+ resultSub:'健保資料提供給公務機關或學術研究機構做目的外利用，卻沒有當事人得請求停止利用的規定，違憲，限三年內修法；逾期未修，當事人得請求停止目的外利用。判決也要求補上個資保護的獨立監督機制，以及健保署儲存、對外提供資料的法律明文。',
+ zh:'「欠缺當事人得請求停止利用之相關規定，顯然於個人資訊隱私權之保護有所不足」',
+ en:'理由：醫療、衛生目的之統計與學術研究，「基本上尚難即謂不符特別重要公益目的之標準」',
+ art:'人類必須始終確保自主權和控制權……需要採取的行動包括隱私保護、知情同意權和主動退出的措施。',
+ src:'出處：憲法法庭 111 年憲判字第 13 號判決｜2022-08-12<br>後續：2025-12-02 立法院三讀《全民健康保險資料管理條例》，可請求退出（聯合報，新聞報導）',
+ movie:'杯麵隨時都能掃描阿廣的身體數據。阿廣能叫它停下來嗎？',
+ sent:['健保資料為了 ',0,' 做統計或學術研究，本身不違憲；但當事人有權 ',1,'。'],
+ gaps:[
+  {ask:'空格①：哪一張紙條？',ans:'醫療、衛生等公益目的',opts:[
+   {t:'醫療、衛生等公益目的',ok:1,note:'主文第一項：這條規定合憲（尚屬無違）'},
+   {t:'任何目的，包括商業用途',ok:0,note:'主文第一項認定合憲的條文，只涵蓋公務機關或學術研究機構為醫療、衛生目的做的統計或學術研究'}]},
+  {ask:'空格②：哪一張紙條？',ans:'事後請求停止利用',opts:[
+   {t:'每次使用前先決定同不同意',ok:0,note:'判決沒有要求事前同意：這條規定本來就不以當事人同意為前提'},
+   {t:'事後請求停止利用',ok:1,note:'主文第四項：欠缺當事人得請求停止利用的規定，違憲'}]}]},
+{key:'ac',type:'stamp',role:'審裁處',where:'加拿大',year:'2024',kind:'審裁處裁決',stamp:'辯詞駁回',benchAsk:true,benchRv:true,
+ title:'聊天機器人犯錯，誰負責？',
+ left:()=>`<div class="two">
+   <div class="win"><div class="wbar"><i></i><span>Air Canada 官網｜客服機器人</span></div><div class="wbody">${spr('bot',64)}<div class="bub">已經出發、甚至已經飛完，也可以在開票後 90 天內申請喪親優惠。</div></div></div>
+   <div class="win"><div class="wbar"><i></i><span>同一個官網｜政策頁</span></div><div class="wbody"><div class="pol"><small>喪親票價規定</small>旅程結束後才提出的申請，<b>不適用</b>喪親優惠。</div></div></div>
+  </div>
+  <p class="fact">乘客照機器人的說法訂了來回機票，事後申請差價被拒；客服回信承認機器人用了「誤導的字句」。乘客向審裁處申訴。</p>
+  <div class="defense"><span class="dl">被告 Air Canada 的辯詞</span><br><b>代理人、員工或代表說的話，公司不必負責，聊天機器人也一樣；正確資訊在官網另一頁就查得到。</b></div>`,
+ q:'這個辯解站得住嗎？',ask:'先在心裡判：採納還是駁回？再想一句理由。',
+ result:'Air Canada 敗訴',
+ resultSub:'須付乘客 812.02 加幣（損害賠償 650.88＋判決前利息 36.14＋審裁處費用 125）。',
+ zh:'審裁處：這等於主張聊天機器人是獨立的法律實體，「是很不尋常的主張」。聊天機器人仍只是網站的一部分，資訊來自靜態網頁還是聊天機器人沒有差別；公司也沒解釋，顧客為什麼要拿網站的一頁去核對另一頁。',
+ en:'"In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission." … "It makes no difference whether the information comes from a static page or a chatbot."',
+ art:'AI 沒有主體性和獨立的思考能力，因此對 AI 的規範本質上不是為了把一切都歸因於 AI，而是在規範包括製造者和使用者在內的 AI 背後的人，必須確實承擔起責任。',
+ src:'出處：Moffatt v. Air Canada, 2024 BCCRT 149｜加拿大卑詩省民事解決審裁處｜2024-02-14（第 15–28、44 段）',
+ movie:'杯麵是阿正留下的發明，陪在阿廣身邊。杯麵給錯建議時，要負責的是它背後的人。'}
+];
+CASES.forEach((c,i)=>c.n=i+1);
+/* keep the last few characters of a line-wrapped block together (no single character on the last line):
+   word joiners (U+2060) between the last k+1 glyphs; text inside a trailing <small> is left alone */
+const glue=(root,sel,k=3)=>{if(!root)return;root.querySelectorAll(sel).forEach(el=>{if(el.dataset.g)return;el.dataset.g=1;
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&(el.tagName==='SMALL'||!n.parentElement.closest('small'))?1:3});
+  const ns=[];let t;while(t=tw.nextNode())ns.push(t);let left=k;
+  for(let i=ns.length-1;i>=0&&left>0;i--){const s=ns[i].data.replace(/\s+$/,'');let out=ns[i].data.slice(s.length);
+    for(let j=s.length-1;j>=0;j--){out=s[j]+out;if(left>0&&j>0&&s[j]!==' '&&s[j-1]!==' '){out='⁠'+out;left--}else if(s[j]===' '||s[j-1]===' ')left=0}
+    if(left>0&&i>0){out='⁠'+out;left--}ns[i].data=out}})};
+
+
+/* ---------- steps ---------- */
+const STEPS=[{id:'intro'},...CASES.map(c=>({id:'c'+c.n,c})),{id:'q'},{id:'end'}];
+const S={i:0,ph:'ask',pk:{},cd:null,cdn:0,cdp:false};
+let M=false;
+const cur=()=>STEPS[S.i];
+const isQ=()=>!!cur().c;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function tabs(){$('#tabs').innerHTML=STEPS.map((s,i)=>{const lab=s.id==='intro'?'開庭':s.id==='q'?'結語':s.id==='end'?'結案':'案 '+s.c.n;
+  return `<button data-go="${i}" aria-current="${i===S.i}" class="${i<S.i?'done':''}">${lab}</button>`}).join('')}
+
+function folderHead(c){return `<div class="ftab">${spr('folder',40)}卷宗 <span class="px">No.${c.n}</span>　${c.where}｜${c.year}</div><div class="kind">${c.kind}</div><h2>${c.title}</h2>`}
+function leftAsk(c){return `<div class="fold fade">${folderHead(c)}<div class="fbody">${c.left()}</div></div>`}
+function leftReveal(c){return `<div class="doc flip">
+  <div class="dh"><b>${c.kind}</b><span>案 ${c.n}｜${c.where}｜${c.title}</span></div>
+  <div class="blk res"><h3>結果</h3><div><p class="big">${c.result}</p><p class="sub">${c.resultSub}</p></div></div>
+  ${c.list?`<div class="blk"><h3>${c.listT}</h3><ol class="vl">${c.list.map(x=>typeof x==='string'?`<li>${x}</li>`:`<li class="hl">${x.t}</li>`).join('')}</ol></div>`:''}
+  <div class="blk"><h3>理由</h3><div><p class="zh">${c.zh}</p>${c.en?`<p class="en">${c.en}</p>`:''}</div></div>
+  <div class="blk art"><h3>對應文章</h3><p>${c.art}</p></div>
+  <div class="src">${c.src}<div class="movie">${c.movie}</div></div>
+  <div class="stamp slam">${c.stamp}</div></div>`}
+
+/* answer boards: rv=false -> pickable; rv=true -> marked */
+function mine(on,ok){return on?`<span class="mine ${ok?'ok':'bad'}">你選 ${ok?'✓':'✗'}</span>`:''}
+const my=(on,ok)=>on&&!ok?' mysel':'';
+/* one option button; used by multi / single / blank boards */
+function optBtn(o,i,sel,rv,row){const cl=rv?(o.ok?' hit':' no'+my(sel,false)):(sel?' sel':'');
+  return `<button class="opt${cl}"${row!=null?` data-row="${row}"`:''} data-pick="${i}"><span class="bx"></span><span>${o.t}${o.s?`<small>${o.s}</small>`:''}${rv?`<span class="note">${o.note}</span>`:''}</span>${rv?mine(sel,!!o.ok):''}</button>`}
+function board(c,rv){const p=S.pk[c.key];
+  if(c.type==='stamp'){const v=p;
+    const cl1=k=>rv?(k==='reject'?' hit':' no'+my(v===k,false)):(v===k?' sel':'');
+    let h=`<div class="stamps"><button class="stampbtn${cl1('adopt')}" data-pick="adopt">採納辯詞<small>機器人自己負責</small>${rv?mine(v==='adopt',false):''}</button><button class="stampbtn${cl1('reject')}" data-pick="reject">駁回辯詞<small>公司要負責</small>${rv?mine(v==='reject',true):''}</button></div>`;
+    if(rv)h+=`<div class="tally"><div class="badge pop">審裁處：駁回</div>`+(v?`<div class="verdict">你的判斷：${v==='reject'?'駁回，和審裁處一樣':'採納，和審裁處不同'}</div>`:'')+`</div>`;
+    return h}
+  if(c.type==='multi'){const set=p||[];const N=c.opts.filter(o=>o.ok).length;
+    let h=`<div class="board">`+c.opts.map((o,i)=>optBtn(o,i,set.includes(i),rv)).join('')+`</div>`;
+    if(rv){const right=c.opts.filter((o,i)=>!!o.ok===set.includes(i)).length;h+=`<div class="tally"><div class="badge pop">答案共 ${N} 項</div>`+(set.length?`<div class="verdict">你判對 ${right}／${c.opts.length} 項</div>`:'')+`</div>`}
+    return h}
+  if(c.type==='single'){const v=p;
+    let h=`<div class="board">`+c.opts.map((o,i)=>optBtn(o,i,v===i,rv)).join('')+`</div>`;
+    if(rv&&v!=null)h+=`<div class="verdict">你的判斷：${c.opts[v].ok?'和'+c.who+'一樣':'和'+c.who+'不同'}</div>`;
+    return h}
+  if(c.type==='blank'){const v=p||{};const G=c.gaps,many=G.length>1;
+    const gap=gi=>{const g=G[gi];const txt=rv?g.ans:(v[gi]!=null?g.opts[v[gi]].t:(many?'①②③'[gi]+' ？？？':'？？？？'));return `<span class="gap${rv?' fill':''}">${txt}</span>`};
+    /* keep a gap and the punctuation right after it on one line */
+    const parts=c.sent.map((x,i)=>{if(typeof x==='number'){const nx=c.sent[i+1];return typeof nx==='string'&&/^[，。；、]/.test(nx)?`<span class="gw">${gap(x)}${nx[0]}</span>`:gap(x)}
+      const pv=c.sent[i-1];return typeof pv==='number'&&/^[，。；、]/.test(x)?x.slice(1):x});
+    let h=`<div class="blank${many?' many':''}">${parts.join('')}</div>`;
+    G.forEach((g,gi)=>{h+=`<div class="board slips${many?' duo':''}">`+(rv?'':`<div class="ask" style="margin:0">${g.ask}</div>`)+g.opts.map((o,i)=>optBtn(o,i,v[gi]===i,rv,gi)).join('')+`</div>`});
+    const done=Object.keys(v).length;
+    if(rv&&done){if(many){const n=G.filter((g,gi)=>v[gi]!=null&&g.opts[v[gi]].ok).length;h+=`<div class="verdict">你填對 ${n}／${G.length} 格</div>`}
+      else h+=`<div class="verdict">你的判斷：${G[0].opts[v[0]].ok?'和'+c.who+'一樣':'和'+c.who+'不同'}</div>`}
+    return h}
+}
+function btns(){const q=isQ(),rv=S.ph==='reveal',last=S.i===STEPS.length-1;
+  const lab=S.i===0?'開庭':(q&&rv&&cur().c.n<CASES.length)?'下一案':'下一頁';
+  return `<div class="btns"><button data-a="prev" ${S.i===0&&!rv?'disabled':''}>◀ 上一步</button>${q&&!rv?`<button data-a="cd">${S.cd?`暫停 ${S.cdn}`:S.cdp?`繼續 ${S.cdn}`:S.cdn===-1?'重新倒數':'倒數'}</button><button class="rv" data-a="rv">揭曉 ▶</button>`:(last?`<button class="replay" data-a="again">↺ 再玩一次</button><button class="go" data-a="map">回地圖 ▶</button>`:`<button class="go" data-a="next">${lab} ▶</button>`)}</div>`}
+function bench(c,rv){if(!(rv?c.benchRv:c.benchAsk))return'';const tight=false;
+  const t=rv?'揭曉完畢':S.cdn===-1?'時間到':S.cd?`心裡作答<b>${S.cdn}</b>`:S.cdp?`已暫停<b>${S.cdn}</b>`:'心裡作答';
+  return `<div class="bench${tight?' tight':''}"><span class="sp">${spr('baymax',110)}</span><div class="tx">${t}</div><span class="sp">${spr('gavel',110)}</span></div>`}
+
+function introScene(){
+  let wall='';for(let y=0;y<520;y+=40)for(let x=(y/40%2)*40;x<1130;x+=80)wall+=`<rect x="${x}" y="${y}" width="78" height="38" fill="#45366b"/>`;
+  return `<svg viewBox="0 0 1118 898" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-label="杯麵坐在法官席上，手邊有法槌和卷宗">
+  <rect width="1118" height="898" fill="#3B2C5E"/>${wall}
+  <rect x="0" y="520" width="1118" height="378" fill="#2a1f47"/>
+  <rect x="309" y="40" width="500" height="96" fill="#F7F7F2" stroke="#1B1B2F" stroke-width="8"/>
+  <text x="559" y="106" text-anchor="middle" font-size="54" font-weight="900" fill="#1B1B2F" font-family="Noto Sans TC">杯麵倫理法庭</text>
+  ${sprG('baymax',399,170,20)}
+  <rect x="120" y="470" width="878" height="60" fill="#B07A45" stroke="#1B1B2F" stroke-width="8"/>
+  <rect x="150" y="530" width="818" height="250" fill="#7a5230" stroke="#1B1B2F" stroke-width="8"/>
+  <rect x="190" y="570" width="738" height="170" fill="#8a5d37"/>
+  <rect x="470" y="600" width="178" height="110" fill="#F7F7F2" stroke="#1B1B2F" stroke-width="6"/>
+  ${sprG('sensor',495,600,7)}
+  <g class="gv">${sprG('gavel',760,334,9)}</g>
+  ${sprG('folder',160,350,8)}${sprG('folder',176,394,8)}
+  <rect x="0" y="780" width="1118" height="118" fill="#1B1B2F"/>
+  <text x="559" y="850" text-anchor="middle" font-size="30" font-weight="700" fill="#C9CCD5" font-family="Noto Sans TC">感測器裝上之前，先審 5 件真實案件</text>
+  </svg>`}
+function endScene(){return `<svg viewBox="0 0 1118 898" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-label="杯麵裝上綠色感測器">
+  <rect width="1118" height="898" fill="#22223d"/>
+  ${(()=>{let s=3,h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<50;i++)h+=`<rect x="${r()*1118|0}" y="${r()*898|0}" width="5" height="5" fill="#3DDC84" opacity="${(.2+r()*.5).toFixed(2)}"/>`;return h})()}
+  <circle cx="559" cy="420" r="300" fill="#3DDC84" opacity=".12"/>
+  ${sprG('baymax',319,180,30)}
+  ${sprG('sensor',740,170,14)}
+  ${sprG('hiro',120,560,14)}
+  <rect x="309" y="740" width="500" height="90" fill="#3DDC84" stroke="#F7F7F2" stroke-width="6"/>
+  <text x="559" y="800" text-anchor="middle" font-size="40" font-weight="900" fill="#1B1B2F" font-family="Noto Sans TC">取得零件：感測器</text></svg>`}
+
+let lastKey='';
+function render(){
+  tabs();const st=cur(),R=$('#R');const rv=S.ph==='reveal';R.classList.toggle('rv',rv);
+  const key=S.i+S.ph+M;const L=key===lastKey?{set innerHTML(v){}}:$('#L');lastKey=key;
+  if(!st.c)$('#MQ').hidden=true;
+  if(st.id==='intro'){
+    L.innerHTML=`<div class="scene">${introScene()}</div>`;
+    R.innerHTML=`<div class="intro"><div class="qtag">杯麵重建計畫｜第 3 站</div><h1>杯麵倫理法庭</h1>
+    <p class="lead" style="margin-top:12px">5 件真實案件：法院判決、審裁處裁決、主管機關裁罰。用剛讀過的文章當法典。</p>
+    <div class="steps3"><div><i>1</i><span>看卷宗<small>案情和證物</small></span></div><div><i>2</i><span>在心裡判<small>不用舉手，不用開口</small></span></div><div><i>3</i><span>翻開真實結果<small>結果、理由、對應文章</small></span></div></div>
+    </div>`+btns();
+  }else if(st.c){const c=st.c;
+    L.innerHTML=rv?leftReveal(c):leftAsk(c);
+    const QH=`<div class="qtag">你是${c.role}</div><div class="q">${c.q}</div>`;
+    $('#MQ').hidden=rv;$('#MQ').innerHTML=QH+`<div class="ask" style="font-size:14px;margin-top:8px">↓ 先看下面的卷宗，再到最下面作答</div>`;
+    R.innerHTML=`<div class="qh">`+QH+`</div>${rv||!c.ask?'':`<div class="ask">${c.ask}</div>`}${board(c,rv)}${bench(c,rv)}`+btns();
+  }else if(st.id==='q'){
+    L.innerHTML=`<div class="final fade"><p class="ctx">從技術層面來說，杯麵成為現實的一天或許並不遙遠；<br>但是從倫理層面來說，</p>
+    <p class="bigq endq">我們的社會已經做好準備，<br>迎接每個人的個人保健小幫手了嗎？</p>
+    <p class="ctx"><small>芷玲〈「我很滿意你的照護。」〉結尾</small></p></div>`;
+    R.innerHTML=`<div class="qtag">這題不揭曉</div><div class="q">在心裡回答就好。</div>
+    <div style="margin:auto;display:grid;place-items:center">${spr('hiro',260)}</div>`+btns();
+  }else{
+    L.innerHTML=`<div class="scene">${endScene()}</div>`;
+    R.innerHTML=`<div class="qtag">第 3 站完成</div><div class="q">取得零件：感測器</div><div class="ask">裝上感測器之前，五個要先問的問題：</div>
+    <div class="qlist">${[['交給系統就好，你放心嗎？','Rite Aid'],['判斷方式，你清楚嗎？','SyRI'],['資料使用，你同意了嗎？','Lee Luda'],['喊停的權利，你手上有嗎？','健保資料庫'],['出現錯誤，誰應該負責？','Air Canada']].map(([a,b])=>`<div><i></i>${a}<span>${b}</span></div>`).join('')}</div>`+btns();
+  }
+  ['#L','#R','#MQ'].forEach(q=>glue($(q),'.pipe .st small,.fact,.facts li,.defense,.known,.pol,.bub,h2,.big,.sub,.zh,.art p,.src,.movie,.q,.ask,.opt>span:not(.bx):not(.mine),.opt small,.opt .note,.verdict,.lead,.qlist div,.final .ctx,.final blockquote,.vl li,.steps3 small'));
+  try{history.replaceState(null,'','#'+st.id+(rv?'-r':''))}catch(e){}
+}
+function stopCd(){clearInterval(S.cd);S.cd=null}
+function reveal(){if(!isQ()||S.ph==='reveal')return;stopCd();S.cdn=0;S.cdp=false;S.ph='reveal';render();if(!M)return;const L=$('#L');L.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function go(i){stopCd();S.cdn=0;S.cdp=false;S.i=Math.max(0,Math.min(STEPS.length-1,i));S.ph='ask';render();if(M)scrollTo(0,0)}
+const MAP_DONE='index.html#got3';
+function next(){if(isQ()&&S.ph!=='reveal'){reveal();return}if(S.i<STEPS.length-1)go(S.i+1);else location.href=MAP_DONE}
+function prev(){if(S.ph==='reveal'){S.ph='ask';render();return}if(S.i>0){go(S.i-1);if(isQ()){S.ph='reveal';render()}}}
+function toggleCd(){if(!isQ()||S.ph==='reveal')return;
+  if(S.cd){stopCd();S.cdp=true;render();return}
+  if(!S.cdp||S.cdn<=0)S.cdn=10;S.cdp=false;
+  S.cd=setInterval(()=>{S.cdn--;if(S.cdn<=0){stopCd();S.cdn=-1}render()},1000);render()}
+function pick(b){const c=cur().c;if(!c||S.ph==='reveal')return;const k=b.dataset.pick;
+  const K=c.key;
+  if(c.type==='stamp')S.pk[K]=S.pk[K]===k?null:k;
+  else if(c.type==='multi'){const s=S.pk[K]||[];const i=+k;S.pk[K]=s.includes(i)?s.filter(x=>x!==i):[...s,i]}
+  else if(c.type==='single')S.pk[K]=S.pk[K]===+k?null:+k;
+  else if(c.type==='blank'){const v=S.pk[K]||{};const r=+b.dataset.row;if(v[r]===+k)delete v[r];else v[r]=+k;S.pk[K]=v}
+  const y=scrollY;render();if(M)scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go!=null){go(+b.dataset.go);b.blur();return}
+  if(b.dataset.pick!=null){pick(b);return}
+  const a=b.dataset.a;if(a==='next')next();else if(a==='prev')prev();else if(a==='rv')reveal();else if(a==='cd')toggleCd();else if(a==='again'){S.pk={};go(0)}else if(a==='map')location.href=MAP_DONE;b.blur()});
+document.addEventListener('keydown',e=>{const k=e.key;
+  if((k==='Enter'||k===' ')&&e.target.closest&&e.target.closest('a,button'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='r'||k==='R')reveal();
+  else if(k==='t'||k==='T')toggleCd()});
+let booted=false;
+const MQ=matchMedia('(orientation: portrait), (max-height: 499px)');
+function fit(){const m=MQ.matches;
+  if(m!==M){M=m;document.body.classList.toggle('m',M);if(booted)render()}
+  if(!M){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}}
+addEventListener('resize',fit);MQ.addEventListener?.('change',fit);fit();
+const h=/^#(intro|c[1-5]|q|end)(-r)?$/.exec(location.hash);
+if(h){S.i=STEPS.findIndex(s=>s.id===h[1]);if(h[2]&&isQ())S.ph='reveal'}
+render();booted=true;
+}
+</script>
