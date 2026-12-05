@@ -249,7 +249,7 @@ ol.pts b{font-weight:900;background:linear-gradient(transparent 62%,var(--hl) 62
 #stage.portrait #keys span{display:none}
 #stage.portrait #keys button{flex:1;height:126px;font:900 50px 'Noto Sans TC',sans-serif;background:var(--wh);color:var(--ink);box-shadow:0 -6px 0 0 var(--ink),0 6px 0 0 var(--ink),-6px 0 0 0 var(--ink),6px 0 0 0 var(--ink),inset 0 -10px 0 #d6d7e0}
 #stage.portrait #keys #bNext{background:var(--gr);box-shadow:0 -6px 0 0 var(--ink),0 6px 0 0 var(--ink),-6px 0 0 0 var(--ink),6px 0 0 0 var(--ink),inset 0 -10px 0 #23a862}
-/* station flow: page-type tag, review page, mini-game page, legend, home link */
+/* station flow: page-type tag, review page, mini-game page */
 #top{padding-right:40px}
 #stage.t-on:not(.portrait) #keys{right:24px}
 #stage.t-on:not(.portrait) #keys span{display:none}
@@ -268,11 +268,6 @@ ol.pts b{font-weight:900;background:linear-gradient(transparent 62%,var(--hl) 62
 .gain b{font-weight:900;white-space:nowrap;background:linear-gradient(transparent 62%,var(--hl) 62%)}
 .chal .btn{margin-top:34px}
 .chal .note{margin-top:26px}
-#legend{position:absolute;right:38px;top:110px;width:396px;padding:16px 22px 18px;z-index:4}
-#legend h4{margin:0 0 8px;font-size:28px;font-weight:900}
-#legend div{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:28px;font-weight:700}
-#legend b{width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--wh);font:700 22px 'Silkscreen',monospace}
-#legend small{font-size:24px;color:#5a5670}
 #stage.portrait #top{padding-right:36px}
 #stage.portrait #ptag{left:30px;top:146px;font-size:50px;gap:18px;padding:10px 30px 10px 12px}
 #stage.portrait #ptag b{width:72px;height:72px;font-size:40px}
@@ -285,12 +280,7 @@ ol.pts b{font-weight:900;background:linear-gradient(transparent 62%,var(--hl) 62
 #stage.portrait .stn i{width:60px;height:60px;font-size:34px}
 #stage.portrait .gain{font-size:48px}
 #stage.portrait .gain canvas{width:100px;height:100px}
-#stage.portrait #legend{right:auto;left:40px;top:888px;width:auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-#stage.portrait #legend h4{margin:0;font-size:36px}
-#stage.portrait #legend div{margin:0;font-size:36px}
-#stage.portrait #legend b{width:50px;height:50px;font-size:28px}
-#stage.portrait #legend small{display:none}
-#stage.portrait #plist{top:1010px}
+#stage.portrait #plist{top:900px}
 /* recap pages */
 .pht .sub{margin:0 0 4px;font-size:30px;font-weight:900}
 .rb{padding:30px 48px 0;font-size:36px;line-height:1.5}
@@ -369,7 +359,7 @@ ul.play li::before{content:'';position:absolute;left:4px;top:.55em;width:18px;he
 #rvPanel .rb{flex:1;min-height:0}
 #rvPanel .rf{margin-top:0}
 #stage.ovon .lab,#stage.ovon #bub{visibility:hidden}
-#stage.portrait.awarding #pstat,#stage.portrait.awarding #plist,#stage.portrait.awarding #legend{visibility:hidden}
+#stage.portrait.awarding #pstat,#stage.portrait.awarding #plist{visibility:hidden}
 #stage.portrait #rvPanel,#stage.portrait #chPanel{top:24px}
 #stage.portrait #rvPanel{height:calc(100% - 48px)}
 .nw{white-space:nowrap}
@@ -421,7 +411,6 @@ ul.play li::before{content:'';position:absolute;left:4px;top:.55em;width:18px;he
     <div id="labs"></div>
     <canvas class="pxl" id="hiro" width="14" height="18"></canvas>
     <div id="bub" hidden>抵達！</div></div>
-    <div class="pf" id="legend"><h4>每一站的流程</h4><div><b>1</b>複習</div><div><b>2</b>小遊戲</div><div><b>3</b>取得零件</div></div>
     <div id="ptag" hidden></div>
     <div id="pstat"></div>
     <div id="plist"></div>
@@ -787,7 +776,7 @@ function render(n,anim){
   ['#ovReview','#ovChal','#ovPart','#flyer','#bub','#say','#bump'].forEach(q=>$(q).hidden=true);
   document.querySelectorAll('#stage .pop,#stage .flash,#stage .go').forEach(el=>el.classList.remove('pop','flash','go'));
   $('#scMap .world').inert=s.k==='review'||s.k==='chal';$('#stage').classList.toggle('ovon',s.k==='review'||s.k==='chal');
-  {const T={part:['3','取得零件']}[s.k],pt=$('#ptag');pt.hidden=!T;
+  {const T={part:['✓','取得零件']}[s.k],pt=$('#ptag');pt.hidden=!T;
    if(T){pt.style.setProperty('--c',ST[s.i].c);pt.innerHTML=`<b>${T[0]}</b>${T[1]}`;}}
   if(sc==='title'){
     $('#tCaret').hidden=true;const txt='阿廣在杯麵的火箭拳裡找到了健康晶片……這一次，他要親手重建杯麵。';
