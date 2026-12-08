@@ -394,6 +394,7 @@ ul.play li::before{content:'';position:absolute;left:4px;top:.55em;width:18px;he
 @keyframes inR{from{transform:translateX(620px)}to{transform:none}}
 @keyframes burst{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+#stage.hub #keys,#stage.hub~#keys,body>#keys.kfix.hubk{display:none}
 </style>
 
 <div id="vp"><div id="sizer"></div><div id="stage">
@@ -550,9 +551,9 @@ const RECAP=[
 ];
 const ST=[
  {n:'外殼工坊',topic:'感覺統合',who:'子晴',part:'外殼',slot:'外殼',c:OR,hl:'rgba(255,159,67,.45)',stop:[104,157],path:[[36,236],[70,236],[70,190],[104,190],[104,157]],lab:{x:416,y:404,a:'b'},
-  game:'train.html',gname:'感覺列車',play:['5 個生活情境，每題兩問','情境 A：哪幾條感覺列車會發車？','情境 B：身體踩了油門，還是煞車？']},
+  game:'train.html',gname:'感覺列車',play:['3 個生活情境，每題兩問','情境 A：哪幾條感覺列車會發車？','情境 B：身體踩了油門，還是煞車？']},
  {n:'晶片實驗室',topic:'AI 的安全關卡',who:'炫宇',part:'健康晶片',slot:'健康晶片',c:GR,hl:'rgba(61,220,132,.5)',stop:[214,89],path:[[104,157],[104,170],[160,170],[160,89],[214,89]],lab:{x:730,y:236,a:'r'},
-  game:'chip.html',gname:'杯麵 OS 3.0',play:['暖身：杯麵的 harness 紀錄，找出標錯的 2 筆','主題：杯麵 OS 3.0 更新說明，哪幾條會讓安全關卡失效？','實戰：AI 助理幫你清學校信箱，每個請求要同意還是拒絕？']},
+  game:'chip.html',gname:'杯麵 OS 3.0',play:['暖身：杯麵的 harness 紀錄，找出標錯的 2 筆','主題：杯麵 OS 3.0 更新說明，哪幾條會讓安全關卡失效？']},
  {n:'感測器研究所',topic:'人機互動倫理',who:'芷玲',part:'感測器',slot:'感測器',c:'#8f7ae0',hl:'rgba(143,122,224,.45)',stop:[334,145],path:[[214,89],[276,89],[276,145],[334,145]],lab:{x:1336,y:366,a:'b'},
   game:'court.html',gname:'杯麵倫理法庭',play:['5 件真實案件：判決、裁決、裁罰','看卷宗 → 做出判斷 → 翻開真實結果']},
  {n:'啟動台',who:'全組',c:GY,stop:[264,216],path:[[334,145],[334,216],[264,216]],lab:{x:832,y:858,a:'r'}}
@@ -566,6 +567,11 @@ const LAST=STEPS.length-1;
 const stepOf=(k,i)=>STEPS.findIndex(s=>s.k===k&&s.i===i);
 const JUMP=[0,1,2,3].map(i=>stepOf('arrive',i));
 const playGame=i=>{location.href=ST[i].game};
+/* classmates' version: land on the map, tap a station to play its game in any order; finished stations are kept per browser */
+const MAPSTEP=stepOf('map',undefined),FINAL=stepOf('final',undefined);
+const DONE=new Set();
+try{JSON.parse(localStorage.getItem('bm-done')||'[]').forEach(i=>DONE.add(i))}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('bm-done',JSON.stringify([...DONE]))}catch(e){}};
 /* keep the last few characters of a line-wrapped block together (no single character on the last line):
    word joiners (U+2060) between the last k+1 glyphs; text inside a trailing <small> is left alone */
 const glue=(root,sel,k=3)=>{if(!root)return;root.querySelectorAll(sel).forEach(el=>{if(el.dataset.g)return;el.dataset.g=1;
@@ -718,7 +724,7 @@ labs.innerHTML='<div class="lab small" style="left:144px;top:740px;translate:-50
 $('#slots').innerHTML=ST.slice(0,3).map((s,i)=>`<div class="slot" id="slot${i}"><canvas class="pxl" width="16" height="16"></canvas><span>${s.slot}</span></div>`).join('');
 ST.slice(0,3).forEach((s,i)=>partIcon(ctx($(`#slot${i} canvas`)),i));
 $('#pips').innerHTML=NUM.map((n,i)=>`<button id="pip${i}" class="en" data-j="${i}" title="跳到第 ${i+1} 站">${n}</button>`).join('');
-const jumpTo=e=>{const b=e.target.closest('[data-j]');if(!b)return;b.blur();go(JUMP[+b.dataset.j],false)};
+const jumpTo=e=>{const b=e.target.closest('[data-j]');if(!b)return;b.blur();const i=+b.dataset.j;if(i<3)playGame(i);else if(DONE.size===3)go(FINAL,true)};
 document.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',jumpTo));
 $('#plist').addEventListener('click',jumpTo);
 $('#wipe').innerHTML=Array.from({length:144},(_,k)=>`<i style="--d:${((k%16)+Math.floor(k/16))*18}ms"></i>`).join('');
@@ -740,10 +746,10 @@ const restart=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classLi
 let HS=4,portrait=null,SK=1,shownStep=-1;
 function hiroAt(x,y,f){hiroG.clearRect(0,0,14,18);hiroG.drawImage(HIRO[f||'S'],0,0);const h=$('#hiro');h.style.left=(Math.round(x)*4-HS*7)+'px';h.style.top=(Math.round(y)*4-HS*18)+'px'}
 function drawBuild(p,eyes){const g=ctx($('#cvBm'));g.clearRect(0,0,40,48);baymax(g,0,0,p,eyes||'on');$('#bCount').textContent=p+'/3';
-  for(let i=0;i<3;i++)$('#slot'+i).classList.toggle('got',i<p)}
+  for(let i=0;i<3;i++)$('#slot'+i).classList.toggle('got',DONE.has(i))}
 const TOPS=n=>{const s=STEPS[n],st=ST[s.i];
   switch(s.k){
-   case 'map':return '任務：三站各取得一個零件，重建杯麵';
+   case 'map':return DONE.size===3?'三個零件到齊：點「啟動台」啟動杯麵':'點一站直接開始玩，三站都完成就能重建杯麵';
    case 'arrive':return s.i<3?`抵達 <b>${st.n}</b>`:'三個零件到齊，啟動杯麵';
    case 'review':return `<b>複習 ${s.p+1}／${RECAP[s.i].length}</b>　${st.topic}`;
    case 'chal':return `<b>小遊戲</b>　完成即可取得：${st.part}`;
@@ -766,13 +772,15 @@ function render(n,anim){
   try{history.replaceState(null,'','#'+n)}catch(e){}
   $('#stage').classList.toggle('t-on',sc==='title');$('#scTitle').hidden=sc!=='title';$('#scMap').hidden=sc!=='map';$('#scFinal').hidden=sc!=='final';
   $('#top').hidden=false;$('#topT').innerHTML=topTitle(n);$('#topS').innerHTML=TOPS(n);
-  const at=stationAt(n),parts=partsAt(n);
+  const at=s.k==='map'?-1:stationAt(n),parts=DONE.size;
   $('#pstat').innerHTML=TOPS(n);
-  $('#plist').innerHTML=ST.map((st,i)=>{const done=i<3?i<parts:false,now=!done&&i===at;
-    return `<button class="${done?'done':now?'now':''}" data-j="${i}" style="--c:${st.c}"><span class="n">${NUM[i]}</span><span class="nm">${st.n}<small>${i<3?'負責：'+st.who+'　零件：'+st.part:'負責：全組｜三個零件到齊後啟動'}</small></span><em>${done?'完成':now?'所在地':'未到'}</em></button>`}).join('');
-  for(let i=0;i<4;i++){const done=i<3?i<parts:sc==='final',now=!done&&i===at;
+  $('#plist').innerHTML=ST.map((st,i)=>{const done=i<3?DONE.has(i):sc==='final',open=i<3||parts===3;
+    return `<button class="${done?'done':open?'now':''}" data-j="${i}" style="--c:${st.c}"><span class="n">${NUM[i]}</span><span class="nm">${st.n}<small>${i<3?'負責：'+st.who+'　零件：'+st.part:'負責：全組｜三個零件到齊後啟動'}</small></span><em>${done?'完成 ✓':i<3?'▶ 開始':open?'▶ 啟動':'未到'}</em></button>`}).join('');
+  for(let i=0;i<4;i++){const done=i<3?DONE.has(i):sc==='final',now=s.k==='map'&&!done&&(i<3||parts===3);
     $('#pip'+i).className='en'+(done?' done':now?' now':'');
-    const L=$('#lab'+i);L.classList.toggle('done',done);L.classList.toggle('next',!done&&i===at+1&&(s.k==='map'||s.k==='part'))}
+    const L=$('#lab'+i);L.classList.toggle('done',done);L.classList.toggle('next',now);
+    L.querySelector('.who').textContent=i<3?`負責：${ST[i].who}｜${done?'✓ 完成，可再玩':'▶ 點這裡開始'}`:parts===3?'▶ 點這裡啟動杯麵':'三個零件到齊後啟動'}
+  $('#stage').classList.toggle('hub',s.k==='map');$('#keys').classList.toggle('hubk',s.k==='map');
   ['#ovReview','#ovChal','#ovPart','#flyer','#bub','#say','#bump'].forEach(q=>$(q).hidden=true);
   document.querySelectorAll('#stage .pop,#stage .flash,#stage .go').forEach(el=>el.classList.remove('pop','flash','go'));
   $('#scMap .world').inert=s.k==='review'||s.k==='chal';$('#stage').classList.toggle('ovon',s.k==='review'||s.k==='chal');
@@ -845,18 +853,18 @@ function go(n,anim){
     later(()=>render(n,true),660)}
   else render(n,anim);
 }
-function next(){if(busy){settle();return}if(STEPS[cur].k==='chal'){playGame(STEPS[cur].i);return}if(cur<LAST)go(cur+1,true)}
-function prev(){go(cur-1,false)}
+function next(){if(busy){settle();return}if(cur!==MAPSTEP&&cur<LAST)go(cur+1,true)}
+function prev(){if(cur!==MAPSTEP)go(MAPSTEP,false)}
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key;
   if(k==='Enter'&&e.target.closest&&e.target.closest('a'))return;
   if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
   else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
-  else if('1234'.includes(k)&&k.length===1){e.preventDefault();go(JUMP[+k-1],false)}
-  else if(k==='0'||k==='Home'){e.preventDefault();go(0,false)}
+  else if('123'.includes(k)&&k.length===1){e.preventDefault();playGame(+k-1)}
+  else if(k==='0'||k==='Home'){e.preventDefault();go(MAPSTEP,false)}
 });
-$('#again').onclick=$('#kAgain').onclick=e=>{e.currentTarget.blur();go(0,true)};
+$('#again').onclick=$('#kAgain').onclick=e=>{e.currentTarget.blur();DONE.clear();saveDone();go(MAPSTEP,true)};
 let nKey='';(function poll(){const P=!!portrait,key=busy+'|'+cur+'|'+P;if(key!==nKey){nKey=key;const b=$('#bNext');b.textContent=busy?'略過動畫 »':STEPS[cur].k==='chal'?'開始闖關 ▶':'下一步';b.disabled=!busy&&cur===LAST;$('#bPrev').disabled=cur===0;$('#keys').classList.toggle('end',cur===LAST)}requestAnimationFrame(poll)})();
 $('#bPrev').onclick=e=>{e.currentTarget.blur();prev()};
 $('#bNext').onclick=e=>{e.currentTarget.blur();next()};
@@ -873,12 +881,11 @@ function fit(){const vw=document.documentElement.clientWidth||innerWidth,vh=docu
 addEventListener('resize',fit);fit();
 window.__go=(n)=>go(n,false);window.__state=()=>({cur,busy});
 window.claude?.hot?.snapshot?.(()=>({step:cur}));
-const fromHash=()=>{const h=location.hash,m=/^#(\d{1,2})$/.exec(h);if(m)return +m[1]<=LAST?+m[1]:null;
-  const g=/^#(got|chal|s)([1-4])$/.exec(h);if(!g)return null;const i=+g[2]-1;
-  if(g[1]==='s')return JUMP[i];if(i>2)return null;return stepOf(g[1]==='got'?'part':'chal',i)};
-const animHash=()=>/^#got[1-3]$/.test(location.hash);
+const fromHash=()=>{const h=location.hash,gt=/^#got([1-3])$/.exec(h);if(gt){DONE.add(+gt[1]-1);saveDone()}return MAPSTEP;
+};
+const animHash=()=>false;
 addEventListener('hashchange',()=>{const h=fromHash();if(h!==null&&h!==cur)go(h,animHash())});
-const start=d=>{const h=fromHash(),n=h!==null?h:Math.max(0,Math.min(LAST,(d&&d.step)|0));render(n,!n||animHash())};
+const start=()=>{render(fromHash(),false);try{history.replaceState(null,'','#map')}catch(e){}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

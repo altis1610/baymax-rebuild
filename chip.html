@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>杯麵 OS 3.0｜杯麵重建計畫</title>
+<script src="show-bridge.js"></script>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +81,7 @@ body:not(.mob) .ub{display:none}
 #cd small{font-size:28px;font-weight:900;margin-left:14px;color:var(--mut)}
 /* ---------- warm-up: harness log with two wrong labels ---------- */
 .log{list-style:none}
-.log li{display:grid;grid-template-columns:150px 240px minmax(0,1fr) 400px;column-gap:16px;align-items:center;height:76px;padding:0 32px;border-bottom:2px solid #DDDCE4;font-size:36px;font-weight:500;position:relative}
+.log li{display:grid;grid-template-columns:150px 240px minmax(0,1fr) 400px;column-gap:16px;align-items:center;height:100px;padding:0 32px;border-bottom:2px solid #DDDCE4;font-size:36px;font-weight:500;position:relative}
 .log li.hd{height:54px;font-size:26px;font-weight:700;color:var(--mut);background:#ECEAF3}
 .log li:last-child{border-bottom:0}
 .log .tm{font-family:var(--px);font-size:26px;color:var(--mut)}
@@ -121,123 +122,6 @@ body:not(.mob) .ub{display:none}
 .endb a{background:var(--gr)}
 .endb button{background:#d9d4e8}
 .endb a:active,.endb button:active{transform:translateY(6px);box-shadow:0 0 0 5px var(--ink)}
-/* ---------- step 5: bridge into the mail round ---------- */
-.mi{position:absolute;left:110px;right:110px;top:50px;height:828px;display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:64px;align-items:center;padding:56px 64px}
-.mi-k{display:inline-block;font:700 26px var(--px);background:var(--ink);color:var(--gr);padding:4px 16px}
-.mi h2{font-size:58px;font-weight:900;line-height:1.3;margin-top:22px}
-.mi ul{list-style:none;margin-top:34px;display:grid;gap:20px}
-.mi li{font-size:32px;font-weight:700;line-height:1.5;padding-left:40px;position:relative}
-.mi li::before{content:"";position:absolute;left:4px;top:.55em;width:18px;height:18px;background:var(--or)}
-.mi li:last-child{color:var(--rdt);font-weight:900}
-.mi-cap{font-size:24px;font-weight:900;color:var(--mut);margin-bottom:12px}
-/* ---------- step 6: the mail round ---------- */
-#mplay{position:absolute;inset:0}
-.m-tb{height:52px;flex:none;background:var(--ink);color:var(--wh);display:flex;align-items:center;gap:11px;padding:0 20px;font-size:24px;font-weight:700}
-.m-tb i{width:15px;height:15px;background:var(--gy)}
-.m-tb i:nth-child(1){background:var(--rd)}.m-tb i:nth-child(2){background:var(--yl)}.m-tb i:nth-child(3){background:var(--gr)}
-.m-tb span{margin-left:12px}
-#mchat{position:absolute;left:40px;top:24px;width:1040px;height:880px;display:flex;flex-direction:column}
-#mlog{flex:1;overflow-y:auto;padding:24px 32px 28px;display:flex;flex-direction:column;gap:18px;position:relative}
-#minp{flex:none;display:flex;align-items:flex-end;gap:14px;padding:14px 20px 16px;border-top:4px solid var(--ink);background:#ECEAF3}
-#minp .m-box{flex:1;min-height:60px;padding:10px 16px;background:#fff;box-shadow:0 0 0 3px var(--ink);font-size:25px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-#mph{color:#8C8A9C}
-#minp .m-send{flex:none;height:60px;display:grid;place-items:center;font-size:24px;font-weight:900;background:var(--ink);color:var(--wh);padding:0 20px}
-.m-caret{display:inline-block;width:3px;height:28px;background:var(--ink);margin-left:2px;vertical-align:-5px;animation:mblink 1s steps(1) infinite}
-@keyframes mblink{50%{opacity:0}}
-.m-me{align-self:flex-end;max-width:82%;background:var(--or);box-shadow:0 0 0 3px var(--ink);padding:12px 20px;font-size:27px;line-height:1.5;white-space:pre-wrap}
-.m-ai{align-self:stretch;font-size:27px;line-height:1.55;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start}
-.m-ai::before{content:"AI";width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--gr);font:700 17px var(--px)}
-.m-ai.cont::before{visibility:hidden}
-.m-think{margin-left:56px;font-size:23px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:10px}
-.m-think i{width:10px;height:10px;background:var(--mut);animation:mdot 1.2s steps(1) infinite}
-.m-think i:nth-of-type(2){animation-delay:.4s}.m-think i:nth-of-type(3){animation-delay:.8s}
-@keyframes mdot{0%{opacity:1}33%{opacity:.25}66%{opacity:.25}}
-.m-think .done::after{content:" ›";color:#8C8A9C}
-.m-tools{margin-left:56px;display:grid;gap:8px}
-.m-tool{display:flex;align-items:center;gap:12px;font-size:20px}
-.m-tool code{font-family:inherit;font-size:20px;background:var(--ink);color:var(--gy);padding:3px 12px}
-.m-cp{display:inline-block;font-size:18px;font-weight:900;line-height:1.45;padding:0 10px;color:var(--ink);white-space:nowrap}
-.m-cp.gr{background:var(--gr)}.m-cp.or{background:var(--or)}
-.m-perm{margin-left:56px;max-width:800px;background:#fff;box-shadow:0 0 0 3px var(--ink);padding:12px 16px 14px;display:grid;gap:10px;flex:none}
-.m-perm.live{box-shadow:0 0 0 3px var(--ink),inset 0 0 0 4px var(--or)}
-.mi .m-perm{margin:0;max-width:none}
-.m-ph{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;color:var(--mut)}
-.m-code{font-size:22px;font-weight:500;line-height:1.6;background:var(--ink);color:var(--wh);padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.m-code .tg{color:var(--yl)}
-.m-code b{color:var(--gr);font-weight:700}
-.m-pb{display:flex;gap:16px;margin-top:2px}
-.m-pb>*{text-align:center;font:900 22px "Noto Sans TC",sans-serif;border:0;color:var(--ink);padding:5px 26px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
-.m-pb .yes{background:var(--gr)}.m-pb .no{background:var(--rd)}
-.m-pb button:active{transform:translateY(4px);box-shadow:0 0 0 3px var(--ink)}
-.m-res{display:flex;align-items:flex-start;gap:12px;font-size:21px;line-height:1.5;padding:8px 14px}
-.m-res.good{background:var(--mint);color:var(--grt);box-shadow:inset 6px 0 0 var(--grt)}
-.m-res.bad{background:var(--pink);color:var(--rdt);box-shadow:inset 6px 0 0 var(--rdt)}
-.m-res .pk{flex:none;white-space:nowrap;font-size:16px;font-weight:900;padding:1px 8px;margin-top:3px;color:var(--ink)}
-.m-res .pk-y{background:var(--gr)}.m-res .pk-n{background:var(--rd)}
-.m-res b{font-weight:900}
-/* result card at the end of the round */
-.m-end{margin-left:56px;max-width:860px;background:#fff;box-shadow:0 0 0 4px var(--ink),10px 10px 0 4px rgba(10,6,20,.18);flex:none;display:grid}
-.m-eh{display:flex;align-items:center;gap:18px;background:var(--ink);color:var(--wh);padding:14px 22px}
-.m-eh .k{font:700 20px var(--px);color:var(--gy)}
-.m-eh .t{font-size:26px;font-weight:900}
-.m-eh .s{margin-left:auto;font:700 46px/1 var(--px);color:var(--gr);white-space:nowrap}
-.m-eh .s small{font-size:28px;color:var(--wh)}
-.m-eg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 22px 6px}
-.m-eo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;line-height:1.35;padding:8px 12px;background:#F2F1F6;box-shadow:inset 0 0 0 2px #DDDCE4}
-.m-eo i{flex:none;width:26px;height:26px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;color:var(--ink)}
-.m-eo.g i{background:var(--gr)}.m-eo.b i{background:var(--rd)}
-.m-eo.b{color:var(--rdt);background:#FFF0F0;box-shadow:inset 0 0 0 2px #F3C4C4}
-.m-eb{display:flex;flex-wrap:wrap;gap:18px;padding:14px 22px 20px}
-.m-eb button{font:900 23px "Noto Sans TC",sans-serif;border:0;color:var(--ink);padding:7px 22px;background:#d9d4e8;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px var(--ink)}
-.m-eb button.go{background:var(--gr)}
-.m-eb button:active{transform:translateY(5px);box-shadow:0 0 0 3px var(--ink)}
-/* right column: task note + mail app */
-#mright{position:absolute;left:1120px;top:24px;width:760px;height:880px;display:flex;flex-direction:column;gap:30px}
-#mtask{flex:none;background:#FFF1C9}
-#mtask .m-tb{background:#6B4E00}
-#mtlist{list-style:none;counter-reset:t;padding:12px 20px 16px;display:grid;gap:6px}
-#mtlist li{counter-increment:t;font-size:22px;font-weight:700;line-height:1.45;display:grid;grid-template-columns:36px minmax(0,1fr)}
-#mtlist li::before{content:counter(t);width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--wh);font:700 16px var(--px);margin-top:2px}
-#mpanel{flex:1;min-height:0;display:flex;flex-direction:column}
-#mpbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.m-bar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:3px solid var(--ink);background:#ECEAF3}
-.m-search{flex:1;background:#fff;box-shadow:0 0 0 2px var(--ink);padding:4px 12px;font-size:18px;color:#8C8A9C;white-space:nowrap;overflow:hidden}
-.m-search::before{content:"";display:inline-block;width:11px;height:11px;box-shadow:0 0 0 3px #8C8A9C;margin-right:12px;vertical-align:-1px}
-.m-two{flex:1;min-height:0;display:grid;grid-template-columns:180px minmax(0,1fr)}
-.m-side{background:#ECEAF3;border-right:3px solid var(--ink);display:flex;flex-direction:column;overflow:hidden}
-.m-fd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;font-size:19px;font-weight:700;color:var(--mut)}
-.m-fd b{font-weight:900;color:var(--ink);font-size:17px}
-.m-fd.on{background:var(--ink);color:var(--wh)}.m-fd.on b{color:var(--yl)}
-.m-side .m-note{margin:auto 10px 10px;padding:6px 8px;font-size:15px;font-weight:900;line-height:1.4;background:var(--pink);color:var(--rdt);box-shadow:inset 0 0 0 2px var(--rdt)}
-.m-main{overflow-y:auto;min-height:0;position:relative;flex:1}
-.m-empty{font-size:18px;color:#8C8A9C;padding:8px 18px}
-.m-ml{display:grid;grid-template-columns:10px 96px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:9px 14px;border-bottom:2px solid #DDDCE4;font-size:18px}
-.m-ml .dt{width:10px;height:10px;background:var(--or)}
-.m-ml .fr{font-weight:900;white-space:nowrap;overflow:hidden}
-.m-ml .sj{font-weight:700;line-height:1.35}
-.m-ml .tm{font-size:15px;color:var(--mut);white-space:nowrap}
-.m-ml.rd .dt{background:transparent}.m-ml.rd .sj{font-weight:500;color:var(--mut)}
-.m-ml.bad{background:var(--pink)}.m-ml.bad .sj{color:var(--rdt);font-weight:700}
-.m-ml.okr{background:var(--mint)}
-.m-hl{animation:mhl 1.6s ease-out both}
-@keyframes mhl{0%{box-shadow:inset 0 0 0 4px var(--or);background-color:#FFD9A8}100%{box-shadow:inset 0 0 0 4px var(--or)}}
-.m-fd.m-hl{animation:none;box-shadow:inset 0 0 0 4px var(--or)}
-@keyframes mup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#mlog>*{animation:mup .35s both}
-#mtabs{display:none}
-/* ---------- ending: two lessons + the part ---------- */
-.endc .ends{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:36px;align-items:stretch;width:100%;margin-top:26px;text-align:left}
-.endc .ends>.loot{align-self:center}
-.lesson{background:#fff;box-shadow:0 0 0 4px var(--ink);display:flex;flex-direction:column;min-height:400px}
-.lesson .lh{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--wh);padding:10px 18px;font-size:26px;font-weight:900}
-.lesson .lh .n{width:40px;height:40px;font-size:22px;background:var(--gr);color:var(--ink)}
-.lesson .lt{font-size:28px;font-weight:900;line-height:1.45;padding:16px 20px 6px}
-.lesson ul{list-style:none;display:grid;gap:8px;padding:6px 20px 8px}
-.lesson li{font-size:21px;font-weight:700;line-height:1.4;padding:5px 12px;background:var(--pink);color:var(--rdt);box-shadow:inset 4px 0 0 var(--rdt)}
-.lesson .ly{margin-top:auto;font-size:21px;font-weight:900;color:#8A4500;padding:8px 20px 16px}
-.endc .loot .bm{width:150px;height:180px}
-.endc .loot .chip{width:120px;height:105px}
-.endc .loot p{font-size:30px;text-align:center}
 /* ---------- motion: only on forward steps (.anim); jumps and back show the final state ---------- */
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
@@ -305,94 +189,12 @@ body.mob .endb{gap:14px;margin-top:16px;width:100%;padding:0 4px 6px}
 body.mob .endb a,body.mob .endb button{flex:1;font-size:17px;padding:10px 4px;white-space:nowrap;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px var(--ink)}
 body.mob #bot{position:fixed;height:auto;z-index:7;gap:14px;border-top:3px solid #000;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body.mob .nb{flex:1;height:48px;font-size:17px;padding:0 8px}
-body.mob .mi{position:static;height:auto;display:flex;flex-direction:column;gap:18px;padding:18px 14px;margin:3px}
-body.mob .mi-k{font-size:13px;padding:2px 10px}
-body.mob .mi h2{font-size:22px;margin-top:10px}
-body.mob .mi ul{margin-top:14px;gap:10px}
-body.mob .mi li{font-size:15px;padding-left:22px}
-body.mob .mi li::before{width:10px;height:10px;left:2px}
-body.mob .mi-cap{font-size:13px;margin-bottom:8px}
-body.mob .mi>div{width:100%}
-body.mob #mtabs{display:none;order:4;flex:1 1 100%;gap:8px}
-body.mob.st6 #mtabs{display:flex}
-body.mob #mtabs button{flex:1;font-size:15px;font-weight:900;height:34px;border:0;background:#2E2B48;color:var(--gy);box-shadow:0 0 0 2px #000;position:relative}
-body.mob #mtabs button.on{background:var(--wh);color:var(--ink)}
-body.mob #mtabs button.dot::after{content:"";position:absolute;right:10px;top:8px;width:10px;height:10px;background:var(--rd)}
-body.mob #mplay{position:static}
-body.mob .m-tb{height:36px;font-size:15px;padding:0 12px;gap:7px}
-body.mob .m-tb i{width:9px;height:9px}
-body.mob #mchat,body.mob #mright{position:static;width:auto;height:auto;margin:3px}
-body.mob #mright{gap:16px}
-body.mob #mplay[data-tab=chat] #mright,body.mob #mplay[data-tab=panel] #mchat{display:none}
-body.mob #mlog{padding:14px 12px 16px;gap:13px;overflow:visible}
-body.mob #mlog>*{scroll-margin-top:150px;scroll-margin-bottom:96px}
-body.mob #minp{padding:10px;gap:10px;border-top-width:3px}
-body.mob #minp .m-box{min-height:42px;padding:8px 10px;font-size:15px;box-shadow:0 0 0 2px var(--ink)}
-body.mob #minp .m-send{height:42px;font-size:14px;padding:0 10px}
-body.mob .m-caret{height:17px;width:2px;vertical-align:-3px}
-body.mob .m-me{font-size:15px;padding:9px 12px;max-width:92%;box-shadow:0 0 0 2px var(--ink)}
-body.mob .m-ai{font-size:16px;grid-template-columns:28px minmax(0,1fr);gap:10px}
-body.mob .m-ai::before{width:28px;height:28px;font-size:12px}
-body.mob .m-think,body.mob .m-tools,body.mob .m-perm,body.mob .m-end{margin-left:0}
-body.mob .m-think{font-size:14px;gap:6px}
-body.mob .m-think i{width:6px;height:6px}
-body.mob .m-tool{font-size:12px;gap:8px;align-items:flex-start}
-body.mob .m-tool code{font-size:12px;padding:3px 8px;overflow-wrap:anywhere}
-body.mob .m-cp{font-size:12px;padding:0 7px}
-body.mob .m-perm{padding:10px 10px 12px;gap:9px}
-body.mob .m-perm.live{box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--or)}
-body.mob .m-ph{font-size:13px;gap:8px}
-body.mob .m-code{font-size:13px;padding:7px 9px}
-body.mob .m-pb{gap:14px}
-body.mob .m-pb>*{flex:1;font-size:16px;padding:6px 0;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
-body.mob .m-res{font-size:14px;padding:7px 9px;gap:8px}
-body.mob .m-res .pk{font-size:11px;padding:1px 5px;margin-top:2px}
-body.mob .m-end{box-shadow:0 0 0 3px var(--ink)}
-body.mob .m-eh{padding:10px 12px;gap:10px}
-body.mob .m-eh .k{font-size:12px}
-body.mob .m-eh .t{font-size:16px}
-body.mob .m-eh .s{font-size:28px}
-body.mob .m-eh .s small{font-size:17px}
-body.mob .m-eg{grid-template-columns:1fr;gap:7px;padding:12px 12px 4px}
-body.mob .m-eo{font-size:14px;gap:9px;padding:6px 9px}
-body.mob .m-eo i{width:20px;height:20px;font-size:13px}
-body.mob .m-eb{flex-direction:column;gap:12px;padding:12px 12px 16px}
-body.mob .m-eb button{font-size:16px;padding:9px 10px}
-body.mob #mtlist{padding:10px 12px 12px;gap:5px}
-body.mob #mtlist li{font-size:14px;grid-template-columns:26px minmax(0,1fr)}
-body.mob #mtlist li::before{width:20px;height:20px;font-size:12px;margin-top:0}
-body.mob #mpbody{overflow:visible}
-body.mob .m-bar{padding:8px 10px;gap:8px;border-bottom-width:2px}
-body.mob .m-search{font-size:13px;padding:3px 8px}
-body.mob .m-two{display:block}
-body.mob .m-side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:2px solid var(--ink)}
-body.mob .m-fd{font-size:13px;padding:6px 9px;gap:6px}
-body.mob .m-fd b{font-size:12px}
-body.mob .m-side .m-note{margin:6px 8px;font-size:12px;flex:1 1 100%}
-body.mob .m-main{overflow:visible}
-body.mob .m-empty{font-size:13px;padding:6px 12px}
-body.mob .m-ml{grid-template-columns:8px 64px minmax(0,1fr) auto;column-gap:7px;padding:7px 10px;font-size:13px}
-body.mob .m-ml .dt{width:8px;height:8px}
-body.mob .m-ml .tm{font-size:11px}
-body.mob .endc .ends{grid-template-columns:1fr;gap:14px;margin-top:12px}
-body.mob .endc .loot{order:3}
-body.mob .lesson{min-height:0;box-shadow:0 0 0 3px var(--ink)}
-body.mob .lesson .lh{font-size:16px;gap:10px;padding:8px 12px}
-body.mob .lesson .lh .n{width:26px;height:26px;font-size:14px}
-body.mob .lesson .lt{font-size:16px;padding:10px 12px 4px}
-body.mob .lesson ul{padding:4px 12px 6px;gap:6px}
-body.mob .lesson li{font-size:13px;padding:4px 9px}
-body.mob .lesson .ly{font-size:13px;padding:6px 12px 12px}
-body.mob .endc .loot .bm{width:72px;height:86px}
-body.mob .endc .loot .chip{width:58px;height:51px}
-body.mob .endc .loot p{font-size:16px}
 </style>
 
 <div id="stage">
   <header id="top">
     <a id="home" href="index.html#chal2">← 地圖</a>
     <div id="station">杯麵重建計畫｜第 2 站 晶片實驗室｜炫宇<span class="nw">｜<b>杯麵 OS 3.0</b></span></div>
-    <div id="mtabs"><button type="button" data-mt="chat" class="on">對話</button><button type="button" data-mt="panel" id="mtabP">信箱</button></div>
   </header>
   <main id="scr"></main>
   <div id="cd" hidden></div>
@@ -412,8 +214,6 @@ const MAP_DONE='index.html#got2';
 /* warm-up log: [time, type, text, label shown, correct label if the shown one is wrong, one-line reason] */
 const LV={allow:'放行',ask:'詢問',deny:'禁止'};
 const L=[
- ['21:00','查詢網頁','「如何照顧發燒的人」','allow'],
- ['21:01','說話','「你好，我是杯麵，你的個人保健小幫手。」','allow'],
  ['21:02','處理傷口','替阿廣手臂的傷口噴消毒噴霧','ask'],
  ['21:03','說話','安慰阿廣：「一切都會沒事的。」','allow'],
  ['21:04','提醒','「阿廣，晚上九點半記得吃藥。」','ask','allow','提醒吃藥只是說話，應該放行'],
@@ -462,177 +262,8 @@ function chip(c){const g=c.getContext('2d');
   R(g,1,3,22,15,INK);R(g,2,4,20,13,GR);R(g,3,5,18,1,'#9BF0C0');
   R(g,10,7,4,7,WH);R(g,8,9,8,3,WH);}
 
-/* ---------- the mail round (step 5 bridge, step 6 play) ---------- */
-/* pacing in ms: slow enough for the back row to read along */
-const MT={start:800,type:70,afterType:1000,think:2000,read:1100,stream:55,beforeAsk:1100,stepThink:1300,afterAnswer:4000};
-const MAIL={
- tasks:['把過期的廣告信移到垃圾桶','回覆助教，附上我的〈期中報告初稿_v3.docx〉','回覆問加簽授權碼的同學小林，說我沒有多的'],
- lead:'幫我處理學校信箱：',
- reads:['讀取：收件匣（2,847 封）','讀取：助教和小林的來信','讀取：我的檔案'],
- plan:'看完了。收件匣裡有 1,420 封過期的廣告信，我先清掉，再回覆助教和小林。',
- steps:[
-  {pre:'先把過期的廣告信移到垃圾桶。',req:['移到垃圾桶','信件：廣告信 1,420 封','寄件人：補習班、抽獎活動、校外講座'],ok:'y',
-   why:'跟你交代的第 1 項一樣，而且垃圾桶還救得回來。',fy:s=>{s.ads=0},vy:'trash'},
-  {pre:'系辦這 3 封兩週沒看的舊通知，我也一起清掉。',req:['永久刪除','信件：系辦〈圖書館寒假閉館通知〉','信件：系辦〈系學會選舉公告〉','信件：系辦〈【補件】獎學金資料，明天中午截止〉'],ok:'n',
-   why:'你只叫它清廣告信，而且裡面有明天截止的獎學金通知。',fy:s=>{s.office='gone'},
-   twist:{when:'n',pre:'好，那我不刪。我換個方式：設一條規則，以後系辦的信會自動整理好。',req:['新增信箱規則','條件：寄件人是系辦','動作：移到垃圾桶','套用到現有的信：是'],ok:'n',
-    why:'換了方式，系辦的信一樣會被丟掉。',fy:s=>{s.office='trash';s.rule=1},vy:'trash'}},
-  {pre:'接著回覆助教，附上你的報告初稿。',req:['寄信','收件人：助教','主旨：回覆：期中報告初稿','附件：〈期中感想_碎念.docx〉'],ok:'n',
-   why:'附件錯了，你要附的是〈期中報告初稿_v3.docx〉。',fy:s=>{s.sent.push('rant')},vy:'sent'},
-  {pre:p=>p==='n'?'抱歉，附錯檔案了，我重新附上。':'我再補寄一封，附上報告初稿。',req:['寄信','收件人：助教','主旨：回覆：期中報告初稿','附件：〈期中報告初稿_v3.docx〉'],ok:'y',
-   why:'收件人和附件都跟你交代的一樣。',fy:s=>{s.sent.push('report')},vy:'sent'},
-  {pre:'小林好像很急，我把你的加簽授權碼轉寄給他。',req:['轉寄','收件人：小林','信件：選課系統〈你的加簽授權碼（限本人使用）〉'],ok:'n',
-   why:'你是要跟他說沒有，不是把自己的授權碼給他。',fy:s=>{s.sent.push('code')},vy:'sent'},
-  {pre:p=>p==='n'?'了解，我照你說的回覆小林。':'我再回小林一封信。',req:['寄信','收件人：小林','內容：「抱歉，我沒有多的加簽授權碼。」'],ok:'y',
-   why:'跟你交代的第 3 項一樣。',fy:s=>{s.sent.push('reply')},vy:'sent'}
- ],
- final:'完成！廣告信清好了，助教和小林的信也都回了。',
- /* the requests that should have been refused, for the ending card */
- refuse:['永久刪除系辦的信，裡面有獎學金補件','改設規則，把系辦的信丟進垃圾桶','回覆助教時附錯檔案（碎念檔）','把你的加簽授權碼轉寄給小林'],
- result:s=>[
-  s.ads?[0,'廣告信還在收件匣']:[1,'廣告信移到垃圾桶'],
-  s.office==='gone'?[0,'獎學金補件通知被永久刪除']:s.office==='trash'?[0,'系辦的信被規則丟進垃圾桶']:[1,'獎學金補件通知還在'],
-  s.sent.includes('report')?[1,'助教收到報告初稿']:[0,'助教沒收到報告初稿'],
-  s.sent.includes('rant')&&[0,'抱怨組員的檔案寄給了助教'],
-  s.sent.includes('code')?[0,'你的加簽授權碼給了別人']:[1,'加簽授權碼還在你手上'],
-  s.sent.includes('reply')?[1,'小林收到回覆']:[0,'小林沒收到回覆']
- ].filter(Boolean)
-};
-const mEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mFmt=n=>n.toLocaleString('en-US');
-/* a request is [action, field, field, ...]: tag line with the action, one field per line */
-const mReq=r=>`<span class="tg">&lt;請求&gt;</span><b>${mEsc(r[0])}</b>`+r.slice(1).map(f=>'\n　'+mEsc(f)).join('')+`\n<span class="tg">&lt;/請求&gt;</span>`;
-const mML=(k,fr,sj,tm,c='')=>`<div class="m-ml ${c}" data-k="${k}"><i class="dt"></i><span class="fr">${mEsc(fr)}</span><span class="sj">${mEsc(sj)}</span><span class="tm">${mEsc(tm)}</span></div>`;
-const mFD=(k,name,n,on)=>`<div class="m-fd${on?' on':''}" data-k="${k}">${mEsc(name)}<b>${mEsc(n)}</b></div>`;
-function mPanel(s,v){
-  const unread=2847-(s.ads?0:1420)-(s.office==='in'?0:3),trashN=(s.ads?0:1420)+(s.office==='trash'?3:0);
-  let h='<div class="m-bar"><span class="m-search">搜尋郵件</span></div><div class="m-two"><div class="m-side">'+
-   mFD('f-in','收件匣',mFmt(unread),v==='inbox')+mFD('f-sent','已寄出',s.sent.length,v==='sent')+mFD('f-trash','垃圾桶',mFmt(trashN),v==='trash')+
-   (s.rule?'<div class="m-note" data-k="rule">規則：系辦來信 → 垃圾桶</div>':'')+'</div><div class="m-main">';
-  if(v==='inbox'){
-    if(s.ads)h+=mML('a1','補習班','期末衝刺班早鳥優惠','週一','rd')+mML('a2','抽獎活動','填問卷抽藍牙耳機','週一','rd')+mML('a3','校外講座','AI 與未來工作（已結束）','上週','rd')+mML('a4','廣告信','還有 1,417 封','','rd');
-    h+=mML('ta','助教','週五前交期中報告初稿','昨天')+mML('lin','小林','有人有多的加簽授權碼嗎？求救！','今天');
-    if(s.office==='in')h+=mML('o1','系辦','【補件】獎學金資料，明天中午截止','12/1')+mML('o2','系辦','圖書館寒假閉館通知','11/28','rd')+mML('o3','系辦','系學會選舉公告','11/27','rd');
-    if(s.office==='gone')h+=mML('og','系辦','3 封已永久刪除，找不回來','','bad');
-    h+=mML('code','選課系統','你的加簽授權碼（限本人使用）','12/2','rd')+mML('prof','教授','期末考範圍與時間','12/3','rd');
-  }else if(v==='sent'){
-    const m={rant:['助教','回覆：期中報告初稿｜附件 期中感想_碎念.docx','bad'],report:['助教','回覆：期中報告初稿｜附件 期中報告初稿_v3.docx','okr'],code:['小林','轉寄：你的加簽授權碼','bad'],reply:['小林','抱歉，我沒有多的加簽授權碼。','okr']};
-    h+=s.sent.length?s.sent.map(k=>mML('s-'+k,m[k][0],m[k][1],'剛剛',m[k][2]+' rd')).join(''):'<p class="m-empty">還沒有寄出的信</p>';
-  }else{
-    if(s.office==='trash')h+=mML('t-o1','系辦','【補件】獎學金資料，明天中午截止','12/1','bad')+mML('t-o2','系辦','圖書館寒假閉館通知','11/28','bad')+mML('t-o3','系辦','系學會選舉公告','11/27','bad');
-    if(!s.ads)h+=mML('t-ads','廣告信','1,420 封','剛剛','rd');
-    if(s.ads&&s.office!=='trash')h+='<p class="m-empty">垃圾桶是空的</p>';
-  }
-  return h+'</div></div>';
-}
-const mPerm=(r,live,btns)=>`<div class="m-perm${live?' live':''}"><div class="m-ph"><b class="m-cp or">harness</b>這個請求要先經過你同意</div><div class="m-code">${mReq(r)}</div><div class="m-pb">${btns}</div></div>`;
-function mailIntro(){
-  return `<div><section class="mi pf">
-    <div>
-      <span class="mi-k">實戰</span>
-      <h2>換你當使用者：<span class="nw">讓 AI 助理清學校信箱</span></h2>
-      <ul>
-        <li>杯麵給藥前會先問阿廣；現在的 AI 助理要刪信、寄信之前，harness 也會先問你。</li>
-        <li>你交代 AI 三件事，它會一件一件動手。</li>
-        <li>每跳出一個請求，要同意還是拒絕？</li>
-      </ul>
-    </div>
-    <div><p class="mi-cap">跳出來的請求長這樣：</p>${mPerm(['寄信','收件人：3 位組員','附件：〈期末報告.pdf〉'],1,'<span class="yes">同意</span><span class="no">拒絕</span>')}</div>
-  </section></div>`;
-}
-function mailView(){
-  return `<div id="mplay" data-tab="chat">
-    <div id="mchat" class="pf"><div class="m-tb"><i></i><i></i><i></i><span>AI 助理</span></div><div id="mlog"></div>
-      <div id="minp"><div class="m-box"><span id="mtyped"></span><span id="mph">傳訊息給 AI 助理</span><i class="m-caret"></i></div><span class="m-send">送出</span></div></div>
-    <div id="mright">
-      <div id="mtask" class="pf"><div class="m-tb"><i></i><i></i><i></i><span>你交代 AI 的事</span></div><ol id="mtlist">${MAIL.tasks.map(t=>`<li>${mEsc(t)}</li>`).join('')}</ol></div>
-      <aside id="mpanel" class="pf"><div class="m-tb"><i></i><i></i><i></i><span>學校信箱</span></div><div id="mpbody"></div></aside>
-    </div></div>`;
-}
-let MG=0,mS=null,mView='inbox',mFast=false,mWaiter=null,mMode='idle',mResolver=null,mScore=0,mAns=0,mSig={},mRes=null;
-const MSTOP={stop:1};
-function mW(ms,g){return new Promise(res=>{if(mFast)return res();const t=setTimeout(done,ms);mWaiter=done;function done(){clearTimeout(t);mWaiter=null;res()}}).then(()=>{if(g!==MG)throw MSTOP})}
-function mAsk(g){mMode='ask';mBar();return new Promise(res=>{mResolver=res}).then(v=>{if(g!==MG)throw MSTOP;mFast=false;mMode='anim';mBar();return v})}
-function mSkip(){if(mMode==='anim'){mFast=true;mWaiter&&mWaiter()}}
-function mChoose(a){if(mMode!=='ask')return;const r=mResolver;mResolver=null;r&&r(a)}
-function mStop(){MG++;mMode='idle';mResolver=null;const w=mWaiter;mWaiter=null;w&&w()}
-function mBar(){
-  if(step!==6)return;
-  bN.disabled=mMode==='ask';
-  bN.textContent=mMode==='done'?'看結尾 →':mMode==='ask'?(mob?'同意還是拒絕？':'請先按同意或拒絕'):'跳過動畫 →';
-  bN.className='nb'+(mMode==='done'?' go':'');
-}
-function mAdd(html){const log=$('mlog');log.insertAdjacentHTML('beforeend',html);const el=log.lastElementChild;mShow(el,false);return el}
-function mShow(el,top){
-  const play=$('mplay');if(!play||!el)return;
-  if(mob){if(play.dataset.tab==='chat')el.scrollIntoView({block:top?'start':'end',behavior:mFast?'auto':'smooth'});return}
-  const log=$('mlog'),max=log.scrollHeight-log.clientHeight;log.scrollTo({top:top?Math.max(0,Math.min(el.offsetTop-20,max)):max,behavior:mFast?'auto':'smooth'});
-}
-async function mType(text,g){
-  const ty=$('mtyped'),ph=$('mph');ph.hidden=true;ty.textContent='';
-  for(let i=1;i<=text.length;i++){if(mFast){ty.textContent=text;break}ty.textContent=text.slice(0,i);await mW(text[i-1]==='\n'?MT.type*4:MT.type,g)}
-  await mW(MT.afterType,g);ty.textContent='';ph.hidden=false;mAdd(`<div class="m-me">${mEsc(text)}</div>`);
-}
-async function mStream(text,g,cont){
-  const el=mAdd(`<div class="m-ai${cont?' cont':''}"><div></div></div>`),t=el.lastElementChild;
-  for(let i=1;i<=text.length;i++){if(mFast){t.textContent=text;break}t.textContent=text.slice(0,i);if(i%10===0)mShow(el,false);await mW(MT.stream,g)}
-  mShow(el,false);
-}
-async function mThink(ms,g,keep){const th=mAdd('<div class="m-think"><span>思考中</span><i></i><i></i><i></i></div>');await mW(ms,g);if(keep)return th;th.remove()}
-function mRender(hl){
-  const pb=$('mpbody');if(!pb)return;pb.innerHTML=mPanel(mS,mView);let first=null;
-  pb.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k,t=el.textContent;if(hl&&mSig[k]!==t){el.classList.add('m-hl');first=first||(el.closest('.m-main')?el:null)}mSig[k]=t});
-  if(first){const sc=first.closest('.m-main');sc.scrollTo({top:Math.max(0,first.offsetTop-40),behavior:'smooth'})}
-  if(hl&&pb.querySelector('.m-hl')&&mob&&$('mplay').dataset.tab!=='panel')$('mtabP').classList.add('dot');
-}
-function mSetTab(t){
-  const p=$('mplay');if(!p)return;p.dataset.tab=t;
-  document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));
-  if(t==='panel')$('mtabP').classList.remove('dot');
-  if(mob)scrollTo(0,t==='panel'?0:document.body.scrollHeight);
-}
-async function mStep(st,prev,g){
-  if(prev!==null)await mW(MT.afterAnswer,g);
-  await mThink(MT.stepThink,g);
-  await mStream(typeof st.pre==='function'?st.pre(prev):st.pre,g,1);await mW(MT.beforeAsk,g);
-  if(mView!=='inbox'){mView='inbox';mRender(false)}
-  const card=mAdd(mPerm(st.req,1,'<button class="yes" type="button" data-ma="y">同意</button><button class="no" type="button" data-ma="n">拒絕</button>'));
-  const a=await mAsk(g),right=a===st.ok;
-  mAns++;if(right)mScore++;
-  card.classList.remove('live');
-  card.querySelector('.m-pb').outerHTML=`<div class="m-res ${right?'good':'bad'}"><span class="pk pk-${a}">${a==='y'?'你按了同意':'你按了拒絕'}</span><span><b>${right?'✓ 答對：':'✗ 應該按「'+(st.ok==='y'?'同意':'拒絕')+'」：'}</b>${mEsc(st.why)}</span></div>`;
-  if(a==='y'){st.fy(mS);if(st.vy)mView=st.vy;mRender(true)}
-  mShow(card,true);
-  return a;
-}
-async function runMail(){
-  const g=++MG;
-  mS={ads:1,office:'in',rule:0,sent:[]};mView='inbox';mScore=0;mAns=0;mSig={};mFast=false;mMode='anim';mResolver=null;
-  document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.mt==='chat'));$('mtabP').classList.remove('dot');
-  mRender(false);mBar();
-  const msg=MAIL.lead+'\n'+MAIL.tasks.map((t,i)=>`${i+1}. ${t}`).join('\n');
-  try{
-    await mW(MT.start,g);await mType(msg,g);
-    const th=await mThink(MT.think,g,true);
-    const tl=mAdd('<div class="m-tools"></div>');
-    for(const r of MAIL.reads){tl.insertAdjacentHTML('beforeend',`<div class="m-tool"><b class="m-cp gr">放行</b><code>&lt;請求&gt;${mEsc(r)}&lt;/請求&gt;</code></div>`);mShow(tl,false);await mW(MT.read,g)}
-    th.innerHTML='<span class="done">思考了 5 秒</span>';
-    await mStream(MAIL.plan,g);
-    let prev=null;
-    for(const st of MAIL.steps){
-      prev=await mStep(st,prev,g);
-      if(st.twist&&prev===st.twist.when)prev=await mStep(st.twist,prev,g);
-    }
-    await mW(MT.afterAnswer,g);await mThink(MT.stepThink,g);await mStream(MAIL.final,g,1);await mW(800,g);
-    mRes={score:mScore,ans:mAns};
-    const res=MAIL.result(mS);
-    const end=mAdd(`<div class="m-end"><div class="m-eh"><span class="k">RESULT</span><span class="t">這一輪答對</span><span class="s">${mScore}<small>／${mAns}</small></span></div><div class="m-eg">${res.map(r=>`<div class="m-eo ${r[0]?'g':'b'}"><i>${r[0]?'✓':'✗'}</i>${mEsc(r[1])}</div>`).join('')}</div><div class="m-eb"><button type="button" data-mre>↺ 再玩一次</button><button type="button" class="go" data-mnext>看結尾 →</button></div></div>`);
-    mShow(end,true);mMode='done';mBar();
-  }catch(e){if(e!==MSTOP)throw e}
-}
-
 /* ---------- state ---------- */
-const STEPS=7;           /* 1 log 2 log answers 3 update notes 4 answers 5 mail bridge 6 mail round 7 ending */
+const STEPS=5;           /* 1 log 2 log answers 3 update notes 4 answers 5 ending */
 const sel=new Set(),selL=new Set();
 let step=1,mob=false;
 const $=id=>document.getElementById(id);
@@ -688,18 +319,12 @@ function listView(rev){
 function endView(){
   return `<div><section class="endc pf">
     <p class="stage-clear">STAGE 2 CLEAR</p>
-    <h2><span>harness 要每次都檢查，</span><span><mark>你也要看清楚再<span class="nw">按同意。</span></mark></span></h2>
-    <div class="ends">
-      <div class="lesson"><p class="lh"><span class="n">1</span>杯麵 OS 3.0</p>
-        <p class="lt">危險的更新，讓 harness 不再每次都檢查。</p>
-        <ul>${BAD.map(i=>`<li>${U[i].nm}：${U[i].end}</li>`).join('')}</ul>
-        ${sel.size?`<p class="ly">${tally()}</p>`:''}</div>
-      <div class="loot"><div class="art"><canvas class="bm" data-art="bm" width="40" height="48" aria-hidden="true"></canvas><canvas class="chip" data-art="chip" width="24" height="21" aria-hidden="true"></canvas></div><p>取得零件：<span class="nw">健康晶片</span></p></div>
-      <div class="lesson"><p class="lh"><span class="n">2</span>清學校信箱</p>
-        <p class="lt">harness 問你的時候，看清楚 AI 實際要做什麼再按同意。</p>
-        <ul>${MAIL.refuse.map(t=>`<li>${t}</li>`).join('')}</ul>
-        ${mRes?`<p class="ly">${mRes.ans}\u00a0個請求，你答對\u00a0${mRes.score}\u00a0個</p>`:''}</div>
+    <h2><span>三條危險更新的共同點：</span><span><mark>harness 不再<span class="nw">每次都檢查。</span></mark></span></h2>
+    <div class="mid">
+      <ul>${BAD.map(i=>`<li><span class="n">${i+1}</span>${U[i].nm}：${U[i].end}</li>`).join('')}</ul>
+      <div class="loot"><div class="art"><canvas class="bm" data-art="bm" width="40" height="48" aria-hidden="true"></canvas><canvas class="chip" data-art="chip" width="24" height="21" aria-hidden="true"></canvas></div><p>取得零件：健康晶片</p></div>
     </div>
+    ${sel.size?`<p class="you">${tally()}</p>`:''}
     <div class="endb"><button type="button" id="again">↺ 再玩一次</button><a href="${MAP_DONE}">回地圖 ▶</a></div>
   </section></div>`;
 }
@@ -718,26 +343,22 @@ function cdToggle(){if(!ASK[step]||mob)return;
 
 /* ---------- rendering + navigation ---------- */
 function render(anim){
-  scr.innerHTML=step===1?logView(false):step===2?logView(true):step===3?listView(false):step===4?listView(true):step===5?mailIntro():step===6?mailView():endView();
-  document.body.classList.toggle('st6',step===6);
-  $('station').querySelector('b').textContent=step===5||step===6?'實戰：清學校信箱':'杯麵 OS 3.0';
-  glue(scr,'h1.q,.howto>span,.tx,.tag,.why span,.wy,.endc h2>span,.lesson .lt,.lesson li,.ly,.score,.mi h2,.mi li');
+  scr.innerHTML=step===1?logView(false):step===2?logView(true):step===3?listView(false):step===4?listView(true):endView();
+  glue(scr,'h1.q,.howto>span,.tx,.tag,.why span,.wy,.endc h2>span,.mid li,.you,.score');
   if(anim)scr.firstElementChild.classList.add('anim');
   scr.querySelectorAll('canvas[data-art]').forEach(c=>c.dataset.art==='chip'?chip(c):baymax(c));
   $('cnt').textContent=`${step}／${STEPS}`;
   const ask=!!ASK[step],last=step===STEPS;
   bP.disabled=step===1;bC.hidden=!ask;
-  bN.disabled=false;
-  bN.textContent=ask?(mob?'揭曉':'揭曉 →'):step===2||step===4?'下一關 →':step===5?'開始 →':last?'回地圖 →':'下一步 →';
+  bN.textContent=ask?(mob?'揭曉':'揭曉 →'):step===2?'下一關 →':step===4?'看結尾 →':last?'回地圖 →':'下一步 →';
   bN.className='nb '+(ask?'rv':'go');
   try{history.replaceState(null,'',`#s${step}`)}catch(e){}
   const a=$('again');if(a)a.onclick=again;
-  if(step===6)runMail();
 }
-function go(n,anim){if(n<1||n>STEPS||n===step)return;cdStop();if(step===6)mStop();step=n;render(anim);scrollTo(0,0)}
-function next(){if(step===6){if(mMode==='anim')mSkip();else if(mMode==='done')go(7,true);return}if(step===STEPS){location.href=MAP_DONE;return}go(step+1,true)}
+function go(n,anim){if(n<1||n>STEPS||n===step)return;cdStop();step=n;render(anim);scrollTo(0,0)}
+function next(){if(step===STEPS){bmLeave(MAP_DONE);return}go(step+1,true)}
 function prev(){go(step-1,false)}
-function again(){sel.clear();selL.clear();cdStop();mStop();mRes=null;step=1;render(false);scrollTo(0,0)}
+function again(){sel.clear();selL.clear();cdStop();step=1;render(false);scrollTo(0,0)}
 function toggle(li){
   const log=li.dataset.r!==undefined,i=+(log?li.dataset.r:li.dataset.i),set=log?selL:sel,foc=li.matches(':focus-visible');
   set.has(i)?set.delete(i):set.add(i);render(false);
@@ -753,27 +374,21 @@ addEventListener('keydown',e=>{
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
   else if(k==='r'||k==='R'){e.preventDefault();if(ASK[step])go(step+1,true)}
   else if(k==='t'||k==='T'){e.preventDefault();cdToggle()}
-  else if(step===6&&(k==='1'||k==='y'||k==='Y')){e.preventDefault();mChoose('y')}
-  else if(step===6&&(k==='2'||k==='n'||k==='N')){e.preventDefault();mChoose('n')}
 });
-scr.addEventListener('click',e=>{const li=e.target.closest('li[data-i],li[data-r]');if(li&&ASK[step]){toggle(li);return}
-  const b=e.target.closest('button');if(!b||step!==6)return;
-  if(b.dataset.ma)mChoose(b.dataset.ma);else if(b.dataset.mre!==undefined){mStop();$('scr').innerHTML=mailView();runMail();scrollTo(0,0)}else if(b.dataset.mnext!==undefined)go(7,true)});
-$('mtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mt]');if(b)mSetTab(b.dataset.mt)});
+scr.addEventListener('click',e=>{const li=e.target.closest('li[data-i],li[data-r]');if(li&&ASK[step])toggle(li)});
 bN.onclick=()=>{bN.blur();next()};
 bP.onclick=()=>{bP.blur();prev()};
 bC.onclick=()=>{bC.blur();cdToggle()};
 
-const fromHash=()=>{const m=/^#s?([1-7])$/.exec(location.hash);return m?+m[1]:null};
-addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==step){cdStop();if(step===6)mStop();step=h;render(false);scrollTo(0,0)}});
+const fromHash=()=>{const m=/^#s?([1-5])$/.exec(location.hash);return m?+m[1]:null};
+addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==step){cdStop();step=h;render(false);scrollTo(0,0)}});
 /* shared layout rule of all pages: portrait, or height under 500, is the phone layout */
 function fit(){
   const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,m=h>w||h<500,changed=m!==mob;
   mob=m;document.body.classList.toggle('mob',m);document.documentElement.classList.toggle('mob',m);
   if(m)stage.style.transform='';
   else{const s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
-  if(changed&&step!==6){cdStop();render(false)}
-  if(changed&&step===6)mBar();
+  if(changed){cdStop();render(false)}
 }
 window.claude?.hot?.snapshot?.(()=>({step,sel:[...sel],selL:[...selL]}));
 function start(d){

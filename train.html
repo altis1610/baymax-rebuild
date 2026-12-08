@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <title>感覺列車｜杯麵重建計畫</title>
+<script src="show-bridge.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,16 +200,6 @@ const BRK={k:'brk',t:'煞車',s:'副交感神經：休息、放鬆',c:'#13894d',
 // A/B text and answers: 子晴's final wording, verbatim. aM/bM: phrases from her text that light up on reveal.
 const ASK_A='請根據情境描述，找出即將發動的列車！（可複選）',ASK_B='請根據情境描述，想想此時身體踩下了油門？還是煞車呢？';
 const Q=[
- {t:'想戳杯麵的肚子',
-  A:'杯麵挺著圓圓、胖胖的肚子朝你走過來了！你忍不住伸出手指戳了他的肚子，感受到外殼柔軟又有彈性，還試著用不同的力道多戳了幾下。',aL:['V','T','P'],
-  aM:[['挺著圓圓、胖胖的肚子朝你走過來了',['V']],['感受到外殼柔軟又有彈性',['T']],['用不同的力道多戳了幾下',['P']]],
-  aQ:{q:'大腦獲得了來自指尖的觸覺與本體覺訊息，再加上手指陷入肚子裡的視覺刺激輸入',line:27},
-  B:'你把臉埋進杯麵的肚子裡，他張開雙手抱住你。頓時，你緊皺的眉頭鬆開了，原本緊繃的肩膀也放鬆下來，你長長地吐了一口氣，呼吸逐漸變得平穩。',b:BRK,
-  bM:'緊皺的眉頭鬆開了，原本緊繃的肩膀也放鬆下來，你長長地吐了一口氣，呼吸逐漸變得平穩'},
- {t:'跟著杯麵一起翱翔',
-  A:'杯麵帶著你在雲朵、高樓之間穿梭。你閉上眼睛，感受到飛行時的加速、減速與轉彎，也能察覺自己的手腳正處於什麼姿勢，並隨著飛行方向調整身體。',aL:['E','P'],
-  aM:[['感受到飛行時的加速、減速與轉彎',['E']],['察覺自己的手腳正處於什麼姿勢',['P']]],
-  B:'杯麵從高處俯衝而下，你忍不住歡呼或尖叫，心跳逐漸加快、手心開始冒汗。',b:GAS,bM:'心跳逐漸加快、手心開始冒汗'},
  {t:'公車運行中',
   A:'公車上載滿了乘客，你一邊滑著手機螢幕，隨時留意著公車的到站廣播；另一手則緊握著扶手，隨著公車的加速、減速與轉彎，不斷調整身體姿勢及握住扶手的力道。',aL:['V','A','T','E','P'],
   aM:[['滑著手機螢幕',['V']],['留意著公車的到站廣播',['A']],['緊握著扶手',['T']],['隨著公車的加速、減速與轉彎',['E']],['調整身體姿勢及握住扶手的力道',['P']]],
@@ -325,8 +316,8 @@ function render(){
       <div><span class="tag sb">情境 B</span><span>此時身體踩下了油門，還是煞車？<small>油門＝交感神經：警戒；煞車＝副交感神經：休息、放鬆</small></span></div></div>
       <div class="figslot"></div>
       <div class="legend">${LN.map(l=>`<div><i style="background:${l.c}"></i><b>${l.n}線</b><span>${l.st}站${l.k==='P'?'：身體的位置、動作、出了多少力氣':l.k==='E'?'：平衡和姿勢控制':''}</span></div>`).join('')}</div></div>`}
-  else if(st.k==='end'){showFig('map');drawMap(LN.map(l=>l.k),['5 題','都跑完了']);runTrains(LN.map(l=>l.k));
-    h=`<div class="intro fade"><div class="tagrow"><span class="tag">第 1 站完成｜取得零件：外殼</span></div><h1>5 題答案整理</h1><div class="figslot"></div>
+  else if(st.k==='end'){showFig('map');drawMap(LN.map(l=>l.k),['3 題','都跑完了']);runTrains(LN.map(l=>l.k));
+    h=`<div class="intro fade"><div class="tagrow"><span class="tag">第 1 站完成｜取得零件：外殼</span></div><h1>3 題答案整理</h1><div class="figslot"></div>
       ${Q.map((q,i)=>`<div class="sumrow"><span class="px" style="font-size:.7em">${i+1}</span><span>${q.t}</span><span class="dots">${q.aL.map(k=>`<i style="background:${LK[k].c}"></i>`).join('')}</span><span class="pd" style="background:${q.b.bg};color:${q.b.c}">${q.b.t}</span></div>`).join('')}
       <div class="quote">每個感覺系統並非獨立運作。動作或行為反應是多個系統之間共同參與的結果<small>子晴的文章原句</small></div>
       <div class="quote">透過這兩個系統的協調，我們才得以適應情境或壓力變化<small>子晴的文章原句</small></div></div>`}
@@ -359,7 +350,7 @@ function render(){
 /* ---------- controls ---------- */
 function toTop(){if(M)scrollTo(0,0)}
 function reveal(){if(!isQ()||S.ph==='reveal')return;S.ph='reveal';render()}
-function next(){if(isQ()&&S.ph!=='reveal'){reveal();return}if(S.s>=ST.length-1){location.href=MAP_DONE;return}S.s++;S.ph='ask';render();toTop()}
+function next(){if(isQ()&&S.ph!=='reveal'){reveal();return}if(S.s>=ST.length-1){bmLeave(MAP_DONE);return}S.s++;S.ph='ask';render();toTop()}
 function prev(){if(S.ph==='reveal')S.ph='ask';else if(S.s>0){S.s--;S.ph=isQ()?'reveal':'ask'}else return;render();toTop()}
 function restart(){S.sel={};S.s=0;S.ph='ask';render();toTop()}
 document.addEventListener('click',e=>{
