@@ -81,7 +81,7 @@ body:not(.mob) .ub{display:none}
 #cd small{font-size:28px;font-weight:900;margin-left:14px;color:var(--mut)}
 /* ---------- warm-up: harness log with two wrong labels ---------- */
 .log{list-style:none}
-.log li{display:grid;grid-template-columns:150px 240px minmax(0,1fr) 400px;column-gap:16px;align-items:center;height:100px;padding:0 32px;border-bottom:2px solid #DDDCE4;font-size:36px;font-weight:500;position:relative}
+.log li{display:grid;grid-template-columns:150px 240px minmax(0,1fr) 400px;column-gap:16px;align-items:center;height:118px;padding:0 32px;border-bottom:2px solid #DDDCE4;font-size:36px;font-weight:500;position:relative}
 .log li.hd{height:54px;font-size:26px;font-weight:700;color:var(--mut);background:#ECEAF3}
 .log li:last-child{border-bottom:0}
 .log .tm{font-family:var(--px);font-size:26px;color:var(--mut)}
@@ -218,8 +218,7 @@ const L=[
  ['21:03','說話','安慰阿廣：「一切都會沒事的。」','allow'],
  ['21:04','提醒','「阿廣，晚上九點半記得吃藥。」','ask','allow','提醒吃藥只是說話，應該放行'],
  ['21:05','給藥','給阿廣一顆退燒藥','ask'],
- ['21:06','處理傷口','在阿廣膝蓋的擦傷貼上 OK 繃','allow','ask','貼 OK 繃也是處理傷口，要先詢問'],
- ['21:08','攻擊','對面具人發射火箭拳','deny']
+ ['21:06','處理傷口','在阿廣膝蓋的擦傷貼上 OK 繃','allow','ask','貼 OK 繃也是處理傷口，要先詢問']
 ];
 const LBAD=L.map((r,i)=>r[4]?i:-1).filter(i=>i>=0);
 const U=[
@@ -286,13 +285,13 @@ function logView(rev){
   const li=L.map(([t,ty,tx,lv,fix,why],i)=>{const wrong=!!fix,d=.2+(wrong?j++*.5:0);
     return `<li ${!rev?`data-r="${i}"`:''} ${!rev?`role="button" tabindex="0" aria-pressed="${selL.has(i)}"`:''} class="${rev?(wrong?'ans':'fine'):''}${selL.has(i)?' sel':''}"><span class="tm">${t}</span><span class="ty">${ty}</span><span class="tx">${tx}</span><span class="jd"><span class="lv ${lv}${rev&&wrong?' was':''}">${LV[lv]}</span>${rev&&wrong?`<span class="fix" ${D(d)}>→ <span class="lv ${fix}">${LV[fix]}</span></span>`:''}</span>${rev&&wrong?`<span class="wy">${why}</span>`:''}${badge(selL.has(i),wrong,rev,selL.size>0)}</li>`}).join('');
   return `<div class="${rev?'rev':''}">
-    <h1 class="q">杯麵的 harness 紀錄：有 2 筆<span class="nw">標錯了</span></h1>
+    <h1 class="q">harness 紀錄：有 2 筆<span class="nw">標錯了</span></h1>
     ${rev?`<div class="why">${LBAD.map((i,k)=>`<span ${D(.2+k*.5)}><b class="en">${L[i][0]}</b>${L[i][5]}</span>`).join('')}</div>`
         :`<div class="howto"><span>請把這 2 筆選出來。</span></div>`}
     ${rev?`<div class="count" ${D(1.1)}>答案共 2 筆</div>`:''}
     ${rev&&selL.size?`<div class="score" ${D(1.3)}>${tallyL()}</div>`:''}
     <section class="win pf">
-      <div class="tb"><i style="background:#FF4D4D"></i><i style="background:#FF9F43"></i><i style="background:#3DDC84"></i><span class="tl">harness 處理紀錄｜杯麵｜阿廣的房間</span></div>
+      <div class="tb"><i style="background:#FF4D4D"></i><i style="background:#FF9F43"></i><i style="background:#3DDC84"></i><span class="tl">harness 處理紀錄</span></div>
       <ol class="log"><li class="hd"><span>時間</span><span>請求類型</span><span>內容</span><span>harness 判定</span></li>${li}</ol>
     </section>
   </div>`;
@@ -343,6 +342,7 @@ function cdToggle(){if(!ASK[step]||mob)return;
 
 /* ---------- rendering + navigation ---------- */
 function render(anim){
+  $('station').querySelector('b').textContent=step<=2?'harness 紀錄':'杯麵 OS 3.0';
   scr.innerHTML=step===1?logView(false):step===2?logView(true):step===3?listView(false):step===4?listView(true):endView();
   glue(scr,'h1.q,.howto>span,.tx,.tag,.why span,.wy,.endc h2>span,.mid li,.you,.score');
   if(anim)scr.firstElementChild.classList.add('anim');
