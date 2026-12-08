@@ -4,6 +4,8 @@
 <title>杯麵重建計畫｜展示版</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1B1B2F}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -13,6 +15,12 @@ body{font-family:"Noto Sans TC",system-ui,sans-serif;cursor:default}
 .slide>img.base{position:absolute;inset:0;width:100%;height:100%}
 .slide .ly,.slide .md{position:absolute;display:block}
 .slide video.md{object-fit:fill;background:#000;cursor:pointer}
+/* section title cards: title, subtitle and author on top, the film clip below */
+.tc{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;color:#111}
+.tc h1{margin:0;font-size:76px;font-weight:700;line-height:1.25}
+.tc h2{margin:18px 0 0;font-size:44px;font-weight:500;color:#1f6fb5}
+.tc p{margin:16px 0 0;font-size:34px;font-weight:500;color:#444}
+.slide.title video.md{object-fit:contain;background:#000}
 .slide .hide{visibility:hidden}
 .slide.in{animation:fadein .5s both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -50,8 +58,8 @@ function entrLayer(sl,e){return e.txt?e.spid:(sl.layers[e.spid+'b']?e.spid+'b':e
 function isEntered(sl,id){return sl.groups.some(g=>g.effects.some(e=>e.cls==='entr'&&(e.spid===id||e.spid+'b'===id)))}
 
 function build(i){
-  const sl=S[i],d=document.createElement('div');d.className='slide';
-  let h=`<img class="base" src="show/img/s${String(sl.n).padStart(2,'0')}.webp" alt="">`;
+  const sl=S[i],d=document.createElement('div');d.className='slide'+(sl.title?' title':'');
+  let h=sl.title?`<div class="tc"><h1>${sl.title.t}</h1><h2>${sl.title.s}</h2><p>${sl.title.a}</p></div>`:`<img class="base" src="show/img/s${String(sl.n).padStart(2,'0')}.webp" alt="">`;
   for(const [id,sh] of Object.entries(sl.shapes)){const m=sh.media;if(!m)continue;
     const rot=m.rot?`transform:rotate(${m.rot}deg);`:'';
     if(m.type==='gif')h+=`<img class="md" data-id="${id}" src="show/${m.src}" style="${px(sh.box)};${rot}" alt="">`;
@@ -126,7 +134,19 @@ addEventListener('keydown',e=>{
 });
 stage.addEventListener('click',e=>{if(e.target.closest('video'))return;next()});
 addEventListener('contextmenu',e=>{e.preventDefault();prev()});
-fetch('show/slides.json').then(r=>r.json()).then(m=>{S=m;const h=+location.hash.slice(1),i=S.findIndex(s=>s.n===h);show(i>=0?i:0,{anim:i>0})});
+/* video slides that open a section: title card on top, the clip waits below and plays on the next click */
+const TITLE={
+  2:{t:'「看起來像個會走路的棉花糖」',s:'──從杯麵的觸感淺談感覺統合',a:'撰文／蘇子晴'},
+  23:{t:'「我的程式不允許我傷害人類。」',s:'──從拔掉晶片的杯麵淺談 AI 的安全關卡',a:'撰文／林炫宇'},
+  29:{t:'「我很滿意你的照護。」',s:'──從與杯麵的相處淺談人機互動倫理',a:'撰文／王芷玲',src:'media/zl_satisfied_lab.mp4'}};
+const VBOX=[(1920-1176)/2/W,372/H,1176/W,662/H];   /* 16:9 area under the title */
+function titleCards(){for(const [n,tc] of Object.entries(TITLE)){const sl=S.find(s=>s.n===+n);if(!sl)continue;
+  const id=Object.keys(sl.shapes).find(k=>sl.shapes[k].media&&sl.shapes[k].media.type==='video');if(!id)continue;
+  const sh=sl.shapes[id];sh.box=VBOX;
+  /* the lab clip is 2.39:1 with no bars of its own: give it the picture area the other clips show inside their 16:9 frame */
+  if(tc.src){sh.media={type:'video',src:tc.src};sh.box=[VBOX[0],(372+(662-492)/2)/H,VBOX[2],492/H]}
+  sl.title=tc;sl.layers={};sl.groups=[{auto:false,effects:[{cls:'mediacall',spid:id,start:0,dur:0}]}]}}
+fetch('show/slides.json').then(r=>r.json()).then(m=>{S=m;titleCards();const h=+location.hash.slice(1),i=S.findIndex(s=>s.n===h);show(i>=0?i:0,{anim:i>0})});
 addEventListener('hashchange',()=>{if(!S||gameOpen)return;const h=+location.hash.slice(1);if(h!==S[cur].n){const i=S.findIndex(s=>s.n===h);if(i>=0)show(i)}});
 window.__show={get cur(){return S&&S[cur].n},get step(){return step},next,prev,go:n=>show(S.findIndex(s=>s.n===n)),get game(){return gameOpen}};
 }
