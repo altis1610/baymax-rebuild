@@ -136,16 +136,20 @@ stage.addEventListener('click',e=>{if(e.target.closest('video'))return;next()});
 addEventListener('contextmenu',e=>{e.preventDefault();prev()});
 /* video slides that open a section: title card on top, the clip waits below and plays on the next click */
 const TITLE={
-  2:{t:'「看起來像個會走路的棉花糖」',s:'──從杯麵的觸感淺談感覺統合',a:'撰文／蘇子晴'},
+  1:{t:'「你好，我是杯麵。你的個人保健小幫手」',s:'電影中的科學世界',a:'第三組｜蘇子晴、林炫宇、王芷玲',from:2},
+  4:{t:'「看起來像個會走路的棉花糖」',s:'──從杯麵的觸感淺談感覺統合',a:'撰文／蘇子晴'},
   23:{t:'「我的程式不允許我傷害人類。」',s:'──從拔掉晶片的杯麵淺談 AI 的安全關卡',a:'撰文／林炫宇'},
   29:{t:'「我很滿意你的照護。」',s:'──從與杯麵的相處淺談人機互動倫理',a:'撰文／王芷玲',src:'media/zl_satisfied_lab.mp4'}};
 const VBOX=[(1920-1176)/2/W,372/H,1176/W,662/H];   /* 16:9 area under the title */
+const SKIP=[2];   /* pptx slide 2 only plays clip 01, which now sits under the opening title on slide 1 */
 function titleCards(){for(const [n,tc] of Object.entries(TITLE)){const sl=S.find(s=>s.n===+n);if(!sl)continue;
+  if(tc.from){const src=S.find(s=>s.n===tc.from);for(const [k,sh] of Object.entries(src.shapes))if(sh.media&&sh.media.type==='video')sl.shapes['v'+k]=JSON.parse(JSON.stringify(sh))}
   const id=Object.keys(sl.shapes).find(k=>sl.shapes[k].media&&sl.shapes[k].media.type==='video');if(!id)continue;
   const sh=sl.shapes[id];sh.box=VBOX;
   /* the lab clip is 2.39:1 with no bars of its own: give it the picture area the other clips show inside their 16:9 frame */
   if(tc.src){sh.media={type:'video',src:tc.src};sh.box=[VBOX[0],(372+(662-492)/2)/H,VBOX[2],492/H]}
-  sl.title=tc;sl.layers={};sl.groups=[{auto:false,effects:[{cls:'mediacall',spid:id,start:0,dur:0}]}]}}
+  sl.title=tc;sl.layers={};sl.groups=[{auto:false,effects:[{cls:'mediacall',spid:id,start:0,dur:0}]}]}
+  S=S.filter(s=>!SKIP.includes(s.n))}
 fetch('show/slides.json').then(r=>r.json()).then(m=>{S=m;titleCards();const h=+location.hash.slice(1),i=S.findIndex(s=>s.n===h);show(i>=0?i:0,{anim:i>0})});
 addEventListener('hashchange',()=>{if(!S||gameOpen)return;const h=+location.hash.slice(1);if(h!==S[cur].n){const i=S.findIndex(s=>s.n===h);if(i>=0)show(i)}});
 window.__show={get cur(){return S&&S[cur].n},get step(){return step},next,prev,go:n=>show(S.findIndex(s=>s.n===n)),get game(){return gameOpen}};
