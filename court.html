@@ -176,13 +176,20 @@ header{position:absolute;left:40px;right:40px;top:22px;height:72px;display:flex;
 .qlist div{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:900;padding:8px 2px;border-bottom:3px dashed var(--grey)}
 .qlist div span{margin-left:auto;font-size:20px;font-weight:700;color:var(--dim);white-space:nowrap}
 .qlist div i{width:18px;height:18px;background:var(--green);border-radius:50%;flex:none}
-.final{position:absolute;inset:0;padding:60px 60px;display:flex;flex-direction:column;justify-content:center;gap:28px;background:var(--paper)}
-.final .bigq{font-size:84px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:0}
-.final .bigq.endq{font-size:60px;line-height:1.3}
-.final .ctx{font-size:30px;line-height:1.5;margin:0}
-.final .ctx small{font-size:22px;color:var(--dim)}
-.final blockquote{margin:0;font-size:34px;line-height:1.55;font-weight:700;border-left:10px solid var(--green);padding-left:22px}
-.final blockquote small{display:block;font-size:22px;color:var(--dim);font-weight:500;margin-top:6px}
+.R.five{left:40px;width:1840px;padding:0 0 28px}
+/* five questions before the court opens (same text as the map's old recap pages for this station) */
+.R.five .fh{background:#8f7ae0;border-bottom:6px solid var(--ink);padding:14px 44px 14px}
+.R.five .fh small{display:block;font-size:26px;font-weight:900}
+.R.five .fh h1{margin:2px 0 0;font-size:56px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.R.five .fb{padding:18px 44px 0}
+.rl{margin:0;font-size:34px;font-weight:700;line-height:1.5}
+.rl.rk{margin-top:16px}
+ol.q5{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ol.q5 li{display:grid;grid-template-columns:64px 1fr;column-gap:24px;row-gap:2px}
+ol.q5 i{grid-row:1/3;font-style:normal;width:64px;height:64px;display:grid;place-items:center;background:#8f7ae0;color:var(--ink);font-size:24px;box-shadow:0 0 0 4px var(--ink)}
+ol.q5 b{font-size:38px;font-weight:900;line-height:1.3}
+ol.q5 span{font-size:29px;line-height:1.4;color:#3b3650}
+body:not(.m) .R.five .btns{padding:12px 44px 0;width:760px;margin-left:auto}
 .pop{animation:pop .45s steps(4) both}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .fade{animation:fade .35s steps(3) both}
@@ -201,7 +208,7 @@ body.m .tabs button+button{border-left-width:3px}
 body.m .card{position:relative;left:auto;top:auto;width:auto;height:auto;border-width:4px;box-shadow:5px 5px 0 #12121f;margin-bottom:16px}
 body.m .R{padding:16px 16px 18px;display:block}
 body.m .card{scroll-margin-top:120px}
-body.m .fold,body.m .doc,body.m .final,body.m .scene{position:relative;inset:auto}
+body.m .fold,body.m .doc,body.m .scene{position:relative;inset:auto}
 body.m .fold{padding:64px 16px 18px;gap:14px}
 body.m .ftab{height:46px;font-size:16px;padding:0 12px;gap:8px;border-width:4px;left:-4px;top:-4px}
 body.m .ftab .px{font-size:10px}
@@ -282,13 +289,18 @@ body.m .lead{font-size:17px}
 body.m .qlist div{font-size:17px;padding:6px 0;flex-wrap:wrap}
 body.m .qlist div span{font-size:13px}
 body.m .qlist div i{width:14px;height:14px}
-body.m .final{padding:20px 16px;gap:16px}
-body.m .final .bigq{font-size:34px}
-body.m .final .bigq.endq{font-size:24px}
-body.m .final .ctx{font-size:17px}
-body.m .final .ctx small{font-size:13px}
-body.m .final blockquote{font-size:18px;border-left-width:6px;padding-left:12px}
-body.m .final blockquote small{font-size:13px}
+body.m .R.five{padding:0 0 18px}
+body.m .R.five .fh{padding:12px 16px;border-bottom-width:4px}
+body.m .R.five .fh small{font-size:14px}
+body.m .R.five .fh h1{font-size:24px}
+body.m .R.five .fb{padding:14px 16px 0}
+body.m .rl{font-size:17px}
+body.m .rl.rk{margin-top:14px}
+body.m ol.q5{gap:12px;margin-top:12px}
+body.m ol.q5 li{grid-template-columns:34px 1fr;column-gap:12px}
+body.m ol.q5 i{width:34px;height:34px;font-size:13px;box-shadow:0 0 0 3px var(--ink)}
+body.m ol.q5 b{font-size:19px}
+body.m ol.q5 span{font-size:16px;line-height:1.5}
 body.m .scene svg{display:block;width:100%;height:auto}
 @media (max-height:499px){body.m header{position:static;box-shadow:none}body.m .card{scroll-margin-top:10px}body.m .btns{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body.m .btns button{min-height:44px;padding-top:8px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.pop,.fade,.flip,.slam{animation:none}}
@@ -451,14 +463,14 @@ const glue=(root,sel,k=3)=>{if(!root)return;root.querySelectorAll(sel).forEach(e
 
 
 /* ---------- steps ---------- */
-const STEPS=[{id:'intro'},...CASES.map(c=>({id:'c'+c.n,c})),{id:'q'},{id:'end'}];
+const STEPS=[{id:'five'},{id:'intro'},...CASES.map(c=>({id:'c'+c.n,c})),{id:'end'}];
 const S={i:0,ph:'ask',pk:{},cd:null,cdn:0,cdp:false};
 let M=false;
 const cur=()=>STEPS[S.i];
 const isQ=()=>!!cur().c;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function tabs(){$('#tabs').innerHTML=STEPS.map((s,i)=>{const lab=s.id==='intro'?'開庭':s.id==='q'?'結語':s.id==='end'?'結案':'案 '+s.c.n;
+function tabs(){$('#tabs').innerHTML=STEPS.map((s,i)=>{const lab=s.id==='five'?'五問':s.id==='intro'?'開庭':s.id==='end'?'結案':'案 '+s.c.n;
   return `<button data-go="${i}" aria-current="${i===S.i}" class="${i<S.i?'done':''}">${lab}</button>`}).join('')}
 
 function folderHead(c){return `<div class="ftab">${spr('folder',40)}卷宗 <span class="px">No.${c.n}</span>　${c.where}｜${c.year}</div><div class="kind">${c.kind}</div><h2>${c.title}</h2>`}
@@ -505,7 +517,7 @@ function board(c,rv){const p=S.pk[c.key];
     return h}
 }
 function btns(){const q=isQ(),rv=S.ph==='reveal',last=S.i===STEPS.length-1;
-  const lab=S.i===0?'開庭':(q&&rv&&cur().c.n<CASES.length)?'下一案':'下一頁';
+  const lab=cur().id==='intro'?'開庭':(q&&rv&&cur().c.n<CASES.length)?'下一案':'下一頁';
   return `<div class="btns"><button data-a="prev" ${S.i===0&&!rv?'disabled':''}>◀ 上一步</button>${q&&!rv?`<button data-a="cd">${S.cd?`暫停 ${S.cdn}`:S.cdp?`繼續 ${S.cdn}`:S.cdn===-1?'重新倒數':'倒數'}</button><button class="rv" data-a="rv">揭曉 ▶</button>`:(last?`<button class="replay" data-a="again">↺ 再玩一次</button><button class="go" data-a="map">回地圖 ▶</button>`:`<button class="go" data-a="next">${lab} ▶</button>`)}</div>`}
 function bench(c,rv){if(!(rv?c.benchRv:c.benchAsk))return'';const tight=false;
   const t=rv?'揭曉完畢':S.cdn===-1?'時間到':S.cd?`作答中<b>${S.cdn}</b>`:S.cdp?`已暫停<b>${S.cdn}</b>`:'作答中';
@@ -542,9 +554,20 @@ function endScene(){return `<svg viewBox="0 0 1118 898" width="100%" height="100
 let lastKey='';
 function render(){
   tabs();const st=cur(),R=$('#R');const rv=S.ph==='reveal';R.classList.toggle('rv',rv);
+  const five=st.id==='five';R.classList.toggle('five',five);$('#L').hidden=five;
   const key=S.i+S.ph+M;const L=key===lastKey?{set innerHTML(v){}}:$('#L');lastKey=key;
   if(!st.c)$('#MQ').hidden=true;
-  if(st.id==='intro'){
+  if(five){
+    R.innerHTML=`<div class="fh"><small>杯麵重建計畫｜第 3 站</small><h1>裝上感測器之前，先問五個問題</h1></div><div class="fb">
+    <p class="rl">這一站要問五個問題；接下來的 5 件真實案件，各對應其中一個。</p>
+    <ol class="q5">
+    <li><i class="px">1</i><b>交給系統就好，你放心嗎？</b><span>訓練資料若有錯漏，AI 可能做出歧視與偏差的判斷，使用者未必察覺；不能系統說了就照做。</span></li>
+    <li><i class="px">2</i><b>判斷方式，你清楚嗎？</b><span>AI 的行為應該透明、可解釋：人要知道它在做什麼、怎麼做、為什麼。</span></li>
+    <li><i class="px">3</i><b>資料使用，你同意了嗎？</b><span>被誰監控、蒐集了什麼、資料用在哪裡，過程常常不公開；拿去做別的用途，你未必同意過。</span></li>
+    <li><i class="px">4</i><b>喊停的權利，你手上有嗎？</b><span>人要握有主導權：就算資料已經被拿去用，也要能喊停、主動退出。</span></li>
+    <li><i class="px">5</i><b>出現錯誤，誰應該負責？</b><span>AI 沒有主體性；出錯時，要負責的是 AI 背後的人，例如開發它、拿它來服務顧客的公司。</span></li></ol>
+    <p class="rl rk">接下來你是法官：用這五個問題，審 5 件真實案件。</p></div>`+btns();
+  }else if(st.id==='intro'){
     L.innerHTML=`<div class="scene">${introScene()}</div>`;
     R.innerHTML=`<div class="intro"><div class="qtag">杯麵重建計畫｜第 3 站</div><h1>杯麵倫理法庭</h1>
     <p class="lead" style="margin-top:12px">5 件真實案件：法院判決、審裁處裁決、主管機關裁罰。用剛讀過的文章當法典。</p>
@@ -555,18 +578,12 @@ function render(){
     const QH=`<div class="qtag">你是${c.role}</div><div class="q">${c.q}</div>`;
     $('#MQ').hidden=rv;$('#MQ').innerHTML=QH;
     R.innerHTML=`<div class="qh">`+QH+`</div>${rv||!c.ask?'':`<div class="ask">${c.ask}</div>`}${board(c,rv)}${bench(c,rv)}`+btns();
-  }else if(st.id==='q'){
-    L.innerHTML=`<div class="final fade"><p class="ctx">從技術層面來說，杯麵成為現實的一天或許並不遙遠；<br>但是從倫理層面來說，</p>
-    <p class="bigq endq">我們的社會已經做好準備，<br>迎接每個人的個人保健小幫手了嗎？</p>
-    <p class="ctx"><small>芷玲〈「我很滿意你的照護。」〉結尾</small></p></div>`;
-    R.innerHTML=`<div class="qtag">結語</div><div class="q">這題沒有標準答案。</div>
-    <div style="margin:auto;display:grid;place-items:center">${spr('hiro',260)}</div>`+btns();
   }else{
     L.innerHTML=`<div class="scene">${endScene()}</div>`;
     R.innerHTML=`<div class="qtag">第 3 站完成</div><div class="q">取得零件：感測器</div><div class="ask">裝上感測器之前，五個要先問的問題：</div>
     <div class="qlist">${[['交給系統就好，你放心嗎？','Rite Aid'],['判斷方式，你清楚嗎？','SyRI'],['資料使用，你同意了嗎？','Lee Luda'],['喊停的權利，你手上有嗎？','健保資料庫'],['出現錯誤，誰應該負責？','Air Canada']].map(([a,b])=>`<div><i></i>${a}<span>${b}</span></div>`).join('')}</div>`+btns();
   }
-  ['#L','#R','#MQ'].forEach(q=>glue($(q),'.blank,.pipe .st small,.fact,.facts li,.defense,.known,.pol,.bub,h2,.big,.sub,.zh,.art p,.src,.movie,.q,.ask,.opt>span:not(.bx):not(.mine),.opt small,.opt .note,.verdict,.lead,.qlist div,.final .ctx,.final blockquote,.vl li,.steps3 small'));
+  ['#L','#R','#MQ'].forEach(q=>glue($(q),'.blank,.pipe .st small,.fact,.facts li,.defense,.known,.pol,.bub,h2,.big,.sub,.zh,.art p,.src,.movie,.q,.ask,.opt>span:not(.bx):not(.mine),.opt small,.opt .note,.verdict,.lead,.qlist div,.fh h1,.rl,ol.q5 b,ol.q5 span,.vl li,.steps3 small'));
   try{history.replaceState(null,'','#'+st.id+(rv?'-r':''))}catch(e){}
 }
 function stopCd(){clearInterval(S.cd);S.cd=null}
@@ -603,7 +620,7 @@ function fit(){const m=MQ.matches;
   if(m!==M){M=m;document.body.classList.toggle('m',M);if(booted)render()}
   if(!M){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}}
 addEventListener('resize',fit);MQ.addEventListener?.('change',fit);fit();
-const h=/^#(intro|c[1-5]|q|end)(-r)?$/.exec(location.hash);
+const h=/^#(five|intro|c[1-5]|end)(-r)?$/.exec(location.hash);
 if(h){S.i=STEPS.findIndex(s=>s.id===h[1]);if(h[2]&&isQ())S.ph='reveal'}
 render();booted=true;
 }

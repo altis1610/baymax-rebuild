@@ -60,11 +60,15 @@ function isEntered(sl,id){return sl.groups.some(g=>g.effects.some(e=>e.cls==='en
 function build(i){
   const sl=S[i],d=document.createElement('div');d.className='slide'+(sl.title?' title':'');
   let h=sl.title?`<div class="tc"><h1>${sl.title.t}</h1><h2>${sl.title.s}</h2><p>${sl.title.a}</p></div>`:`<img class="base" src="show/img/s${String(sl.n).padStart(2,'0')}.webp" alt="">`;
-  for(const [id,sh] of Object.entries(sl.shapes)){const m=sh.media;if(!m)continue;
-    const rot=m.rot?`transform:rotate(${m.rot}deg);`:'';
+  /* media and animation layers stack in the pptx paint order (sl.z, bottom to top); Object.entries would sort numeric ids instead */
+  const zi=id=>{const k=(sl.z||[]).indexOf(id.replace(/b$/,''));return k<0?1e9:k};
+  const items=[...Object.keys(sl.shapes).filter(id=>sl.shapes[id].media).map(id=>['md',id]),...Object.keys(sl.layers).map(id=>['ly',id])]
+    .sort((a,b)=>zi(a[1])-zi(b[1]));
+  for(const [kind,id] of items){
+    if(kind==='ly'){const l=sl.layers[id];h+=`<img class="ly${isEntered(sl,id)?' hide':''}" data-ly="${id}" src="show/${l.src}" style="${px(l.box)}" alt="">`;continue}
+    const sh=sl.shapes[id],m=sh.media,rot=m.rot?`transform:rotate(${m.rot}deg);`:'';
     if(m.type==='gif')h+=`<img class="md" data-id="${id}" src="show/${m.src}" style="${px(sh.box)};${rot}" alt="">`;
     else h+=`<video class="md" data-id="${id}" src="show/${m.src}" ${m.poster?`poster="show/${m.poster}"`:''} preload="auto" playsinline style="${px(sh.box)};${rot}"></video>`}
-  for(const [id,l] of Object.entries(sl.layers))h+=`<img class="ly${isEntered(sl,id)?' hide':''}" data-ly="${id}" src="show/${l.src}" style="${px(l.box)}" alt="">`;
   if(QR_ON.includes(sl.n))h+=`<div id="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path stroke="#1b1b2f" d="${QR_PATH}"/></svg><p>手機掃描，一起玩</p></div>`;
   d.innerHTML=h;
   d.querySelectorAll('video').forEach(v=>{const m=sl.shapes[v.dataset.id].media;v.volume=.8;
